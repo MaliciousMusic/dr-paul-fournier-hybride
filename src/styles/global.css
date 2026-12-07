@@ -557,3 +557,53 @@ html.entree .tete .rond { --d: .15s; }
 @keyframes bouton-pousse { from { opacity: 0; transform: scale(.55); } }
 html.entree .dossier { animation: dossier-monte 1s var(--doux) calc(.55s + var(--i) * 75ms) both; }
 @keyframes dossier-monte { from { opacity: 0; transform: translateY(70px); } }
+
+/* --- les icônes des soins s'animent au survol de leur lien (dossier de l'accueil, fiche des pratiques) --- */
+.icone :is(.i-couronne, .i-vis, .i-grain, .i-dent, .i-molaire, .i-eclat, .i-z) { transform-box: fill-box; transform-origin: center; }
+.icone .i-couronne { transition: transform .5s var(--doux); }
+:is(a, button):is(:hover, :focus-visible) .icone .i-couronne { transform: translateY(1.2px); }
+:is(a, button):is(:hover, :focus-visible) .icone .i-vis { animation: i-visse .7s var(--doux); }
+@keyframes i-visse { 40% { transform: translateY(.8px); } }
+:is(a, button):is(:hover, :focus-visible) .icone .i-grain { animation: i-monte 1.1s var(--doux) both; }
+.icone .i-grain:nth-of-type(2) { animation-delay: .08s; } .icone .i-grain:nth-of-type(3) { animation-delay: .16s; }
+@keyframes i-monte { 55% { transform: translateY(-5px); opacity: 0; } 56% { transform: translateY(2px); opacity: 0; } }
+:is(a, button):is(:hover, :focus-visible) .icone .i-dent { animation: i-pose .5s var(--doux) calc(var(--k) * 55ms) both; }
+@keyframes i-pose { from { transform: scale(0); opacity: 0; } }
+.icone .i-molaire { transform-origin: 50% 100%; transition: transform .55s var(--doux); }
+:is(a, button):is(:hover, :focus-visible) .icone .i-molaire { transform: translateY(-1.6px) rotate(-7deg); }
+.icone .i-eclat { transition: transform .6s var(--doux); }
+:is(a, button):is(:hover, :focus-visible) .icone .i-eclat { transform: rotate(90deg) scale(1.15); }
+.icone .i-gencive { stroke-dasharray: 1 1; }
+:is(a, button):is(:hover, :focus-visible) .icone .i-gencive { animation: i-trace .8s var(--doux); }
+@keyframes i-trace { from { stroke-dashoffset: 1; } }
+.icone .i-sourire { transition: d .5s var(--doux); }
+:is(a, button):is(:hover, :focus-visible) .icone .i-sourire { d: path("M3 12c3 1.7 6 2.5 9 2.5s6-.8 9-2.5"); }
+:is(a, button):is(:hover, :focus-visible) .icone .i-z { animation: i-flotte 1.4s var(--doux) both; }
+.icone .i-z2 { animation-delay: .15s !important; }
+@keyframes i-flotte { 50% { transform: translate(1.5px, -3px); opacity: 0; } 51% { transform: translate(-1px, 2px); opacity: 0; } }
+.icone .i-arete { stroke-dasharray: 1 1; }
+:is(a, button):is(:hover, :focus-visible) .icone .i-arete { animation: i-trace .9s var(--doux); }
+
+/* --- page des pratiques : chaque soin est un dossier, aux couleurs de son dossier de l'accueil ; l'onglet porte l'icône et
+   le numéro, le texte est sur la feuille blanche glissée dedans --- */
+.fiches { width: var(--large); margin-inline: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 16px; }
+.fiche { position: relative; display: flex; flex-direction: column; color: #fff; text-decoration: none; filter: drop-shadow(0 10px 16px rgba(11, 28, 63, .16)); transition: transform .45s var(--doux), filter .45s var(--doux); }
+.fiche.clair { color: var(--encre); }
+.fiche:hover, .fiche:focus-visible { transform: translateY(-5px); filter: drop-shadow(0 22px 26px rgba(11, 28, 63, .24)); outline: none; }
+.fiche-rang { position: relative; z-index: 1; display: flex; height: 44px; margin-bottom: -2px; }
+.fiche-onglet { display: flex; align-items: center; gap: 12px; padding: 0 4px 0 16px; background: var(--haut); border-radius: 15px 0 0 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22); }
+.fiche-onglet .icone { width: 22px; height: 22px; }
+.fiche .coin.d { background: var(--haut); }
+.fiche-corps { flex: 1; display: flex; padding: 14px; border-radius: 0 var(--r-carte) var(--r-carte) var(--r-carte); background: var(--bas) linear-gradient(180deg, var(--haut) 0%, var(--milieu) 52%, var(--bas) 135%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22); }
+.fiche.clair .fiche-corps, .fiche.clair .fiche-onglet { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7); }
+.fiche-corps.arc::before { top: 62%; }
+.fiche-feuille { flex: 1; min-height: 196px; display: flex; flex-direction: column; gap: 10px; padding: 20px 20px 18px; border-radius: 12px; background: #fbfcfe; color: var(--encre); box-shadow: 0 -1px 0 rgba(255, 255, 255, .9), 0 6px 18px rgba(3, 12, 36, .14); transition: transform .5s var(--doux); }
+.fiche:is(:hover, :focus-visible) .fiche-feuille { transform: translateY(-4px); }
+.fiche-feuille h2 { font-size: 20px; line-height: 1.15; letter-spacing: -.02em; }
+.fiche-feuille p { font-size: 14.5px; line-height: 1.55; color: var(--encre-2); }
+.fiche-suite { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+.fiche-suite .icone { width: 18px; height: 18px; transition: transform .35s var(--doux); }
+.fiche:is(:hover, :focus-visible) .fiche-suite .icone { transform: translateX(4px); }
+.fiche:focus-visible .fiche-feuille { outline: 3px solid var(--encre); outline-offset: 3px; }
+@media (max-width: 1100px) { .fiches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .fiches { grid-template-columns: 1fr; gap: 22px; } .fiche-feuille { min-height: 0; } }

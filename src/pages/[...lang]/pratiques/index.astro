@@ -4,7 +4,8 @@ import TetePage from '../../../components/TetePage.astro';
 import Annexes from '../../../components/Annexes.astro';
 import { PRATICIEN } from '../../../config';
 import { PRATIQUES } from '../../../data/pratiques';
-import { ICONE_PRATIQUE, FAMILLE } from '../../../data/icones';
+import { ICONE_PRATIQUE } from '../../../data/icones';
+import { tons } from '../../../data/tons';
 import Icone from '../../../components/Icone.astro';
 import { fil } from '../../../seo';
 import { UI, href, localePaths, type Lang } from '../../../i18n';
@@ -20,11 +21,18 @@ const ld = [fil(Astro.site!, lang, [{ nom: UI[lang].accueil, chemin: '' }, { nom
 <Base lang={lang} titre={C.seo} description={C.desc} chemin="pratiques" ld={ld}>
   <TetePage lang={lang} titre={C.titre} chapo={C.chapo} />
   <section class="section">
-    <nav class="soins detail" aria-label={C.titre}>
-      {PRATIQUES.map((p) => (
-        <a class="soin grain arc" data-famille={FAMILLE[p.slug]} href={href(lang, `pratiques/${p.slug}`)}>
-          <Icone n={ICONE_PRATIQUE[p.slug]} />
-          <div><h2>{p.titre[lang]}</h2><p>{p.court[lang]}</p></div>
+    <!-- each treatment is a folder in the home page's colour: icon and number on the tab, the text on a white sheet inside -->
+    <nav class="fiches" aria-label={C.titre}>
+      {PRATIQUES.map((p, i) => (
+        <a class:list={['fiche', { clair: tons(i, PRATIQUES.length).clair }]} style={tons(i, PRATIQUES.length).style} href={href(lang, `pratiques/${p.slug}`)}>
+          <span class="fiche-rang"><span class="fiche-onglet grain"><Icone n={ICONE_PRATIQUE[p.slug]} /><b class="dossier-num">{String(i + 1).padStart(2, '0')}</b></span><span class="coin d grain"></span></span>
+          <span class="fiche-corps grain arc">
+            <span class="fiche-feuille">
+              <h2>{p.titre[lang]}</h2>
+              <p>{p.court[lang]}</p>
+              <span class="fiche-suite">{lang === 'fr' ? 'Voir la page' : 'Read more'} <Icone n="fleche" /></span>
+            </span>
+          </span>
         </a>
       ))}
     </nav>

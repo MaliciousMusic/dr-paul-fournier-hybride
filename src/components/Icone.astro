@@ -5,16 +5,22 @@ interface Props { n: string; class?: string }
 const { n, class: c } = Astro.props;
 const ICONES: Record<string, string> = {
   dent: '<path d="M7 3.5c-2 0-3.5 1.6-3.5 4 0 2.6 1.2 4.4 1.8 7 .5 2.4.8 6 2.2 6 1.3 0 1.4-3.6 2.2-5.2.4-.8 1.4-.8 1.8 0 .8 1.6.9 5.2 2.2 5.2 1.4 0 1.7-3.6 2.2-6 .6-2.6 1.8-4.4 1.8-7 0-2.4-1.5-4-3.5-4-1.6 0-2.4 1-4.5 1S8.6 3.5 7 3.5Z"/>',
-  implant: '<path d="M7.5 3.5h9c0 2-1 3.5-2.5 3.5h-4C8.5 7 7.5 5.5 7.5 3.5Z"/><path d="M9.5 9h5l-.6 9.5L12 21l-1.9-2.5L9.5 9Z"/><path d="M9.6 11.5h4.8M9.8 14h4.4M10 16.5h4"/>',
-  // la régénération osseuse : un os, les grains de la greffe dessous, un « + » de repousse
-  os: '<path d="M7 9.5a2.2 2.2 0 1 0-2.6 2.5 2.2 2.2 0 1 0 2.6 2.5h10a2.2 2.2 0 1 0 2.6-2.5 2.2 2.2 0 1 0-2.6-2.5H7Z"/><circle cx="7" cy="19.3" r=".8"/><circle cx="12" cy="19.6" r=".8"/><circle cx="17" cy="19.3" r=".8"/><path d="M12 3.5v3.5M10.25 5.25h3.5"/>',
-  // la reconstruction complète : toute une arcade de dents vue de dessus, et la barre de la prothèse qui les porte
-  reconstruction: '<circle cx="5.00" cy="19.40" r="1.05"/><circle cx="5.00" cy="15.84" r="1.05"/><circle cx="5.01" cy="12.28" r="1.05"/><circle cx="6.05" cy="8.92" r="1.05"/><circle cx="8.59" cy="6.49" r="1.05"/><circle cx="12.00" cy="5.60" r="1.05"/><circle cx="15.41" cy="6.49" r="1.05"/><circle cx="17.95" cy="8.92" r="1.05"/><circle cx="18.99" cy="12.28" r="1.05"/><circle cx="19.00" cy="15.84" r="1.05"/><circle cx="19.00" cy="19.40" r="1.05"/><path d="M8.8 19.4v-6.2a3.2 3.2 0 0 1 6.4 0v6.2"/>',
-  sagesse: '<path d="M6 5.5c-1.7 0-3 1.4-3 3.4 0 2.2 1 3.7 1.5 5.9.4 2 .7 5 1.9 5 1.1 0 1.2-3 1.9-4.4.3-.7 1.2-.7 1.5 0 .7 1.4.8 4.4 1.9 4.4 1.2 0 1.4-3 1.9-5 .5-2.2 1.5-3.7 1.5-5.9 0-2-1.3-3.4-3-3.4-1.4 0-2 .8-3.8.8S7.4 5.5 6 5.5Z"/><path d="M19 3v5M16.5 5.5h5"/>',
-  gencive: '<path d="M3 9.5c3 2.4 6 3.5 9 3.5s6-1.1 9-3.5"/><path d="M6 11.3V16c0 1.4.7 2.5 1.8 2.5S9.5 17.4 9.5 16v-3.4M14.5 12.6V16c0 1.4.6 2.5 1.7 2.5S18 17.4 18 16v-4.7"/>',
-  levres: '<path d="M3 12c2.5-3 4.5-4.5 6.5-4.5 1 0 1.8.6 2.5.6s1.5-.6 2.5-.6c2 0 4 1.5 6.5 4.5-2.5 3.5-5.5 5-9 5s-6.5-1.5-9-5Z"/><path d="M3 12h18"/>',
-  sommeil: '<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z"/><path d="M15 4h4l-4 4h4"/>',
-  cube: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+  // the implant: a crown on its abutment, and the threaded screw in the bone (on hover the crown settles on it)
+  implant: '<path class="i-couronne" d="M7.2 4.6C7.2 3.6 8 3 9 3h6c1 0 1.8.6 1.8 1.6 0 1.9-1.1 3.4-2.6 3.4H9.8C8.3 8 7.2 6.5 7.2 4.6Z"/><path d="M10.5 10h3"/><path class="i-vis" d="M9.2 12h5.6l-.5 6.4c-.1 1.6-1 2.6-2.3 2.6s-2.2-1-2.3-2.6L9.2 12Z"/><path class="i-vis" d="M9.5 14.6h5M9.7 17.2h4.6"/>',
+  // bone regeneration: a bone, and the grains of the graft beneath it (on hover they rise into the bone)
+  os: '<path d="M7.2 7.2a2.3 2.3 0 1 0-2.7 2.8 2.3 2.3 0 1 0 2.7 2.8h9.6a2.3 2.3 0 1 0 2.7-2.8 2.3 2.3 0 1 0-2.7-2.8H7.2Z"/><circle class="i-grain" cx="8" cy="19.2" r=".95"/><circle class="i-grain" cx="12" cy="20" r=".95"/><circle class="i-grain" cx="16" cy="19.2" r=".95"/>',
+  // full reconstruction: a whole arch seen from above, its teeth marked off (on hover they set one after another)
+  reconstruction: '<path d="M5 19.5V12a7 7 0 0 1 14 0v7.5"/><path d="M9 19.5V12a3 3 0 0 1 6 0v7.5"/><path class="i-dent" style="--k:0" d="M5.6 15.5h2.8"/><path class="i-dent" style="--k:1" d="M7.5 7.5l2 2"/><path class="i-dent" style="--k:2" d="M12 5.6v2.8"/><path class="i-dent" style="--k:3" d="M16.5 7.5l-2 2"/><path class="i-dent" style="--k:4" d="M18.4 15.5h-2.8"/>',
+  // wisdom teeth: a molar and a small spark (on hover the tooth lifts out, the spark turns)
+  sagesse: '<path class="i-molaire" d="M7 5c-1.9 0-3.2 1.5-3.2 3.6 0 2.1.9 3.6 1.4 5.6.4 1.9.7 5.4 2 5.4 1.1 0 1.3-3.2 2-4.5.3-.7 1.2-.7 1.6 0 .7 1.3.9 4.5 2 4.5 1.3 0 1.6-3.5 2-5.4.5-2 1.4-3.5 1.4-5.6 0-2.1-1.3-3.6-3.2-3.6-1.5 0-2.1.9-3.4.9S8.5 5 7 5Z"/><path class="i-eclat" d="M19.5 2.6v3.8M17.6 4.5h3.8"/>',
+  // periodontal plastic surgery: two teeth and the scalloped gum over them (on hover the gum line redraws)
+  gencive: '<path class="i-gencive" pathLength="1" d="M2.5 12.4c1.2 0 1.8-3.9 4.75-3.9S11 12.4 12 12.4s1.8-3.9 4.75-3.9 3.55 3.9 4.75 3.9"/><path d="M4.6 11.2v5.6a2.65 2.65 0 0 0 5.3 0v-5.6M14.1 11.2v5.6a2.65 2.65 0 0 0 5.3 0v-5.6"/>',
+  // upper lip repositioning: the lips and the line of the smile (on hover the smile widens)
+  levres: '<path d="M3 12c2.2-2.6 4.3-4.6 6.2-4.6 1.1 0 1.9.8 2.8.8s1.7-.8 2.8-.8c1.9 0 4 2 6.2 4.6-2.2 3.3-5.2 5.1-9 5.1S5.2 15.3 3 12Z"/><path class="i-sourire" d="M3 12c3 .8 6 1.2 9 1.2s6-.4 9-1.2"/>',
+  // general anaesthesia: a crescent moon and two z (on hover they drift up)
+  sommeil: '<path d="M17.5 15.8A7.6 7.6 0 0 1 8.2 6.5a7.6 7.6 0 1 0 9.3 9.3Z"/><path class="i-z" d="M14 3.5h3.2L14 7.3h3.2"/><path class="i-z i-z2" d="M19 8.6h2.2L19 11.2h2.2"/>',
+  // 3D printing: a cube printed layer by layer (on hover its inner edges draw again)
+  cube: '<path d="M12 3.3l7.6 4.3v8.8L12 20.7l-7.6-4.3V7.6L12 3.3Z"/><path class="i-arete" pathLength="1" d="M4.4 7.6 12 11.9l7.6-4.3"/><path class="i-arete" pathLength="1" d="M12 11.9v8.8"/>',
   telephone: '<path d="M6 3h3.5L11 8 8.5 9.5c1 2.5 3.5 5 6 6L16 13l5 1.5V18c0 1.5-1 3-3 3C10 21 3 14 3 6c0-1.5 1.5-3 3-3Z"/>',
   calendrier: '<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11Z"/><path d="M4 9.5h16M8.5 2.5v3M15.5 2.5v3"/>',
   horloge: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
