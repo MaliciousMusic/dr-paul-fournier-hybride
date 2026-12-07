@@ -12,7 +12,7 @@
     "db:init": "wrangler d1 execute site-dr-fournier --local --file=db/schema.sql"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.6",
+    "@astrojs/sitemap": "3.7.7",
     "@fontsource-variable/geist-mono": "5.3.1",
     "@fontsource-variable/manrope": "5.3.2",
     "astro": "7.4.13"
