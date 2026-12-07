@@ -11,8 +11,8 @@ pistes retenues « Lagon d'abord » et « Marine d'après l'ours » :
 - **Navigation** : un dock en bas (accueil, soins, lieux, menu, rendez-vous) et un menu plein écran (un vrai `<dialog>`).
 - **Typo** : Manrope (texte et titres) et Geist Mono (libellés), auto-hébergées. Icônes dessinées pour le cabinet (`src/components/Icone.astro`).
 - **Un seul ton**, marine (l'encre du logo). L'en-tête vit dans la première carte, avec l'ours en blanc (un masque CSS,
-  `public/logo/ours-masque.webp`) ; ailleurs l'ours garde toujours du blanc derrière lui.
-- **Accueil** : les cabinets de Jaude et Brioude n'apparaissent qu'au clic sur « Prendre rendez-vous » ; les soins forment un
+  `public/logo/ours-masque.webp`) ; au survol il part en poussière du coin bas gauche vers le coin haut droit et revient quand on s'en va. Le menu plein écran porte aussi l'ours blanc ; ailleurs (pied de page, favicon) l'ours garde du blanc derrière lui.
+- **Accueil** : la première carte reste pliée sur le texte ; au clic sur « Prendre rendez-vous » elle se déplie et les cabinets de Jaude et Brioude apparaissent ; les soins forment un
   index de dossiers, le titre dans l'onglet (horizontal sur ordinateur, pile verticale sur téléphone) ; le dossier survolé s'ouvre et pousse les autres. Au survol, les traits du bouton menu deviennent un dossier qui s'ouvre (le geste « ouvrir » de l'appli FRAMEWORK).
 
 

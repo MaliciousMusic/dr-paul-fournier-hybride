@@ -94,8 +94,10 @@ body { position: relative; }
 .marque-nom { font-weight: 700; font-size: 17px; letter-spacing: -.01em; line-height: 1.2; }
 .marque-nom small { display: block; font: 500 10.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; opacity: .72; }
 /* l'ours blanc : le dessin du logo en masque, rempli de blanc (essai du 7 décembre 2026) */
-.ours-blanc { display: block; flex: none; height: clamp(58px, 6.4vw, 88px); aspect-ratio: 921 / 1132; background: #fff; -webkit-mask: var(--masque) center / contain no-repeat; mask: var(--masque) center / contain no-repeat; filter: drop-shadow(0 6px 18px rgba(3, 12, 36, .25)); transition: transform .4s var(--ressort); }
-.marque:hover .ours-blanc { transform: rotate(-4deg) scale(1.04); }
+.ours-blanc { display: block; flex: none; height: clamp(58px, 6.4vw, 88px); aspect-ratio: 921 / 1132; background: #fff; -webkit-mask: var(--masque) center / contain no-repeat; mask: var(--masque) center / contain no-repeat; filter: drop-shadow(0 6px 18px rgba(3, 12, 36, .25)); transition: opacity .6s var(--ease), filter .6s var(--ease); }
+.marque { position: relative; }
+.marque .poussiere { position: absolute; pointer-events: none; z-index: 2; }
+.marque.en-poussiere .ours-blanc { opacity: 0; transition: none; }
 .nav { display: flex; gap: 0; margin-left: auto; font-size: 14px; }
 .nav a { white-space: nowrap; padding: 8px 10px; border-radius: 999px; text-decoration: none; color: rgba(255, 255, 255, .74); transition: background .2s, color .2s; }
 .nav a:hover { color: #fff; background: rgba(255, 255, 255, .12); }
@@ -128,19 +130,14 @@ body { position: relative; }
 .menu-fond { min-height: 100%; padding: clamp(20px, 4vw, 44px); background: var(--pied); display: grid; grid-template-rows: auto 1fr auto; gap: 28px; }
 .menu-haut { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .menu-haut .rond { background: #fff; color: #0b1c3f; box-shadow: 0 0 0 8px rgba(255, 255, 255, .12); }
-.menu-corps { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+.menu-corps { display: grid; align-items: end; }
+.menu-haut .ours-blanc { height: 64px; }
 .menu-liens { display: grid; counter-reset: n; }
 .menu-liens a { display: flex; align-items: baseline; gap: 18px; padding: 2px 0; text-decoration: none; font-size: clamp(34px, 5.4vw, 70px); font-weight: 600; letter-spacing: -.045em; line-height: 1.1; color: rgba(238, 242, 248, .55); transition: color .2s, transform .3s var(--ease); }
 .menu-liens a::before { counter-increment: n; content: counter(n, decimal-leading-zero); font: 500 12px var(--mono); letter-spacing: .05em; color: rgba(238, 242, 248, .45); }
 .menu-liens a:hover, .menu-liens a[aria-current='page'] { color: #fff; transform: translateX(8px); }
-.menu-cote { display: grid; gap: 12px; align-content: end; }
-.menu-cote .verre { padding: 18px 20px; color: #eef2f8; --verre: rgba(255, 255, 255, .08); --verre-bord: rgba(255, 255, 255, .16); display: grid; gap: 2px; }
-.menu-cote .verre b { font-size: 17px; }
-.menu-cote .verre a { font: 500 15px var(--mono); color: #fff; }
-.menu-cote .btn-contour { color: #fff; --verre: rgba(255, 255, 255, .08); --verre-bord: rgba(255, 255, 255, .25); }
 .menu-bas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
 .menu-bas .langue { color: #c9d5ee; }
-@media (max-width: 820px) { .menu-corps { grid-template-columns: 1fr; gap: 26px; } }
 html:has(.menu-plein[open]) { overflow: hidden; }
 
 /* --- premier écran (accueil) --- */
@@ -148,7 +145,12 @@ html:has(.menu-plein[open]) { overflow: hidden; }
 .heros h1 { font-size: clamp(42px, 6.2vw, 88px); line-height: .96; letter-spacing: -.05em; }
 .heros h1 .h1-sur { display: block; margin-bottom: 18px; font: 500 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
 .heros .chapo { margin: 20px 0 28px; max-width: 38ch; }
+.heros { transition: min-height .8s var(--ease), row-gap .6s var(--ease); }
 .heros-cote { display: grid; gap: 12px; align-self: end; }
+/* plié tant qu'on n'a pas demandé un rendez-vous : la carte se resserre sur le texte, puis s'étire pour faire de la place aux cabinets */
+.heros:has(.heros-cote.replie:not(.ouvert)) { min-height: 0; row-gap: 0; }
+.heros-cote.replie { max-height: 0; transition: max-height .8s var(--ease); }
+.heros-cote.replie.ouvert { max-height: 900px; }
 /* les cabinets n'entrent qu'au clic sur « Prendre rendez-vous » (sans JavaScript : toujours visibles) */
 .heros-cote.replie > * { opacity: 0; transform: translateY(28px) scale(.96); filter: blur(10px); visibility: hidden; transition: opacity .5s var(--ease), transform .6s var(--ease), filter .5s var(--ease), visibility 0s .6s; }
 .heros-cote.replie.ouvert > * { opacity: 1; transform: none; filter: none; visibility: visible; transition: opacity .55s var(--ease) calc(var(--i) * 110ms), transform .7s var(--ressort) calc(var(--i) * 110ms), filter .5s var(--ease) calc(var(--i) * 110ms), visibility 0s; }

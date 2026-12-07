@@ -121,24 +121,93 @@ const MOTS = {
     <dialog class="menu-plein" id="menu-plein" aria-label={t.menu}>
       <div class="menu-fond grain">
         <div class="menu-haut">
-          <a class="marque" href={href(lang)}><span class="ours"><img src={asset('logo/ours-blanc-160.webp')} alt="" width="130" height="160" /></span><span class="marque-nom">{PRATICIEN.nom}</span></a>
-          <button class="rond" type="button" data-menu-ferme><Icone n="fermer" /><span class="visuellement-cache">{t.fermer}</span></button>
+          <a class="marque" href={href(lang)}><span class="ours-blanc" style={`--masque:url(${asset('logo/ours-masque.webp')})`} aria-hidden="true"></span><span class="marque-nom">{PRATICIEN.nom}</span></a>
+          <button class="rond" type="button" data-menu-ferme autofocus><Icone n="fermer" /><span class="visuellement-cache">{t.fermer}</span></button>
         </div>
         <div class="menu-corps">
           <nav class="menu-liens" aria-label="Navigation">
             <a href={href(lang)} aria-current={ici('')}>{t.accueil}</a>
             {NAV.map((c) => <a href={href(lang, c)} aria-current={ici(c)}>{nomCat(c, lang)}</a>)}
           </nav>
-          <div class="menu-cote">
-            {LIEUX.map((l) => <div class="verre"><span class="mono">{l.usage[lang]}</span><b>{l.nom[lang]}</b>{l.telephone && <a href={`tel:${telIntl(l.telephone)}`}>{l.telephone}</a>}</div>)}
-            <div class="actions"><a class="btn btn-plein" href={appel}>{t.appeler}</a><a class="btn btn-contour" href={href(lang, 'confreres')}>{t.adresser}</a></div>
-          </div>
         </div>
         <div class="menu-bas">
           <a class="langue" href={vers} hreflang={autre}>{lang === 'fr' ? 'English' : 'Français'}</a>
         </div>
       </div>
     </dialog>
+    <script>
+      // L'ours en poussière : au survol, le dessin se défait du coin bas gauche vers le coin haut droit, chaque grain laisse
+      // une traînée qui s'évapore ; l'ours revient quand le pointeur s'en va. Rien si le système demande moins de mouvement.
+      const calme = matchMedia('(prefers-reduced-motion: reduce)');
+      document.querySelectorAll<HTMLElement>('.marque').forEach((marque) => {
+        const ours = marque.querySelector<HTMLElement>('.ours-blanc');
+        if (!ours) return;
+        const src = getComputedStyle(ours).getPropertyValue('--masque').trim().replace(/^url\(["']?|["']?\)$/g, '');
+        let grains: { x: number; y: number; a: number; t0: number; vx: number; vy: number; vie: number; ph: number }[] = [];
+        let toile: HTMLCanvasElement | null = null, ctx: CanvasRenderingContext2D | null = null, raf = 0, debut = 0;
+        const DX = 220, DY = 120; // la place que prend la poussière à droite et au-dessus de l'ours
+        const image = new Image(); image.src = src;
+        const prepare = () => {
+          const w = ours.offsetWidth, h = ours.offsetHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+          const lecture = document.createElement('canvas'); lecture.width = w; lecture.height = h;
+          const l = lecture.getContext('2d', { willReadFrequently: true })!;
+          // même cadrage que le masque CSS (contain, centré)
+          const k = Math.min(w / image.naturalWidth, h / image.naturalHeight), iw = image.naturalWidth * k, ih = image.naturalHeight * k;
+          l.drawImage(image, (w - iw) / 2, (h - ih) / 2, iw, ih);
+          const px = l.getImageData(0, 0, w, h).data;
+          grains = [];
+          const pas = 2;
+          for (let y = 0; y < h; y += pas) for (let x = 0; x < w; x += pas) {
+            const a = px[(y * w + x) * 4 + 3] / 255;
+            if (a < .08) continue;
+            const diag = (x / w + (1 - y / h)) / 2; // 0 au coin bas gauche, 1 au coin haut droit
+            const v = .5 + Math.random() * 1.1;
+            grains.push({ x, y, a, t0: diag * 650 + Math.random() * 160, vx: v * (.9 + Math.random() * .5), vy: -v * (.45 + Math.random() * .5), vie: 700 + Math.random() * 700, ph: Math.random() * 6.28 });
+          }
+          toile = document.createElement('canvas'); toile.className = 'poussiere';
+          toile.width = (w + DX) * dpr; toile.height = (h + DY) * dpr;
+          toile.style.width = `${w + DX}px`; toile.style.height = `${h + DY}px`;
+          toile.style.left = `${ours.offsetLeft}px`; toile.style.top = `${ours.offsetTop - DY}px`;
+          marque.appendChild(toile);
+          ctx = toile.getContext('2d')!; ctx.scale(dpr, dpr);
+        };
+        const image_ = (t: number) => {
+          if (!ctx || !toile) return;
+          const e = t - debut;
+          // la traînée s'évapore : on efface un peu de tout à chaque image
+          ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0,0,0,.16)'; ctx.fillRect(0, 0, toile.width, toile.height);
+          ctx.globalCompositeOperation = 'source-over';
+          let vivants = 0;
+          for (const g of grains) {
+            const d = e - g.t0;
+            if (d < 0) { vivants++; ctx.fillStyle = `rgba(255,255,255,${g.a})`; ctx.fillRect(g.x, g.y + DY, 2, 2); continue; }
+            if (d > g.vie) continue;
+            vivants++;
+            const p = d / g.vie, s = d / 16;
+            const x = g.x + g.vx * s * (1 + p) + Math.sin(g.ph + s * .12) * 3 * p;
+            const y = g.y + DY + g.vy * s * (1 + p) + Math.cos(g.ph + s * .1) * 2 * p;
+            ctx.fillStyle = `rgba(255,255,255,${g.a * (1 - p) ** 1.4})`;
+            const r = 2 - p * 1.2; ctx.fillRect(x, y, r, r);
+          }
+          if (vivants) raf = requestAnimationFrame(image_);
+        };
+        const defait = () => {
+          if (calme.matches || !image.complete || !image.naturalWidth) return;
+          rassemble(true);
+          prepare();
+          marque.classList.add('en-poussiere');
+          debut = performance.now(); raf = requestAnimationFrame(image_);
+        };
+        const rassemble = (vite = false) => {
+          cancelAnimationFrame(raf);
+          const t = toile; toile = null; ctx = null;
+          if (t) { if (vite) t.remove(); else { t.style.transition = 'opacity .4s'; t.style.opacity = '0'; setTimeout(() => t.remove(), 450); } }
+          marque.classList.remove('en-poussiere');
+        };
+        marque.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') defait(); });
+        marque.addEventListener('pointerleave', () => rassemble());
+      });
+    </script>
     <script>
       // Le menu plein écran : un vrai dialogue (Échap le ferme, le focus y reste), ouvert depuis l'en-tête ou le dock
       const menu = document.getElementById('menu-plein') as HTMLDialogElement | null;
