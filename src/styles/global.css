@@ -607,3 +607,10 @@ html.entree .dossier { animation: dossier-monte 1s var(--doux) calc(.55s + var(-
 .fiche:focus-visible .fiche-feuille { outline: 3px solid var(--encre); outline-offset: 3px; }
 @media (max-width: 1100px) { .fiches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .fiches { grid-template-columns: 1fr; gap: 22px; } .fiche-feuille { min-height: 0; } }
+
+/* « Voir la vidéo » se range à droite, sur la feuille des dossiers et des fiches */
+.fiche-suite, .dossier .dossier-suite { align-self: flex-end; }
+/* page d'un soin : le texte et la vidéo forment deux cartes de même hauteur ; l'image remplit la sienne */
+.split { align-items: stretch; }
+.split > .video { min-height: 380px; scroll-margin-top: 24px; }
+.split > .video img, .split > .video video { position: absolute; inset: 0; aspect-ratio: auto; }

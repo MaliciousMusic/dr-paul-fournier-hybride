@@ -24,13 +24,13 @@ const ld = [fil(Astro.site!, lang, [{ nom: UI[lang].accueil, chemin: '' }, { nom
     <!-- each treatment is a folder in the home page's colour: icon and number on the tab, the text on a white sheet inside -->
     <nav class="fiches" aria-label={C.titre}>
       {PRATIQUES.map((p, i) => (
-        <a class:list={['fiche', { clair: tons(i, PRATIQUES.length).clair }]} style={tons(i, PRATIQUES.length).style} href={href(lang, `pratiques/${p.slug}`)}>
+        <a class:list={['fiche', { clair: tons(i, PRATIQUES.length).clair }]} style={tons(i, PRATIQUES.length).style} href={`${href(lang, `pratiques/${p.slug}`)}#video`}>
           <span class="fiche-rang"><span class="fiche-onglet grain"><Icone n={ICONE_PRATIQUE[p.slug]} /><b class="dossier-num">{String(i + 1).padStart(2, '0')}</b></span><span class="coin d grain"></span></span>
           <span class="fiche-corps grain arc">
             <span class="fiche-feuille">
               <h2>{p.titre[lang]}</h2>
               <p>{p.court[lang]}</p>
-              <span class="fiche-suite">{lang === 'fr' ? 'Voir la page' : 'Read more'} <Icone n="fleche" /></span>
+              <span class="fiche-suite">{lang === 'fr' ? 'Voir la vidéo' : 'Watch the video'} <Icone n="fleche" /></span>
             </span>
           </span>
         </a>

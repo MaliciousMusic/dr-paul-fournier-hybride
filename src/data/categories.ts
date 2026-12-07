@@ -40,5 +40,6 @@ export const CATEGORIES = {
 } as const;
 
 export type Categorie = keyof typeof CATEGORIES;
-export const NAV: Categorie[] = ['parcours', 'pratiques', 'medias', 'articles', 'evenements', 'confreres', 'contact'];
+// Videos live on each treatment's page, so they are not a section of their own in the menu (the page stays, for search engines).
+export const NAV: Categorie[] = ['parcours', 'pratiques', 'articles', 'evenements', 'confreres', 'contact'];
 export const nomCat = (c: Categorie, lang: Lang) => CATEGORIES[c].nom[lang];
