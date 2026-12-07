@@ -188,7 +188,7 @@ const MOTS = {
     </script>
     <a class="saut" href="#contenu">{t.skip}</a>
     <header class="tete">
-      <a class="marque" href={href(lang)}><span class="ours-blanc" style={`--masque:url(${asset('logo/ours-masque.webp')})`} aria-hidden="true"></span><span class="marque-nom">{PRATICIEN.nom}<small>{PRATICIEN.titre[lang]} · {PRATICIEN.ville}</small></span></a>
+      <a class="marque" href={href(lang)}><span class="ours-blanc" style={`--masque:url(${asset('logo/ours-masque.webp')})`} aria-hidden="true"></span><span class="marque-nom">{PRATICIEN.nom}<small><span>{PRATICIEN.titre[lang]}</span><span class="sep-point"> · </span><span>{PRATICIEN.ville}</span></small></span></a>
       <nav class="nav" aria-label="Navigation">
         {NAV.map((c) => <a href={href(lang, c)} aria-current={ici(c)}>{nomCat(c, lang)}</a>)}
       </nav>
@@ -199,7 +199,7 @@ const MOTS = {
     <dialog class="menu-plein" id="menu-plein" aria-label={t.menu}>
       <div class="menu-fond grain">
         <div class="menu-haut">
-          <a class="marque" href={href(lang)}><span class="ours-blanc" style={`--masque:url(${asset('logo/ours-masque.webp')})`} aria-hidden="true"></span><span class="marque-nom">{PRATICIEN.nom}<small>{PRATICIEN.titre[lang]} · {PRATICIEN.ville}</small></span></a>
+          <a class="marque" href={href(lang)}><span class="ours-blanc" style={`--masque:url(${asset('logo/ours-masque.webp')})`} aria-hidden="true"></span><span class="marque-nom">{PRATICIEN.nom}<small><span>{PRATICIEN.titre[lang]}</span><span class="sep-point"> · </span><span>{PRATICIEN.ville}</span></small></span></a>
           <button class="rond" type="button" data-menu-ferme autofocus><Icone n="menu-ferme" /><span class="visuellement-cache">{t.fermer}</span></button>
         </div>
         <div class="menu-corps">
@@ -252,9 +252,12 @@ const MOTS = {
           marque.appendChild(toile);
           ctx = toile.getContext('2d')!; ctx.scale(dpr, dpr);
         };
-        const point = (x: number, y: number, a: number, r = 2) => { ctx!.fillStyle = `rgba(255,255,255,${a})`; ctx!.fillRect(G + x, H + y, r, r); };
+        // la poudre prend la couleur de l'ours : blanc sur la carte, bleu sur le haut blanc du menu
+        let teinte = '255,255,255';
+        const point = (x: number, y: number, a: number, r = 2) => { ctx!.fillStyle = `rgba(${teinte},${a})`; ctx!.fillRect(G + x, H + y, r, r); };
         const pas = (t: number) => {
           if (!ctx || !toile) return;
+          teinte = (getComputedStyle(ours).backgroundColor.match(/\d+/g) || ['255', '255', '255']).slice(0, 3).join(',');
           const e = t - debut;
           // la traînée s'évapore : on efface un peu de tout à chaque image
           ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0,0,0,.16)'; ctx.fillRect(0, 0, toile.width, toile.height);

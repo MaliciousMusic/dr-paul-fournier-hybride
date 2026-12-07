@@ -129,7 +129,8 @@ body { position: relative; }
 .tete-outils { display: flex; align-items: center; gap: 10px; margin-left: 8px; }
 .tete .rond { background: #fff; color: #0b1c3f; box-shadow: 0 0 0 7px rgba(255, 255, 255, .16); }
 @media (max-width: 1360px) { .nav { display: none; } .tete-outils { margin-left: auto; } }
-@media (max-width: 640px) { .marque-nom small { display: none; } }
+/* sur téléphone, la ligne du métier reste, sur deux lignes : le métier, puis la ville */
+@media (max-width: 640px) { .marque-nom small { line-height: 1.35; } .marque-nom small span { display: block; } .marque-nom small .sep-point { display: none; } }
 
 /* --- menu plein écran (navigation E) --- */
 .menu-plein { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #eef2f8; overflow: auto; }
@@ -139,28 +140,47 @@ body { position: relative; }
    au bleu plus profond du menu ; le dossier du bouton s'efface pendant que la croix se trace. */
 .menu-plein[open] { display: block; }
 .menu-plein::before { content: ''; position: fixed; inset: 0; background: var(--heros); animation: menu-voile .5s var(--doux) both; }
-.menu-fond { position: relative; z-index: 1; min-height: 100%; padding: calc(var(--tete-y, 32px) + clamp(110px, 11vw, 140px)) 0 clamp(26px, 4vw, 48px); background: none; display: grid; }
-.menu-fond::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--pied); animation: menu-voile 1s var(--doux) .12s both; }
+.menu-fond { position: relative; z-index: 1; min-height: 100%; padding: calc(var(--blanc-fin) + 50px) 0 0; background: none; display: grid; }
+.menu-plein { --blanc-fin: calc(var(--tete-y, 32px) + clamp(18px, 2.4vw, 30px) + clamp(58px, 6.4vw, 88px) + 16px); }
+/* le haut du menu est blanc : l'ours blanc de l'accueil y devient l'ours bleu, puis le blanc se fond dans le bleu profond */
+.menu-fond::before { content: ''; position: absolute; inset: 0; z-index: -2; background: linear-gradient(#fff 0, #fff var(--blanc-fin), rgba(255, 255, 255, .6) calc(var(--blanc-fin) + 40px), rgba(255, 255, 255, .18) calc(var(--blanc-fin) + 90px), rgba(255, 255, 255, 0) calc(var(--blanc-fin) + 150px)), var(--pied); animation: menu-voile 1s var(--doux) .12s both; }
 .menu-fond.grain::after { animation: menu-voile 1s var(--doux) .12s both; }
 @keyframes menu-voile { from { opacity: 0; } }
 .menu-haut { position: absolute; top: var(--tete-y, 32px); left: 0; right: 0; width: var(--large); margin: 0 auto; padding: clamp(18px, 2.4vw, 30px) clamp(22px, 3.6vw, 48px) 0; display: flex; align-items: center; justify-content: space-between; gap: 18px; color: #fff; }
 .menu-haut .marque-nom { font-size: clamp(21px, 2.3vw, 28px); letter-spacing: -.025em; line-height: 1.1; }
 .menu-haut .marque-nom small { margin-top: 5px; font-size: clamp(10.5px, 1vw, 12.5px); }
-.menu-haut .rond { background: #fff; color: #0b1c3f; box-shadow: 0 0 0 7px rgba(255, 255, 255, .16); }
+.menu-haut { color: #0b1c3f; }
+.menu-haut .ours-blanc { background: #0c2e6e; filter: none; }
+.menu-haut .rond { background: #0b1c3f; color: #fff; box-shadow: 0 0 0 7px rgba(11, 28, 63, .08); }
+.menu-plein[open] .menu-haut { animation: depuis-blanc 1s var(--doux) .12s both; }
+.menu-plein[open] .menu-haut .ours-blanc { animation: ours-bleu 1s var(--doux) .12s both; }
+.menu-plein[open] .menu-haut .rond { animation: rond-bleu 1s var(--doux) .12s both; }
+@keyframes depuis-blanc { from { color: #fff; } }
+@keyframes ours-bleu { from { background-color: #fff; filter: drop-shadow(0 6px 18px rgba(3, 12, 36, .25)); } }
+@keyframes rond-bleu { from { background: #fff; color: #0b1c3f; box-shadow: 0 0 0 7px rgba(255, 255, 255, .16); } }
 .f-dossier, .f-x { stroke-dasharray: 1 1.2; }
 .menu-plein[open] .f-dossier { animation: f-efface .42s var(--ease) .1s both; }
 .menu-plein[open] .f-x { animation: f-trace .45s var(--doux) .38s both; }
 .menu-plein[open] .f-x + .f-x { animation-delay: .48s; }
 @keyframes f-efface { to { stroke-dashoffset: -1.1; opacity: 0; } }
 @keyframes f-trace { from { stroke-dashoffset: 1.1; } }
-.menu-corps { width: var(--large); margin: 0 auto; padding-inline: clamp(22px, 3.6vw, 48px); display: grid; align-content: start; }
+.menu-corps { width: var(--large); margin: 0 auto; padding-inline: clamp(22px, 3.6vw, 48px); display: grid; align-content: center; padding-block: 24px; }
 .menu-plein[open] .menu-liens a { animation: menu-lien .8s var(--doux) calc(.3s + var(--n) * 45ms) both; }
 @keyframes menu-lien { from { opacity: 0; transform: translateY(18px); } }
 /* à la fermeture, tout se retire d'un même fondu */
 .menu-plein.sort { animation: menu-sort .36s var(--ease) both; }
 @keyframes menu-sort { to { opacity: 0; } }
 .menu-liens { display: grid; counter-reset: n; }
-.menu-liens a { display: flex; align-items: baseline; gap: 18px; padding: 2px 0; text-decoration: none; font-size: clamp(34px, 5.4vw, 70px); font-weight: 600; letter-spacing: -.045em; line-height: 1.1; color: rgba(238, 242, 248, .55); transition: color .2s, transform .3s var(--ease); }
+/* les liens prennent toute la largeur (le plus long, « Articles et presse », fait ~7,6 fois la taille du texte, plus le numéro
+   et le petit décalage du survol) sans jamais déborder en hauteur : 8 lignes entre l'ours et le bas de l'écran */
+.menu-liens { --lien-t: min((min(100vw - 32px, 1240px) - 2 * clamp(22px, 3.6vw, 48px) - 44px) / 7.6, (100dvh - var(--blanc-fin) - 50px - 48px) / 9.9, 78px); }
+/* sur téléphone, numéro plus serré et pas de décalage au survol : le plus long lien va jusqu'au bord droit du bouton */
+@media (max-width: 900px) {
+  .menu-liens { --lien-t: min((100vw - 32px - 2 * clamp(22px, 3.6vw, 48px) - 28px) / 7.7, (100dvh - var(--blanc-fin) - 50px - 48px) / 9.9, 78px); }
+  .menu-liens a { gap: 10px; white-space: nowrap; }
+  .menu-liens a:hover { transform: none; }
+}
+.menu-liens a { display: flex; align-items: baseline; gap: 18px; padding: 2px 0; text-decoration: none; font-size: var(--lien-t); font-weight: 600; letter-spacing: -.045em; line-height: 1.1; color: rgba(238, 242, 248, .55); transition: color .2s, transform .3s var(--ease); }
 .menu-liens a::before { counter-increment: n; content: counter(n, decimal-leading-zero); font: 500 12px var(--mono); letter-spacing: .05em; color: rgba(238, 242, 248, .45); }
 .menu-liens a:hover, .menu-liens a[aria-current='page'] { color: #fff; transform: translateX(8px); }
 html:has(.menu-plein[open]) { overflow: hidden; }
