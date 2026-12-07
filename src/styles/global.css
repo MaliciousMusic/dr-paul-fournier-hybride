@@ -338,7 +338,10 @@ html:has(.menu-plein[open]) { overflow: hidden; }
 @media (min-width: 901px) { .onglet h3 { white-space: nowrap; font-size: 15px; } }
 /* au survol, un dossier fermé se soulève un peu : on voit qu'il s'ouvre au clic */
 .dossier:not(.ouvert) { cursor: pointer; }
-@media (hover: hover) { .dossier:not(.ouvert):hover .corps, .dossier:not(.ouvert):hover .onglet-rang { transform: translateY(-4px); } .dossier .corps, .dossier .onglet-rang { transition: transform .35s var(--ressort); } }
+/* tout le dossier se soulève d'un bloc (onglet, feuille, texte) : pas de jour entre l'onglet et le dossier */
+.dossier { transition: flex-grow .6s var(--ease), height .6s var(--ease), margin .6s var(--ease), transform .35s var(--ressort); }
+@media (hover: hover) { .dossier:not(.ouvert):hover { transform: translateY(-4px); } }
+.onglet-rang { margin-bottom: -2px; }
 /* l'onglet descend en pente douce vers la droite, comme un vrai dossier cartonné */
 .dossier .onglet { border-radius: 15px 0 0 0; }
 .coin.d { width: 40px; height: 100%; align-self: stretch; margin-left: -1px; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0h2c6 0 9 3 11 9l9 28c2 6 5 9 11 9h7H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0h2c6 0 9 3 11 9l9 28c2 6 5 9 11 9h7H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
@@ -348,9 +351,9 @@ html:has(.menu-plein[open]) { overflow: hidden; }
 .dossier:not(.ouvert) .dossier-texte { position: relative; }
 /* fermé, la feuille est glissée assez bas pour n'en laisser voir qu'une bande à côté de l'onglet suivant ;
    ouvert, elle remonte en haut du dossier avec son texte */
-.dossier .corps { padding-top: calc(var(--pas) - var(--onglet) * .4); transition: padding-top .5s var(--doux), transform .35s var(--ressort); }
+.dossier .corps { padding-top: calc(var(--pas) - var(--onglet) * .4); transition: padding-top .5s var(--doux); }
 .dossier.ouvert .corps { padding-top: 16px; }
-.dossier.ouvert .dossier-texte { max-width: none; }
+.dossier.ouvert .dossier-texte { max-width: none; flex: 1; }
 .dossier .dossier-court { max-width: 62ch; color: var(--encre-2); }
 .dossier .dossier-suite { color: var(--encre); }
 
@@ -503,3 +506,36 @@ a.tuile:hover { transform: translateY(-4px); }
 :is(button, a):is(:hover, :focus-visible) .m-dossier { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .55s var(--ease) .12s, opacity .1s .12s; animation: m-ouvre .8s ease-in-out .6s both; }
 @keyframes m-ouvre { 45%, 60% { d: path("M5 16.5l1.2-2.1A2 2 0 0 1 7.9 13.5H19.6a2 2 0 0 1 1.9 2.5l-1.1 2.5a2 2 0 0 1-1.9 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.7.9l.8 1.2a2 2 0 0 0 1.7.9H18a2 2 0 0 1 2 2v2"); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* --- pages légales : un sommaire qui reste en vue à gauche, des parties numérotées à droite, une ligne de lecture confortable --- */
+.legal { padding-block: clamp(44px, 6vw, 84px) clamp(56px, 8vw, 104px); }
+.legal-grille { display: grid; grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.legal-sommaire { position: sticky; top: 28px; display: grid; gap: 14px; font-size: 14px; }
+.legal-etiquette { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--encre-2); }
+.legal-sommaire ol { margin: 0; padding: 0; list-style: none; display: grid; counter-reset: s; border-left: 1px solid var(--ligne); }
+.legal-sommaire li { counter-increment: s; }
+.legal-sommaire a { display: flex; gap: 10px; padding: 7px 0 7px 16px; margin-left: -1px; border-left: 1px solid transparent; color: var(--encre-2); text-decoration: none; line-height: 1.35; transition: color .2s, border-color .2s; }
+.legal-sommaire a::before { content: counter(s, decimal-leading-zero); flex: none; padding-top: 2px; font: 500 10.5px var(--mono); opacity: .7; }
+.legal-sommaire a:hover { color: var(--encre); border-left-color: var(--encre); }
+.legal-maj { font: 500 11px var(--mono); letter-spacing: .04em; color: var(--encre-2); opacity: .8; }
+.legal-texte { max-width: 70ch; display: grid; gap: clamp(36px, 4vw, 52px); }
+.legal-texte section { display: grid; gap: 16px; scroll-margin-top: 28px; }
+.legal-texte section + section { padding-top: clamp(36px, 4vw, 52px); border-top: 1px solid var(--ligne); }
+.legal-texte h2 { display: flex; align-items: baseline; gap: 14px; font-size: clamp(22px, 2.3vw, 28px); line-height: 1.2; letter-spacing: -.025em; }
+.legal-num { flex: none; font: 500 12px var(--mono); letter-spacing: .06em; color: var(--encre-2); }
+.legal-texte p { font-size: 16.5px; line-height: 1.75; color: var(--encre-2); }
+.legal-lignes { margin: 0; display: grid; }
+.legal-lignes div { display: grid; grid-template-columns: minmax(150px, 34%) minmax(0, 1fr); gap: 4px 24px; padding: 13px 0; }
+.legal-lignes div + div { border-top: 1px solid var(--ligne); }
+.legal-lignes dt { padding-top: 3px; font: 500 11px/1.5 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--encre-2); }
+.legal-lignes dd { margin: 0; font-size: 16px; line-height: 1.6; color: var(--encre); }
+.legal-autres { padding-top: 24px; border-top: 1px solid var(--ligne); font-size: 14.5px; color: var(--encre-2) !important; }
+.legal-autres a { color: var(--encre); }
+@media (max-width: 900px) {
+  .legal-grille { grid-template-columns: 1fr; }
+  .legal-sommaire { display: none; }
+  .legal-lignes div { grid-template-columns: 1fr; }
+}
+/* le texte s'aligne sur le titre de la tête de page ; sans l'ours en haut, la tête de page est moins haute */
+.legal-grille { padding-inline: clamp(26px, 4vw, 52px); }
+body:has(.legal) .tete-page { padding-top: clamp(112px, 11vw, 150px); }

@@ -9,8 +9,8 @@ import libelle from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght
 import Todo from '../components/Todo.astro';
 import Icone from '../components/Icone.astro';
 
-interface Props { lang: Lang; titre: string; description: string; chemin?: string; ld?: object[]; sansTraduction?: boolean; ouverture?: boolean; affiche?: string; affichePetite?: string }
-const { lang, titre, description, chemin = '', ld = [], sansTraduction = false, ouverture = false, affiche = '', affichePetite = '' } = Astro.props;
+interface Props { lang: Lang; titre: string; description: string; chemin?: string; ld?: object[]; sansTraduction?: boolean; ouverture?: boolean; affiche?: string; affichePetite?: string; sansMarque?: boolean }
+const { lang, titre, description, chemin = '', ld = [], sansTraduction = false, ouverture = false, affiche = '', affichePetite = '', sansMarque = false } = Astro.props;
 const t = UI[lang];
 const site = Astro.site!;
 const canon = new URL(href(lang, chemin), site).href;
@@ -188,7 +188,7 @@ const MOTS = {
     </script>
     <a class="saut" href="#contenu">{t.skip}</a>
     <header class="tete">
-      <a class="marque" href={href(lang)}><span class="ours-blanc" style={`--masque:url(${asset('logo/ours-masque.webp')})`} aria-hidden="true"></span><span class="marque-nom">{PRATICIEN.nom}<small><span>{PRATICIEN.titre[lang]}</span><span class="sep-point"> · </span><span>{PRATICIEN.ville}</span></small></span></a>
+      {!sansMarque && <a class="marque" href={href(lang)}><span class="ours-blanc" style={`--masque:url(${asset('logo/ours-masque.webp')})`} aria-hidden="true"></span><span class="marque-nom">{PRATICIEN.nom}<small><span>{PRATICIEN.titre[lang]}</span><span class="sep-point"> · </span><span>{PRATICIEN.ville}</span></small></span></a>}
       <nav class="nav" aria-label="Navigation">
         {NAV.map((c) => <a href={href(lang, c)} aria-current={ici(c)}>{nomCat(c, lang)}</a>)}
       </nav>
