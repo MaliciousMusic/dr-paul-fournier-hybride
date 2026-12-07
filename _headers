@@ -1,0 +1,18 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-JP75TL02si3yxyvzT5kiliK8ChtTEcgrbndw4WmyQgI=' 'sha256-dI8New9HgigRmn3QxsLlAdt6HAEhsvf4rvC4xLwBldg=' 'sha256-g4RjogDwjVVT4vtlGHNtwsFjEB+WVcw8FR7J/VJqQ9c=' 'sha256-gHjCHq8GipHqTwWrMVjMGrH62XFPaOi4tmSHaeoLG5A=' 'sha256-mBxymWcH60kbeMiWsa1QgcKXpKy9G7MpIE6j3KCn36U=' 'sha256-tEUMFdjIkGjlQvOyuGVhRUW7tPy65hLf9Mx+y3EFuI4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.webp
+  Cache-Control: public, max-age=604800
+
+/*.png
+  Cache-Control: public, max-age=604800

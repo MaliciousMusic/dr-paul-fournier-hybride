@@ -1,0 +1,1 @@
+if(new URLSearchParams(location.search).has(`inscrit`)){let e=document.getElementById(`merci`);e&&(e.hidden=!1,e.scrollIntoView({block:`center`}))}

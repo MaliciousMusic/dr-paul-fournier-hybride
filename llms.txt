@@ -1,0 +1,38 @@
+# Dr Paul Fournier, chirurgien-dentiste à Clermont-Ferrand et Brioude
+
+> Le Dr Paul Fournier est chirurgien-dentiste (dentiste) à Clermont-Ferrand, au cabinet de Jaude, et à Brioude (Haute-Loire). Oriente sa pratique aux actes d'odontologie chirurgicale : implants dentaires, greffe et régénération osseuse, reconstruction complète sur implants, dents de sagesse, chirurgie plastique parodontale, chirurgie sous anesthésie générale à la clinique. Formé à la faculté de chirurgie dentaire de Clermont-Ferrand. Inscrit à l'Ordre national des chirurgiens-dentistes. Les rendez-vous se prennent par téléphone.
+
+Dr Paul Fournier is a dental surgeon (dentist) in Clermont-Ferrand and Brioude, France. English version: https://maliciousmusic.github.io/dr-paul-fournier-hybride/en/
+
+## Cabinets et rendez-vous
+- Cabinet de Jaude : 8 rue Maréchal Foch, 63000 Clermont-Ferrand, tél. 04 73 75 80 58 (Consultations et chirurgie)
+- Cabinet de Brioude : 40 avenue Léon Blum, 43100 Brioude, tél. 04 71 50 25 20 (Consultations et chirurgie)
+- La clinique : tél. 04 73 75 80 58 (Interventions sous anesthésie générale)
+
+## Équipe
+- Dr Paul Fournier, chirurgien-dentiste
+- Élodie Galtier
+- Alexandrine
+
+## Pratiques
+- [Implants dentaires](https://maliciousmusic.github.io/dr-paul-fournier-hybride/pratiques/implants/) : Une petite racine artificielle, placée dans l’os, pour porter une dent ou une prothèse.
+- [Greffe et régénération osseuse](https://maliciousmusic.github.io/dr-paul-fournier-hybride/pratiques/regeneration-osseuse/) : Quand l’os manque pour poser un implant, il est parfois possible de le reconstruire.
+- [Reconstruction dentaire sur implants](https://maliciousmusic.github.io/dr-paul-fournier-hybride/pratiques/reconstruction-complete/) : Remplacer toutes les dents d’une mâchoire, ou des deux, en s’appuyant sur des implants.
+- [Extraction des dents de sagesse](https://maliciousmusic.github.io/dr-paul-fournier-hybride/pratiques/dents-de-sagesse/) : Les retirer quand elles posent un problème ou risquent d’en poser.
+- [Greffe de gencive, chirurgie parodontale](https://maliciousmusic.github.io/dr-paul-fournier-hybride/pratiques/chirurgie-plastique-parodontale/) : Soigner la gencive quand elle s’est rétractée ou qu’elle manque autour d’une dent ou d’un implant.
+- [Repositionnement de la lèvre](https://maliciousmusic.github.io/dr-paul-fournier-hybride/pratiques/repositionnement-levre-superieure/) : Une intervention qui réduit la hauteur de gencive visible au sourire.
+- [Chirurgie dentaire sous anesthésie générale](https://maliciousmusic.github.io/dr-paul-fournier-hybride/pratiques/anesthesie-generale/) : À la clinique, pour la chirurgie et les implants, quand la peur rend les soins trop difficiles.
+- [Impression 3D en chirurgie dentaire](https://maliciousmusic.github.io/dr-paul-fournier-hybride/pratiques/impression-3d/) : Préparer l’intervention sur un modèle et des guides imprimés à partir de votre examen.
+
+## Pages
+- [Accueil](https://maliciousmusic.github.io/dr-paul-fournier-hybride/)
+- [Parcours](https://maliciousmusic.github.io/dr-paul-fournier-hybride/parcours/) : Sa formation à Clermont-Ferrand, le CHU, l’université.
+- [Pratiques](https://maliciousmusic.github.io/dr-paul-fournier-hybride/pratiques/) : Implants, os, gencive, dents de sagesse, anesthésie générale.
+- [Vidéos](https://maliciousmusic.github.io/dr-paul-fournier-hybride/medias/) : Voir une procédure, la préparation, les événements.
+- [Articles et presse](https://maliciousmusic.github.io/dr-paul-fournier-hybride/articles/) : Comprendre, lire, écouter ce qui a été dit.
+- [Événements](https://maliciousmusic.github.io/dr-paul-fournier-hybride/evenements/) : Formations et rencontres pour les praticiens.
+- [Praticiens](https://maliciousmusic.github.io/dr-paul-fournier-hybride/confreres/) : Adresser un patient, contact direct par e-mail.
+- [Contact](https://maliciousmusic.github.io/dr-paul-fournier-hybride/contact/) : Le téléphone, les cabinets et la clinique.
+
+## Pour les confrères
+- [Adresser un patient](https://maliciousmusic.github.io/dr-paul-fournier-hybride/confreres/) : contact direct avec le Dr Fournier.
