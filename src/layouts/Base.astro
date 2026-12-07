@@ -110,14 +110,6 @@ const MOTS = {
     </script>
   </head>
   <body>
-    <svg class="filtres" width="0" height="0" aria-hidden="true" focusable="false">
-      <!-- le bord poudré de la carte principale : un bruit fin déplace les pixels du bord, puis un très léger flou les fond -->
-      <filter id="bord-poudre" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="bruit" />
-        <feDisplacementMap in="SourceGraphic" in2="bruit" scale="16" xChannelSelector="R" yChannelSelector="G" result="deplace" />
-        <feGaussianBlur in="deplace" stdDeviation=".7" />
-      </filter>
-    </svg>
     <div class="splash-ecran" aria-hidden="true" data-src={asset('logo/ours-splash.webp')}><canvas></canvas></div>
     <script>
       // Le splash : sur fond blanc, l'ours apparaît en poudre, du coin bas gauche vers le coin haut droit.

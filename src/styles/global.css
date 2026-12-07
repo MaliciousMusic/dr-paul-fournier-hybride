@@ -50,10 +50,16 @@ p { margin: 0; }
 html, .menu-plein { scrollbar-width: none; }
 html::-webkit-scrollbar, .menu-plein::-webkit-scrollbar { display: none; }
 
-/* la carte principale a des bords poudrés : son fond est porté par un calque filtré (bruit + léger flou), le texte reste net */
-.filtres { position: absolute; width: 0; height: 0; overflow: hidden; }
-.heros.grain, .tete-page.grain { background: none; }
-.heros::before, .tete-page::before { content: ''; position: absolute; inset: 0; z-index: -2; border-radius: inherit; background: var(--heros); filter: url(#bord-poudre); pointer-events: none; }
+/* la carte principale se fond dans la page : son fond est un calque flouté (le bord s'estompe en douceur, sans arête),
+   et le grain s'efface de même vers les bords. Le texte, posé au-dessus, reste net. */
+.heros.grain, .tete-page.grain { background: none; overflow: visible; }
+.heros::before, .tete-page::before { content: ''; position: absolute; inset: 0; z-index: -2; border-radius: inherit; background: var(--heros); filter: blur(11px); pointer-events: none; }
+.heros.grain::after, .tete-page.grain::after {
+  -webkit-mask: linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent), linear-gradient(transparent, #000 34px, #000 calc(100% - 34px), transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent), linear-gradient(transparent, #000 34px, #000 calc(100% - 34px), transparent);
+  mask-composite: intersect;
+}
 
 /* le splash : fond blanc plein écran, seulement quand le script de tête l'a demandé */
 .splash-ecran { display: none; }
