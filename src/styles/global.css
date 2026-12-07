@@ -420,6 +420,8 @@ html:has(.menu-plein[open]) { overflow: hidden; }
 @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 .bref { padding: 20px 22px; border-radius: var(--r-petit); background: var(--plateau); box-shadow: var(--plateau-ombre); }
 .bloc { display: grid; gap: 8px; padding-top: 6px; }
+/* une rubrique encore à rédiger ne montre rien, pas même son titre */
+.bloc:has(> p:empty) { display: none; }
 .etapes { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; counter-reset: e; }
 .etapes li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 14px 10px 10px; border-radius: var(--r-petit); background: var(--plateau); box-shadow: var(--plateau-ombre); }
 .etapes li::before { counter-increment: e; content: counter(e, decimal-leading-zero); width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--encre); color: var(--fond); font: 500 12px var(--mono); }
@@ -643,19 +645,23 @@ html.entree .dossier { animation: dossier-monte 1s var(--doux) calc(.55s + var(-
 .dossier:hover .dossier-suite .icone { transform: rotate(90deg) translateX(3px); }
 .dossier-plein { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--doux); }
 .dossier.ouvert .dossier-plein, .dossiers:not(.js) .dossier-plein { grid-template-rows: 1fr; }
-.dossier-plein-in { min-height: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; padding: 4px; margin: -4px; opacity: 0; transition: opacity .25s; }
+.dossier-plein-in { min-height: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 24vw, 300px); gap: clamp(20px, 3vw, 36px); padding: 4px; margin: -4px; opacity: 0; transition: opacity .25s; }
 .dossier.ouvert .dossier-plein-in, .dossiers:not(.js) .dossier-plein-in { opacity: 1; transition: opacity .5s .2s; }
-.dossier-lecture { display: grid; gap: 16px; align-content: start; font-size: 16px; line-height: 1.55; }
+.dossier-lecture { display: flex; flex-direction: column; gap: 22px; font-size: 16px; line-height: 1.55; max-width: 62ch; }
+/* le bref ouvre la lecture en grand ; la mise en garde se range au pied de la colonne, face au bas de la vidéo */
+.dossier-lecture .bref { padding: 0; background: none; box-shadow: none; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.45; letter-spacing: -.01em; color: var(--encre); }
+.dossier-lecture .bref strong { display: block; margin-bottom: 6px; font: 500 11.5px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--encre-2); }
+.dossier-lecture .bloc { gap: 6px; padding: 0; }
+.dossier-lecture .note { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(11, 28, 63, .1); font-size: 13.5px; }
 .dossier-lecture h4 { font-size: clamp(19px, 2vw, 22px); line-height: 1.15; letter-spacing: -.02em; color: var(--encre); }
 .dossier-lecture .faq details { margin-bottom: 6px; }
-.dossier-lecture .note { margin-top: 4px; }
-.dossier-plein .video { min-height: 340px; }
+.dossier-plein .video { min-height: 0; aspect-ratio: 9 / 16; align-self: start; }
 .dossier-plein .video img, .dossier-plein .video video { position: absolute; inset: 0; aspect-ratio: auto; }
 .dossier.ouvert .corps { padding-bottom: calc(22px + var(--onglet) + var(--dessous)); }
 .dossier:last-child.ouvert .corps { padding-bottom: 20px; }
 @media (max-width: 900px) {
   .dossier-plein-in { grid-template-columns: 1fr; gap: 16px; }
-  .dossier-plein .video { min-height: 0; aspect-ratio: 4 / 3; }
+  .dossier-plein .video { width: 100%; max-width: 340px; justify-self: center; }
   .dossier.ouvert .dossier-texte { padding: 16px 14px 14px; }
 }
 /* page d'un soin : le texte et la vidéo forment deux cartes de même hauteur ; l'image remplit la sienne */
