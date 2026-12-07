@@ -111,7 +111,9 @@ body { position: relative; }
 @media (max-width: 640px) { .marque-nom small { display: none; } }
 
 /* --- dock (navigation D) --- */
-.dock { position: fixed; z-index: 40; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 6px; padding: 8px; border-radius: 30px; background: var(--dock); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); color: var(--dock-encre); box-shadow: 0 20px 44px -20px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .08); }
+/* la barre du bas : toute la largeur, pleine (sans transparence), posée sur le bord de l'écran */
+.dock { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 6px; padding: 8px max(10px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; background: #09183a; color: var(--dock-encre); box-shadow: 0 -14px 34px -18px rgba(3, 12, 36, .55), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.dock > * { flex: 1 1 0; max-width: 170px; }
 .dock a, .dock button { min-width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 0; border-radius: 22px; background: transparent; color: inherit; font: 600 14px var(--texte); text-decoration: none; cursor: pointer; transition: background .2s, color .2s, transform .18s var(--ressort); }
 .dock a:hover, .dock button:hover { background: rgba(255, 255, 255, .1); color: #fff; }
 .dock a:active, .dock button:active { transform: scale(.94); }
@@ -121,7 +123,7 @@ body { position: relative; }
 .dock svg { width: 23px; height: 23px; }
 .dock .lib { display: none; }
 @media (min-width: 900px) { .dock .rdv .lib { display: inline; } }
-@media (max-width: 400px) { .dock { gap: 3px; } .dock a, .dock button { min-width: 48px; height: 50px; padding: 0 10px; } }
+@media (max-width: 400px) { .dock { gap: 3px; } .dock a, .dock button { min-width: 0; height: 50px; padding: 0 8px; } }
 
 /* --- menu plein écran (navigation E) --- */
 .menu-plein { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #eef2f8; overflow: auto; }
@@ -162,6 +164,35 @@ html:has(.menu-plein[open]) { overflow: hidden; }
 .etiquette { font: 500 10.5px var(--mono); text-transform: uppercase; letter-spacing: .04em; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, .6); color: var(--encre-2); white-space: nowrap; }
 .lieu-rdv address { font-style: normal; color: var(--encre-2); font-size: 15px; line-height: 1.45; }
 .lieu-rdv-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.lieu-clinique .lieu-rdv-actions { grid-template-columns: 1fr; }
+.lieu-rdv address .sep { display: none; }
+/* la clinique ne s'ajoute qu'au téléphone : sur ordinateur, les deux cabinets suffisent à côté du texte */
+@media (min-width: 901px) { .lieu-clinique { display: none; } }
+@media (max-width: 900px) {
+  /* au téléphone, chaque carte tient en lignes simples : le nom, puis l'adresse d'un seul tenant, puis l'appel */
+  .heros-cote { gap: 10px; }
+  .lieu-rdv { padding: 16px; gap: 10px; }
+  .lieu-rdv-haut h2 { font-size: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lieu-rdv .etiquette { display: none; }
+  .lieu-rdv address { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lieu-rdv address br { display: none; }
+  .lieu-rdv address .sep { display: inline; }
+  .appeler { padding: 6px 16px 6px 6px; } .appeler .ic { width: 38px; height: 38px; }
+  .itineraire { width: 50px; }
+}
+/* les soins vivent dans la première carte, sous le texte */
+.heros-soins { grid-column: 1 / -1; margin-top: clamp(36px, 6vw, 72px); }
+.heros .heros-titre { width: auto; margin: 0 0 18px; color: #fff; }
+.heros .heros-titre p { color: rgba(238, 242, 248, .8); }
+.heros .dossiers { width: 100%; }
+.heros .dossier:focus-visible .corps { outline-color: #fff; }
+@media (max-width: 900px) {
+  /* au téléphone la première carte rend sa marge : les cartes et les dossiers prennent presque toute la largeur */
+  .heros { padding-inline: 10px; padding-bottom: 10px; }
+  .heros > div:first-child, .heros .heros-titre { padding-inline: 12px; }
+  .heros .lieu-rdv address { font-size: 13.5px; }
+  .heros .appeler b { font-size: 15.5px; }
+}
 .appeler { display: flex; align-items: center; gap: 12px; padding: 8px 18px 8px 8px; border-radius: 999px; background: var(--encre); color: #fff; text-decoration: none; transition: transform .2s var(--ressort), background .2s; }
 .appeler:hover { background: var(--action); } .appeler:active { transform: scale(.97); }
 .appeler .ic { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #0b1c3f; }

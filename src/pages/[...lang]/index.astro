@@ -63,13 +63,13 @@ const ld = [{ '@type': 'WebPage', '@id': new URL(href(lang), Astro.site).href, n
       <div class="actions"><a class="btn btn-plein" href={appel} id="ouvre-rdv" aria-controls="rdv-lieux">{t.appeler}</a><a class="btn btn-contour" href={confreres.h}>{t.adresser}</a></div>
     </div>
     <div class="heros-cote" id="rdv-lieux" aria-label={C.choisir}>
-      {LIEUX.filter((l) => l.adresse).map((l, i) => (
-        <article class="lieu-rdv verre" style={`--i:${i}`}>
-          <div class="lieu-rdv-haut"><h2>{l.nom[lang]}</h2><span class="etiquette">{l.usage[lang]}</span></div>
-          <address>{l.adresse}<br />{l.cp} {l.ville}</address>
+      {LIEUX.map((l, i) => (
+        <article class:list={['lieu-rdv verre', { 'lieu-clinique': !l.adresse }]} style={`--i:${i}`}>
+          <div class="lieu-rdv-haut"><h2>{l.nom[lang]}</h2>{l.adresse && <span class="etiquette">{l.usage[lang]}</span>}</div>
+          {l.adresse ? <address>{l.adresse}<span class="sep">, </span><br />{l.cp} {l.ville}</address> : <address>{l.usage[lang]}</address>}
           <div class="lieu-rdv-actions">
             {l.telephone && <a class="appeler" href={`tel:${telIntl(l.telephone)}`}><span class="ic"><Icone n="telephone" /></span><span><small>{C.appeler}</small><b>{l.telephone}</b></span></a>}
-            <a class="itineraire" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.adresse}, ${l.cp} ${l.ville}`)}`} rel="noopener" target="_blank"><Icone n="lieu" /><span class="visuellement-cache">{C.itineraire} {l.nom[lang]}</span></a>
+            {l.adresse && <a class="itineraire" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.adresse}, ${l.cp} ${l.ville}`)}`} rel="noopener" target="_blank"><Icone n="lieu" /><span class="visuellement-cache">{C.itineraire} {l.nom[lang]}</span></a>}
           </div>
         </article>
       ))}
@@ -88,38 +88,39 @@ const ld = [{ '@type': 'WebPage', '@id': new URL(href(lang), Astro.site).href, n
         });
       })();
     </script>
-  </section>
-
-  <div class="titre-section"><h2>{C.soinsT}</h2><p>{C.soinsP}</p></div>
-  <nav class="dossiers" aria-label={C.soinsT}>
-    {PRATIQUES.map((p, i) => (
-      <a class:list={['dossier', { ouvert: i === PRATIQUES.length - 1 }]} data-famille={FAMILLE[p.slug]} style={`--i:${i};--x:${[0, 34, 60, 16, 46, 10, 38, 56][i % 8]}%`} href={href(lang, `pratiques/${p.slug}`)}>
-        <span class="onglet-rang">
-          <span class="onglet-pousse"></span><span class="coin g grain"></span>
-          <span class="onglet grain"><Icone n={ICONE_PRATIQUE[p.slug]} /><h3><span class="t-long">{court(p.titre[lang])}</span><span class="t-court">{court(p.titre[lang]).split(/ (et|and) /)[0]}</span></h3><b class="dossier-num">{String(i + 1).padStart(2, '0')}</b></span>
-          <span class="coin d grain"></span>
-        </span>
-        <span class="corps grain arc">
-          <span class="dossier-nom" aria-hidden="true">{court(p.titre[lang]).split(/ (et|and) /)[0].replace('Repositionnement', 'Reposition\u00adnement').replace('Reconstruction', 'Recons\u00adtruction').replace('Régénération', 'Régéné\u00adration')}</span>
-          <span class="dossier-texte">
-            <span class="dossier-court">{p.court[lang]}</span>
-            <span class="dossier-suite">{C.voirPage}<Icone n="fleche" /></span>
+    <div class="heros-soins">
+    <div class="titre-section heros-titre"><h2>{C.soinsT}</h2><p>{C.soinsP}</p></div>
+    <nav class="dossiers" aria-label={C.soinsT}>
+      {PRATIQUES.map((p, i) => (
+        <a class:list={['dossier', { ouvert: i === PRATIQUES.length - 1 }]} data-famille={FAMILLE[p.slug]} style={`--i:${i};--x:${[0, 34, 60, 16, 46, 10, 38, 56][i % 8]}%`} href={href(lang, `pratiques/${p.slug}`)}>
+          <span class="onglet-rang">
+            <span class="onglet-pousse"></span><span class="coin g grain"></span>
+            <span class="onglet grain"><Icone n={ICONE_PRATIQUE[p.slug]} /><h3><span class="t-long">{court(p.titre[lang])}</span><span class="t-court">{court(p.titre[lang]).split(/ (et|and) /)[0]}</span></h3><b class="dossier-num">{String(i + 1).padStart(2, '0')}</b></span>
+            <span class="coin d grain"></span>
           </span>
-        </span>
-      </a>
-    ))}
-  </nav>
-  <script is:inline>
-    (() => {
-      const d = [...document.querySelectorAll('.dossier')];
-      const ouvre = (x) => d.forEach((e) => e.classList.toggle('ouvert', e === x));
-      d.forEach((e) => {
-        e.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse') ouvre(e); });
-        e.addEventListener('focus', () => ouvre(e));
-        e.addEventListener('click', (ev) => { if (!e.classList.contains('ouvert')) { ev.preventDefault(); ouvre(e); } });
-      });
-    })();
-  </script>
+          <span class="corps grain arc">
+            <span class="dossier-nom" aria-hidden="true">{court(p.titre[lang]).split(/ (et|and) /)[0].replace('Repositionnement', 'Reposition\u00adnement').replace('Reconstruction', 'Recons\u00adtruction').replace('Régénération', 'Régéné\u00adration')}</span>
+            <span class="dossier-texte">
+              <span class="dossier-court">{p.court[lang]}</span>
+              <span class="dossier-suite">{C.voirPage}<Icone n="fleche" /></span>
+            </span>
+          </span>
+        </a>
+      ))}
+    </nav>
+    <script is:inline>
+      (() => {
+        const d = [...document.querySelectorAll('.dossier')];
+        const ouvre = (x) => d.forEach((e) => e.classList.toggle('ouvert', e === x));
+        d.forEach((e) => {
+          e.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse') ouvre(e); });
+          e.addEventListener('focus', () => ouvre(e));
+          e.addEventListener('click', (ev) => { if (!e.classList.contains('ouvert')) { ev.preventDefault(); ouvre(e); } });
+        });
+      })();
+    </script>
+    </div>
+  </section>
 
   <div class="titre-section"><h2>{C.lieuxT}</h2></div>
   <section class="bande" aria-label={C.lieuxT}>
