@@ -98,8 +98,96 @@ const MOTS = {
         if (c) haptique(c.closest('.sous-tete, .actions') ? 18 : 9);
       }, { passive: true });
     </script>
+    <script is:inline>
+      // Le splash ne joue qu'une fois par visite (onglet), et jamais si le système demande moins de mouvement.
+      // Filet de sécurité : quoi qu'il arrive, il disparaît au bout de 7 s.
+      try {
+        if (!sessionStorage.getItem('splash-vu') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('splash');
+          setTimeout(function () { document.documentElement.classList.remove('splash'); }, 7000);
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
+    <div class="splash-ecran" aria-hidden="true" data-src={asset('logo/ours-splash.webp')}><canvas></canvas></div>
+    <script>
+      // Le splash : sur fond blanc, l'ours apparaît en poudre, du coin bas gauche vers le coin haut droit.
+      // Chaque pixel visible du logo est un grain, à la résolution de l'écran : il arrive d'en bas à gauche, ralentit
+      // et se pose exactement à sa place, si bien que l'image finale est le logo lui-même, net, sans substitution.
+      const racine = document.documentElement;
+      const ecran = document.querySelector<HTMLElement>('.splash-ecran');
+      const toile = ecran?.querySelector('canvas');
+      const finit = () => {
+        try { sessionStorage.setItem('splash-vu', '1'); } catch {}
+        ecran?.classList.add('fin');
+        setTimeout(() => { racine.classList.remove('splash'); ecran?.remove(); }, 800);
+      };
+      if (!racine.classList.contains('splash') || !ecran || !toile) ecran?.remove();
+      else {
+        const img = new Image();
+        img.decoding = 'async';
+        img.onerror = finit;
+        img.onload = () => {
+          const dpr = Math.min(devicePixelRatio || 1, 2);
+          const hCss = Math.round(Math.min(innerHeight * .46, 380, innerWidth * .62 * img.naturalHeight / img.naturalWidth));
+          const wCss = Math.round(hCss * img.naturalWidth / img.naturalHeight);
+          const W = Math.round(wCss * dpr), H = Math.round(hCss * dpr);
+          toile.width = W; toile.height = H; toile.style.width = `${W / dpr}px`; toile.style.height = `${H / dpr}px`;
+          const ctx = toile.getContext('2d')!;
+          const lecture = document.createElement('canvas'); lecture.width = W; lecture.height = H;
+          const l = lecture.getContext('2d', { willReadFrequently: true })!;
+          l.imageSmoothingQuality = 'high';
+          l.drawImage(img, 0, 0, W, H);
+          const px = l.getImageData(0, 0, W, H).data;
+          // les grains : position d'arrivée, couleur, départ, durée, écart de départ
+          let n = 0;
+          for (let i = 0; i < W * H; i++) if (765 - px[i * 4] - px[i * 4 + 1] - px[i * 4 + 2] > 12) n++;
+          const tx = new Uint16Array(n), ty = new Uint16Array(n), rgb = new Uint8Array(n * 3);
+          const t0 = new Float32Array(n), dur = new Float32Array(n), ox = new Float32Array(n), oy = new Float32Array(n), ph = new Float32Array(n);
+          const BALAYAGE = 1500, ALEA = 260;
+          let k = 0, fin = 0;
+          for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+            const i = (y * W + x) * 4;
+            if (765 - px[i] - px[i + 1] - px[i + 2] <= 12) continue;
+            tx[k] = x; ty[k] = y; rgb[k * 3] = px[i]; rgb[k * 3 + 1] = px[i + 1]; rgb[k * 3 + 2] = px[i + 2];
+            t0[k] = ((x / W + (1 - y / H)) / 2) * BALAYAGE + Math.random() * ALEA;
+            dur[k] = 700 + Math.random() * 500;
+            const dist = (10 + Math.random() * 54) * dpr, ang = (Math.PI / 4) + (Math.random() - .5) * .9;
+            ox[k] = -Math.cos(ang) * dist; oy[k] = Math.sin(ang) * dist; ph[k] = Math.random() * 6.283;
+            fin = Math.max(fin, t0[k] + dur[k]);
+            k++;
+          }
+          const image = ctx.createImageData(W, H), buf = new Uint32Array(image.data.buffer);
+          const BLANC = 0xffffffff;
+          let debut = 0;
+          const pas = (t: number) => {
+            if (!debut) debut = t;
+            const e = t - debut;
+            buf.fill(BLANC);
+            for (let i = 0; i < n; i++) {
+              const d = e - t0[i];
+              if (d <= 0) continue;
+              let x = tx[i], y = ty[i], a = 1;
+              if (d < dur[i]) {
+                const p = d / dur[i], r = (1 - p) ** 4; // r : ce qui reste du chemin ; le grain ralentit en se posant
+                x = Math.round(x + ox[i] * r + Math.sin(ph[i] + p * 6) * 2.2 * r * dpr);
+                y = Math.round(y + oy[i] * r);
+                if (x < 0 || y < 0 || x >= W || y >= H) continue;
+                a = Math.min(1, p * 1.5) ** 1.3;
+              }
+              const R = 255 - (255 - rgb[i * 3]) * a, G = 255 - (255 - rgb[i * 3 + 1]) * a, B = 255 - (255 - rgb[i * 3 + 2]) * a;
+              buf[y * W + x] = (255 << 24) | (B << 16) | (G << 8) | R;
+            }
+            ctx.putImageData(image, 0, 0);
+            if (e < fin) requestAnimationFrame(pas);
+            else { ctx.drawImage(lecture, 0, 0); setTimeout(finit, 550); }
+          };
+          requestAnimationFrame(pas);
+        };
+        img.src = ecran.dataset.src!;
+      }
+    </script>
     <a class="saut" href="#contenu">{t.skip}</a>
     <header class="tete">
       <a class="marque" href={href(lang)}><span class="ours-blanc" style={`--masque:url(${asset('logo/ours-masque.webp')})`} aria-hidden="true"></span><span class="marque-nom">{PRATICIEN.nom}<small>{PRATICIEN.titre[lang]} · {PRATICIEN.ville}</small></span></a>
