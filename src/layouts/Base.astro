@@ -199,13 +199,13 @@ const MOTS = {
     <dialog class="menu-plein" id="menu-plein" aria-label={t.menu}>
       <div class="menu-fond grain">
         <div class="menu-haut">
-          <a class="marque" href={href(lang)}><span class="ours-blanc" style={`--masque:url(${asset('logo/ours-masque.webp')})`} aria-hidden="true"></span><span class="marque-nom">{PRATICIEN.nom}</span></a>
-          <button class="rond" type="button" data-menu-ferme autofocus><Icone n="fermer" /><span class="visuellement-cache">{t.fermer}</span></button>
+          <a class="marque" href={href(lang)}><span class="ours-blanc" style={`--masque:url(${asset('logo/ours-masque.webp')})`} aria-hidden="true"></span><span class="marque-nom">{PRATICIEN.nom}<small>{PRATICIEN.titre[lang]} · {PRATICIEN.ville}</small></span></a>
+          <button class="rond" type="button" data-menu-ferme autofocus><Icone n="menu-ferme" /><span class="visuellement-cache">{t.fermer}</span></button>
         </div>
         <div class="menu-corps">
           <nav class="menu-liens" aria-label="Navigation">
-            <a href={href(lang)} aria-current={ici('')}>{t.accueil}</a>
-            {NAV.map((c) => <a href={href(lang, c)} aria-current={ici(c)}>{nomCat(c, lang)}</a>)}
+            <a href={href(lang)} aria-current={ici('')} style="--n:0">{t.accueil}</a>
+            {NAV.map((c, i) => <a href={href(lang, c)} aria-current={ici(c)} style={`--n:${i + 1}`}>{nomCat(c, lang)}</a>)}
           </nav>
         </div>
       </div>
@@ -323,8 +323,22 @@ const MOTS = {
     <script>
       // Le menu plein écran : un vrai dialogue (Échap le ferme, le focus y reste), ouvert depuis l'en-tête
       const menu = document.getElementById('menu-plein') as HTMLDialogElement | null;
-      document.querySelectorAll('[data-menu-ouvre]').forEach((b) => b.addEventListener('click', () => menu?.showModal()));
-      menu?.querySelector('[data-menu-ferme]')?.addEventListener('click', () => menu.close());
+      document.querySelectorAll('[data-menu-ouvre]').forEach((b) => b.addEventListener('click', () => {
+        if (!menu) return;
+        // l'en-tête du menu se pose pile sur celui de la page (s'il est à l'écran) : l'ours et le bouton ne bougent pas
+        const y = document.querySelector('.tete')?.getBoundingClientRect().top ?? -1;
+        menu.style.setProperty('--tete-y', (y >= 0 ? y : 32) + 'px');
+        menu.classList.remove('sort'); menu.showModal();
+      }));
+      // à la fermeture, le menu s'efface d'abord (le bleu se retire, la page revient), puis le dialogue se ferme
+      const ferme = () => {
+        if (!menu || !menu.open || menu.classList.contains('sort')) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { menu.close(); return; }
+        menu.classList.add('sort');
+        setTimeout(() => { menu.close(); menu.classList.remove('sort'); }, 380);
+      };
+      menu?.querySelector('[data-menu-ferme]')?.addEventListener('click', ferme);
+      menu?.addEventListener('cancel', (e) => { e.preventDefault(); ferme(); });
       menu?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) menu.close(); });
     </script>
     <main id="contenu"><slot /></main>

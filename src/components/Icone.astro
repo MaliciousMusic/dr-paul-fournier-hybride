@@ -30,6 +30,8 @@ const ICONES: Record<string, string> = {
   recherche: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   fermer: '<path d="M6 6l12 12M18 6 6 18"/>',
+  // The menu's close button: it opens on the folder the menu button had become, which wipes away while the cross draws itself.
+  'menu-ferme': '<path class="f-dossier" pathLength="1" d="M6 14l1.5-2.9A2 2 0 0 1 9.2 10H20a2 2 0 0 1 1.9 2.5l-1.5 6a2 2 0 0 1-1.9 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.7.9l.8 1.2a2 2 0 0 0 1.7.9H18a2 2 0 0 1 2 2v2"/><path class="f-x" pathLength="1" d="M6 6l12 12"/><path class="f-x" pathLength="1" d="M18 6 6 18"/>',
   // The menu: three lines that, on hover, wipe away while a folder draws itself and opens (motion from the FRAMEWORK app's « ouvrir »).
   // The folder path and its opening come from Lucide (ISC licence, lucide.dev) and lucide-animated (MIT licence).
   menu: '<g class="m-lignes"><path pathLength="1" d="M4 7h16"/><path pathLength="1" d="M4 12h16"/><path pathLength="1" d="M4 17h10"/></g><path class="m-dossier" pathLength="1" d="M6 14l1.5-2.9A2 2 0 0 1 9.2 10H20a2 2 0 0 1 1.9 2.5l-1.5 6a2 2 0 0 1-1.9 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.7.9l.8 1.2a2 2 0 0 0 1.7.9H18a2 2 0 0 1 2 2v2"/>',
