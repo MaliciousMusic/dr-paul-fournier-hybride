@@ -137,75 +137,99 @@ const MOTS = {
     </dialog>
     <script>
       // L'ours en poussière : au survol, le dessin se défait du coin bas gauche vers le coin haut droit, chaque grain laisse
-      // une traînée qui s'évapore ; l'ours revient quand le pointeur s'en va. Rien si le système demande moins de mouvement.
+      // une traînée qui s'évapore. Quand le pointeur s'en va, la poudre revient se déposer, du coin haut gauche vers le coin
+      // bas droit, et redevient l'ours. Rien de tout cela si le système demande moins de mouvement.
       const calme = matchMedia('(prefers-reduced-motion: reduce)');
+      type Grain = { x: number; y: number; a: number; t0: number; vx: number; vy: number; vie: number; ph: number; ox: number; oy: number; r0: number; dur: number };
       document.querySelectorAll<HTMLElement>('.marque').forEach((marque) => {
         const ours = marque.querySelector<HTMLElement>('.ours-blanc');
         if (!ours) return;
         const src = getComputedStyle(ours).getPropertyValue('--masque').trim().replace(/^url\(["']?|["']?\)$/g, '');
-        let grains: { x: number; y: number; a: number; t0: number; vx: number; vy: number; vie: number; ph: number }[] = [];
+        const G = 150, D = 230, H = 130, B = 30; // la place de la poudre : à gauche, à droite, au-dessus, en dessous
+        let grains: Grain[] = [];
         let toile: HTMLCanvasElement | null = null, ctx: CanvasRenderingContext2D | null = null, raf = 0, debut = 0;
-        const DX = 220, DY = 120; // la place que prend la poussière à droite et au-dessus de l'ours
+        let mode: 'part' | 'revient' | null = null;
         const image = new Image(); image.src = src;
         const prepare = () => {
           const w = ours.offsetWidth, h = ours.offsetHeight, dpr = Math.min(devicePixelRatio || 1, 2);
           const lecture = document.createElement('canvas'); lecture.width = w; lecture.height = h;
           const l = lecture.getContext('2d', { willReadFrequently: true })!;
-          // même cadrage que le masque CSS (contain, centré)
           const k = Math.min(w / image.naturalWidth, h / image.naturalHeight), iw = image.naturalWidth * k, ih = image.naturalHeight * k;
-          l.drawImage(image, (w - iw) / 2, (h - ih) / 2, iw, ih);
+          l.drawImage(image, (w - iw) / 2, (h - ih) / 2, iw, ih); // même cadrage que le masque CSS (contain, centré)
           const px = l.getImageData(0, 0, w, h).data;
           grains = [];
-          const pas = 2;
-          for (let y = 0; y < h; y += pas) for (let x = 0; x < w; x += pas) {
+          for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) {
             const a = px[(y * w + x) * 4 + 3] / 255;
             if (a < .08) continue;
-            const diag = (x / w + (1 - y / h)) / 2; // 0 au coin bas gauche, 1 au coin haut droit
             const v = .5 + Math.random() * 1.1;
-            grains.push({ x, y, a, t0: diag * 650 + Math.random() * 160, vx: v * (.9 + Math.random() * .5), vy: -v * (.45 + Math.random() * .5), vie: 700 + Math.random() * 700, ph: Math.random() * 6.28 });
+            grains.push({
+              x, y, a,
+              t0: ((x / w + (1 - y / h)) / 2) * 650 + Math.random() * 160, // départ : du coin bas gauche au coin haut droit
+              vx: v * (.9 + Math.random() * .5), vy: -v * (.45 + Math.random() * .5), vie: 700 + Math.random() * 700, ph: Math.random() * 6.28,
+              r0: ((x / w + y / h) / 2) * 700 + Math.random() * 160, // retour : du coin haut gauche au coin bas droit
+              ox: 50 + Math.random() * 110, oy: 40 + Math.random() * 90, dur: 550 + Math.random() * 400,
+            });
           }
           toile = document.createElement('canvas'); toile.className = 'poussiere';
-          toile.width = (w + DX) * dpr; toile.height = (h + DY) * dpr;
-          toile.style.width = `${w + DX}px`; toile.style.height = `${h + DY}px`;
-          toile.style.left = `${ours.offsetLeft}px`; toile.style.top = `${ours.offsetTop - DY}px`;
+          toile.width = (G + w + D) * dpr; toile.height = (H + h + B) * dpr;
+          toile.style.width = `${G + w + D}px`; toile.style.height = `${H + h + B}px`;
+          toile.style.left = `${ours.offsetLeft - G}px`; toile.style.top = `${ours.offsetTop - H}px`;
           marque.appendChild(toile);
           ctx = toile.getContext('2d')!; ctx.scale(dpr, dpr);
         };
-        const image_ = (t: number) => {
+        const point = (x: number, y: number, a: number, r = 2) => { ctx!.fillStyle = `rgba(255,255,255,${a})`; ctx!.fillRect(G + x, H + y, r, r); };
+        const pas = (t: number) => {
           if (!ctx || !toile) return;
           const e = t - debut;
           // la traînée s'évapore : on efface un peu de tout à chaque image
           ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0,0,0,.16)'; ctx.fillRect(0, 0, toile.width, toile.height);
           ctx.globalCompositeOperation = 'source-over';
-          let vivants = 0;
-          for (const g of grains) {
-            const d = e - g.t0;
-            if (d < 0) { vivants++; ctx.fillStyle = `rgba(255,255,255,${g.a})`; ctx.fillRect(g.x, g.y + DY, 2, 2); continue; }
-            if (d > g.vie) continue;
-            vivants++;
-            const p = d / g.vie, s = d / 16;
-            const x = g.x + g.vx * s * (1 + p) + Math.sin(g.ph + s * .12) * 3 * p;
-            const y = g.y + DY + g.vy * s * (1 + p) + Math.cos(g.ph + s * .1) * 2 * p;
-            ctx.fillStyle = `rgba(255,255,255,${g.a * (1 - p) ** 1.4})`;
-            const r = 2 - p * 1.2; ctx.fillRect(x, y, r, r);
+          let encore = 0;
+          if (mode === 'part') {
+            for (const g of grains) {
+              const d = e - g.t0;
+              if (d < 0) { encore++; point(g.x, g.y, g.a); continue; }
+              if (d > g.vie) continue;
+              encore++;
+              const p = d / g.vie, s = d / 16;
+              point(g.x + g.vx * s * (1 + p) + Math.sin(g.ph + s * .12) * 3 * p, g.y + g.vy * s * (1 + p) + Math.cos(g.ph + s * .1) * 2 * p, g.a * (1 - p) ** 1.4, 2 - p * 1.2);
+            }
+          } else {
+            for (const g of grains) {
+              const d = e - g.r0;
+              if (d < 0) { encore++; continue; }
+              if (d >= g.dur) { point(g.x, g.y, g.a); continue; }
+              encore++;
+              const p = d / g.dur, q = 1 - (1 - p) ** 3; // la poudre ralentit en se posant
+              const reste = 1 - q;
+              point(g.x - g.ox * reste + Math.sin(g.ph + p * 9) * 4 * reste, g.y - g.oy * reste + Math.cos(g.ph + p * 7) * 3 * reste, g.a * Math.min(1, p * 1.6), .8 + q * 1.2);
+            }
+            if (!encore) { pose(); return; }
           }
-          if (vivants) raf = requestAnimationFrame(image_);
+          if (encore) raf = requestAnimationFrame(pas);
+        };
+        const efface = () => { cancelAnimationFrame(raf); toile?.remove(); toile = null; ctx = null; mode = null; };
+        // l'ours redevient le vrai dessin, d'un coup, une fois toute la poudre posée
+        const pose = () => {
+          ours.style.transition = 'none';
+          marque.classList.remove('en-poussiere');
+          efface();
+          requestAnimationFrame(() => { ours.style.transition = ''; });
         };
         const defait = () => {
           if (calme.matches || !image.complete || !image.naturalWidth) return;
-          rassemble(true);
-          prepare();
+          efface(); prepare();
           marque.classList.add('en-poussiere');
-          debut = performance.now(); raf = requestAnimationFrame(image_);
+          mode = 'part'; debut = performance.now(); raf = requestAnimationFrame(pas);
         };
-        const rassemble = (vite = false) => {
+        const revient = () => {
+          if (!toile || !ctx) { marque.classList.remove('en-poussiere'); return; }
           cancelAnimationFrame(raf);
-          const t = toile; toile = null; ctx = null;
-          if (t) { if (vite) t.remove(); else { t.style.transition = 'opacity .4s'; t.style.opacity = '0'; setTimeout(() => t.remove(), 450); } }
-          marque.classList.remove('en-poussiere');
+          ctx.clearRect(0, 0, toile.width, toile.height);
+          mode = 'revient'; debut = performance.now(); raf = requestAnimationFrame(pas);
         };
         marque.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') defait(); });
-        marque.addEventListener('pointerleave', () => rassemble());
+        marque.addEventListener('pointerleave', revient);
       });
     </script>
     <script>

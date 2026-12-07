@@ -84,7 +84,6 @@ const ld = [{ '@type': 'WebPage', '@id': new URL(href(lang), Astro.site).href, n
           e.preventDefault();
           var o = c.classList.toggle('ouvert');
           b.setAttribute('aria-expanded', String(o));
-          if (o && innerWidth < 900) setTimeout(function () { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120);
           if (o) { var t = c.querySelector('.appeler'); if (t) setTimeout(function () { t.focus({ preventScroll: true }); }, 400); }
         });
       })();
@@ -94,7 +93,7 @@ const ld = [{ '@type': 'WebPage', '@id': new URL(href(lang), Astro.site).href, n
   <div class="titre-section"><h2>{C.soinsT}</h2><p>{C.soinsP}</p></div>
   <nav class="dossiers" aria-label={C.soinsT}>
     {PRATIQUES.map((p, i) => (
-      <a class:list={['dossier', { ouvert: i === 0 }]} data-famille={FAMILLE[p.slug]} style={`--i:${i};--x:${[0, 34, 60, 16, 46, 10, 38, 56][i % 8]}%`} href={href(lang, `pratiques/${p.slug}`)}>
+      <a class:list={['dossier', { ouvert: i === PRATIQUES.length - 1 }]} data-famille={FAMILLE[p.slug]} style={`--i:${i};--x:${[0, 34, 60, 16, 46, 10, 38, 56][i % 8]}%`} href={href(lang, `pratiques/${p.slug}`)}>
         <span class="onglet-rang">
           <span class="onglet-pousse"></span><span class="coin g"></span>
           <span class="onglet grain"><Icone n={ICONE_PRATIQUE[p.slug]} /><h3><span class="t-long">{court(p.titre[lang])}</span><span class="t-court">{court(p.titre[lang]).split(/ (et|and) /)[0]}</span></h3><b class="dossier-num">{String(i + 1).padStart(2, '0')}</b></span>
