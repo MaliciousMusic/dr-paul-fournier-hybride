@@ -14,5 +14,5 @@
 /*.webp
   Cache-Control: public, max-age=604800
 
-/topo.svg
+/*.png
   Cache-Control: public, max-age=604800

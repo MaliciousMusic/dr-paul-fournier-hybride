@@ -1,5 +1,5 @@
 ---
-// The team: who the patient meets besides Paul. A portrait when there is one, the initials over the contour lines meanwhile.
+// The team: who the patient meets besides Paul. A portrait when there is one, the initials on a grained gradient meanwhile.
 import { EQUIPE } from '../config';
 import { asset, type Lang } from '../i18n';
 import Todo from './Todo.astro';
@@ -11,13 +11,13 @@ const C = {
 const initiales = (p: (typeof EQUIPE)[number]) => `${p.prenom[0]}${p.nom ? p.nom[0] : ''}`;
 ---
 <section id="equipe" class="equipe" aria-labelledby="equipe-titre">
-  <div class="equipe-intro tuile">
+  <div class="equipe-intro plateau">
     <h2 id="equipe-titre">{C.titre}</h2>
     <p>{C.texte}</p>
   </div>
   {EQUIPE.map((p) => (
-    <article class="membre tuile">
-      <div class="membre-photo topo">
+    <article class="membre verre">
+      <div class="membre-photo grain">
         {p.photo
           ? <img src={asset(p.photo)} alt={`${p.prenom} ${p.nom}`.trim()} width="480" height="600" loading="lazy" decoding="async" />
           : <><span class="membre-initiales" aria-hidden="true">{initiales(p)}</span></>}

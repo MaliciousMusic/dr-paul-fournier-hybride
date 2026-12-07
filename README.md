@@ -1,15 +1,17 @@
 # Site du Dr Paul Fournier : version hybride
 
-Nouvelle version du site, qui fond le noir et blanc du site d'origine (`dr-paul-fournier-site`) dans la charte v2 de FRAMEWORK
-(décisions D7 et D8 de `bikecad-framework/docs/COMPOSANTS-UI.md`) :
+Refonte de décembre 2026, assemblée à partir du cahier de propositions (`cahier/index.html`) et de la fusion (`cahier/fusion.html`),
+pistes retenues « Lagon d'abord » et « Marine d'après l'ours » :
 
-- **De FRAMEWORK** : surfaces plates en trois paliers (creux, posé, relevé), grain au pixel, rayons 9 / 14 / 20, retrait de 10 px,
-  une seule action principale par écran, navigation en segments dans un puits, lueur de « choisi » qui monte du bas
-  (`src/scripts/lueur.js`, repris de `bikecad-framework/src/lueur.js`), IBM Plex Sans pour le texte, Oxanium SemiBold pour les titres et les libellés (comme le site de FRAMEWORK).
-- **Du site de Paul** : titres qui remplissent leur boîte, règle de carte, bandeau des
-  pratiques à tirer, courbes de niveau devenues un fond de vagues de lumière animées derrière les cartes (`src/scripts/vagues.js`), logo dont la vis se revisse, ouverture de l'implant, retour haptique.
-- **Trois thèmes**, au choix dans l'en-tête et gardés pour la visite suivante : **blanc** (par défaut, nappes graphite), **bleu clair**
-  (turquoise lumineux, fonds unis sans grain) et **noir** (jetons de FRAMEWORK tels quels, nappes blanches). Le pied de page est noir dans les trois.
+- **Le logo** : l'ours marine pointillé (`public/logo/`), toujours posé sur blanc (pastille blanche dans l'en-tête, le menu et le pied).
+- **Matières** : cartes en verre dépoli, plateaux creusés pour les infos pratiques et les champs, dégradés avec grain pour les soins,
+  le premier écran, les têtes de page, les appels et le pied. Fond de page maillé très doux.
+- **Deux températures** : les soins techniques (implants, os, reconstruction, 3D) d'un côté, ceux du confort et de l'apparence de l'autre
+  (`src/data/icones.ts`).
+- **Navigation** : un dock en bas (accueil, soins, lieux, menu, rendez-vous) et un menu plein écran (un vrai `<dialog>`).
+- **Typo** : Manrope (texte et titres) et Geist Mono (libellés), auto-hébergées. Icônes dessinées pour le cabinet (`src/components/Icone.astro`).
+- **Trois thèmes**, gardés pour la visite suivante : **marine** (par défaut, l'encre du logo), **lagon** (turquoise, rendez-vous en corail)
+  et **nuit**.
 
 
 Version de travail du site vitrine du Dr Paul Fournier, chirurgien-dentiste à Clermont-Ferrand et Brioude.

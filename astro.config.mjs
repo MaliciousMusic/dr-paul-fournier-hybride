@@ -8,6 +8,8 @@ export default defineConfig({
   trailingSlash: 'always',
   // The stylesheet is small: inside each page, it no longer holds up the first display
   build: { inlineStylesheets: 'always' },
+  // fonts stay files, never data: URLs, so the content security policy (font-src 'self') lets them through
+  vite: { build: { assetsInlineLimit: 0 } },
   integrations: [
     sitemap({
       lastmod: new Date(),

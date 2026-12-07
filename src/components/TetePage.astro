@@ -1,12 +1,11 @@
 ---
-// Top of every inner page: breadcrumb, the title filling the width, then the answer in one sentence.
+// Top of every inner page: a grained gradient band (the theme's hero gradient), breadcrumb, the title, then the answer in one sentence.
 import { href, UI, type Lang } from '../i18n';
 interface Props { lang: Lang; titre: string; chapo?: string; sur?: string; parent?: { nom: string; chemin: string } }
 const { lang, titre, chapo, sur, parent } = Astro.props;
 const bas = chapo || Astro.slots.has('default');
 ---
-<header class="tete-page topo">
-  <div class="tete-page-in">
+<header class="tete-page grain">
     <div class="tete-page-haut">
       <p class="fil"><a href={href(lang)}>{UI[lang].accueil}</a>{parent && <> / <a href={href(lang, parent.chemin)}>{parent.nom}</a></>}</p>
       {sur && <span class="sur">{sur}</span>}
@@ -18,6 +17,4 @@ const bas = chapo || Astro.slots.has('default');
         <slot />
       </div>
     )}
-  </div>
-  <div class="regle" aria-hidden="true"></div>
 </header>

@@ -17,7 +17,7 @@ export const href = (lang: Lang, path = '') => {
 export const UI = {
   fr: {
     menu: 'Menu',
-    theme: 'Thème', themeBlanc: 'Blanc', themeBleu: 'Bleu clair', themeNoir: 'Noir',
+    theme: 'Thème', themeMarine: 'Marine', themeLagon: 'Lagon', themeNuit: 'Nuit', fermer: 'Fermer le menu', accueilCourt: 'Accueil', rdvCourt: 'Rendez-vous', lieuxCourt: 'Lieux et horaires',
     appeler: 'Prendre rendez-vous',
     appelerCourt: 'Prendre rendez-vous',
     adresser: 'Adresser un patient',
@@ -32,7 +32,7 @@ export const UI = {
   },
   en: {
     menu: 'Menu',
-    theme: 'Theme', themeBlanc: 'White', themeBleu: 'Light blue', themeNoir: 'Black',
+    theme: 'Theme', themeMarine: 'Navy', themeLagon: 'Lagoon', themeNuit: 'Night', fermer: 'Close the menu', accueilCourt: 'Home', rdvCourt: 'Appointment', lieuxCourt: 'Places and hours',
     appeler: 'Book an appointment',
     appelerCourt: 'Book an appointment',
     adresser: 'Refer a patient',

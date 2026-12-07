@@ -4,10 +4,10 @@ import { DRAFT, PRATICIEN, LIEUX, adresseComplete, telIntl } from '../config';
 import { UI, asset, href, type Lang } from '../i18n';
 import { NAV, nomCat } from '../data/categories';
 import { grapheBase } from '../seo';
-import texte from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url';
-import libelle from '@fontsource-variable/oxanium/files/oxanium-latin-wght-normal.woff2?url';
+import texte from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import libelle from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url';
 import Todo from '../components/Todo.astro';
-import Logo from '../components/Logo.astro';
+import Icone from '../components/Icone.astro';
 
 interface Props { lang: Lang; titre: string; description: string; chemin?: string; ld?: object[]; sansTraduction?: boolean; ouverture?: boolean; affiche?: string; affichePetite?: string }
 const { lang, titre, description, chemin = '', ld = [], sansTraduction = false, ouverture = false, affiche = '', affichePetite = '' } = Astro.props;
@@ -19,6 +19,9 @@ const autre: Lang = lang === 'fr' ? 'en' : 'fr';
 const vers = sansTraduction ? href(autre) : href(autre, chemin);
 const tel = PRATICIEN.telephone;
 const appel = tel ? `tel:${telIntl(tel)}` : href(lang, 'contact');
+const COULEURS = { marine: '#eef2f8', lagon: '#eaf5f6', nuit: '#061230' };
+const THEMES = [['marine', t.themeMarine, 'soleil'], ['lagon', t.themeLagon, 'goutte'], ['nuit', t.themeNuit, 'lune']] as const;
+const ici = (c: string) => (c === '' ? chemin === '' : chemin.startsWith(c)) ? 'page' : undefined;
 const graphe = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...grapheBase(site, lang), ...ld] });
 const image = new URL(asset('og.png'), site).href;
 const imageAlt = `${PRATICIEN.nom}, ${PRATICIEN.titre[lang].toLowerCase()}`;
@@ -29,7 +32,7 @@ const MOTS = {
 };
 ---
 <!doctype html>
-<html lang={lang} data-theme="blanc">
+<html lang={lang} data-theme="marine">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -43,9 +46,9 @@ const MOTS = {
       <link rel="alternate" hreflang="en" href={alt('en')} />
       <link rel="alternate" hreflang="x-default" href={alt('fr')} />
     </>}
-    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={asset('favicon.png')} type="image/png" />
     <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
-    <meta name="theme-color" content="#ffffff" id="couleur-theme" />
+    <meta name="theme-color" content="#eef2f8" id="couleur-theme" />
     <meta name="author" content="Dr Paul Fournier" />
     <meta name="geo.region" content="FR-63" />
     <meta name="geo.placename" content={PRATICIEN.ville} />
@@ -69,29 +72,17 @@ const MOTS = {
     <link rel="preload" href={texte} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={libelle} as="font" type="font/woff2" crossorigin />
     <script is:inline>
-      // Blanc ou noir : le choix du visiteur, gardé ; sinon le blanc de Paul. Posé avant le premier affichage, sans éclair.
+      // Marine, lagon ou nuit : le choix du visiteur, gardé ; sinon le marine du logo. Posé avant le premier affichage, sans éclair.
       (function () {
-        var t = 'blanc';
+        var t = 'marine';
         try { t = localStorage.getItem('theme') || t; } catch (e) {}
-        if (t !== 'noir' && t !== 'bleu') t = 'blanc';
+        if (t !== 'lagon' && t !== 'nuit') t = 'marine';
         document.documentElement.dataset.theme = t;
-        var m = document.getElementById('couleur-theme'); if (m) m.content = { blanc: '#f4f3f0', bleu: '#e4f6f8', noir: '#1b1a18' }[t];
+        var m = document.getElementById('couleur-theme'); if (m) m.content = { marine: '#eef2f8', lagon: '#eaf5f6', nuit: '#061230' }[t];
       })();
     </script>
     {affiche && <link rel="preload" href={affiche} imagesrcset={affichePetite ? `${affichePetite} 800w, ${affiche} 1280w` : undefined} imagesizes="100vw" as="image" fetchpriority="high" />}
     <script type="application/ld+json" set:html={graphe} />
-    {ouverture && (
-      <script is:inline>
-        // The opening plays once per visit, never for those who asked for less motion.
-        (function () {
-          try { if (sessionStorage.getItem('ouverture')) return; sessionStorage.setItem('ouverture', '1'); } catch (e) { return; }
-          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-          document.documentElement.classList.add('splash');
-          // safety: whatever happens, the page never stays hidden behind the opening
-          setTimeout(function () { document.documentElement.classList.remove('splash', 'splash-descend', 'splash-nom'); }, 8000);
-        })();
-      </script>
-    )}
     <script is:inline>
       // Haptics: a short tick under the finger on each control, never a sound. Android: the vibrator.
       // iPhone (Safari 18 and later): the system tick of a hidden switch. Computers have nothing to feel, so nothing happens.
@@ -121,44 +112,53 @@ const MOTS = {
     </script>
   </head>
   <body>
-    <canvas class="fond-vagues vague" data-graine="page" aria-hidden="true"></canvas>
     <a class="saut" href="#contenu">{t.skip}</a>
     <header class="tete">
-      <div class="tete-haut topo">
-        <div class="tete-in">
-          <a class="marque" href={href(lang)}><Logo /><span class="marque-nom">{PRATICIEN.nom}<small class="marque-titre">{PRATICIEN.titre[lang]}</small></span></a>
-          <nav class="nav" aria-label="Navigation">
-            {NAV.map((c) => <a href={href(lang, c)} data-t={nomCat(c, lang)} aria-current={chemin.startsWith(c) ? 'page' : undefined}>{nomCat(c, lang)}</a>)}
-            <a class="langue" href={vers} hreflang={autre} data-t={autre.toUpperCase()}>{autre.toUpperCase()}</a>
-          </nav>
-          <div class="theme" role="group" aria-label={t.theme}>
-            <button type="button" data-theme-choix="blanc" aria-pressed="true" title={t.themeBlanc}><span class="visuellement-cache">{t.themeBlanc}</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" /></svg></button>
-            <button type="button" data-theme-choix="bleu" aria-pressed="false" title={t.themeBleu}><span class="visuellement-cache">{t.themeBleu}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M12 3.2c3.4 4.2 6 7.6 6 10.9a6 6 0 0 1-12 0c0-3.3 2.6-6.7 6-10.9Z" /></svg></button>
-            <button type="button" data-theme-choix="noir" aria-pressed="false" title={t.themeNoir}><span class="visuellement-cache">{t.themeNoir}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z" /></svg></button>
-          </div>
-          <details class="mobile">
-            <summary class="burger">{t.menu}<span class="barres" aria-hidden="true"><i></i><i></i><i></i></span></summary>
-            <div class="mobile-in">
-              {NAV.map((c, i) => <a href={href(lang, c)} style={`--i:${i}`} aria-current={chemin.startsWith(c) ? 'page' : undefined}>{nomCat(c, lang)}</a>)}
-              <a href={vers} hreflang={autre} style={`--i:${NAV.length}`}>{lang === 'fr' ? 'English' : 'Français'}</a>
-              <div class="mobile-theme"><span>{t.theme}</span><div class="theme" role="group" aria-label={t.theme}>
-              <button type="button" data-theme-choix="blanc" aria-pressed="true" title={t.themeBlanc}><span class="visuellement-cache">{t.themeBlanc}</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" /></svg></button>
-              <button type="button" data-theme-choix="bleu" aria-pressed="false" title={t.themeBleu}><span class="visuellement-cache">{t.themeBleu}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M12 3.2c3.4 4.2 6 7.6 6 10.9a6 6 0 0 1-12 0c0-3.3 2.6-6.7 6-10.9Z" /></svg></button>
-              <button type="button" data-theme-choix="noir" aria-pressed="false" title={t.themeNoir}><span class="visuellement-cache">{t.themeNoir}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z" /></svg></button>
-          </div></div>
+      <a class="marque" href={href(lang)}><span class="ours"><img src={asset('logo/ours-blanc-160.webp')} alt="" width="130" height="160" /></span><span class="marque-nom">{PRATICIEN.nom}<small>{PRATICIEN.titre[lang]} · {PRATICIEN.ville}</small></span></a>
+      <nav class="nav" aria-label="Navigation">
+        {NAV.map((c) => <a href={href(lang, c)} aria-current={ici(c)}>{nomCat(c, lang)}</a>)}
+      </nav>
+      <div class="tete-outils">
+        <a class="langue" href={vers} hreflang={autre}>{autre.toUpperCase()}</a>
+        <div class="theme" role="group" aria-label={t.theme}>
+              {THEMES.map(([id, nom, ic]) => <button type="button" data-theme-choix={id} aria-pressed={id === 'marine' ? 'true' : 'false'} title={nom}><span class="visuellement-cache">{nom}</span><Icone n={ic} /></button>)}
             </div>
-          </details>
-        </div>
-      </div>
-      <div class="sous-tete">
-        <a class="btn btn-plein" href={appel}><span class="cta-in"><svg class="cta-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3.5L11 8 8.5 9.5c1 2.5 3.5 5 6 6L16 13l5 1.500V18c0 1.500-1 3-3 3C10 21 3 14 3 6c0-1.500 1.500-3 3-3Z" /></svg>{t.appelerCourt}</span></a>
-        <a class="btn btn-contour" href={href(lang, 'confreres')}><span class="cta-in"><svg class="cta-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3.5L11 8 8.5 9.5c1 2.5 3.5 5 6 6L16 13l5 1.500V18c0 1.500-1 3-3 3C10 21 3 14 3 6c0-1.500 1.500-3 3-3Z" /></svg>{t.adresser}</span></a>
+        <button class="rond" type="button" data-menu-ouvre aria-haspopup="dialog" aria-controls="menu-plein"><Icone n="menu" /><span class="visuellement-cache">{t.menu}</span></button>
       </div>
     </header>
+    <nav class="dock" aria-label={t.menu}>
+      <a href={href(lang)} aria-current={ici('')} title={t.accueilCourt}><Icone n="maison" /><span class="visuellement-cache">{t.accueilCourt}</span></a>
+      <a href={href(lang, 'pratiques')} aria-current={ici('pratiques')} title={nomCat('pratiques', lang)}><Icone n="dent" /><span class="visuellement-cache">{nomCat('pratiques', lang)}</span></a>
+      <a href={href(lang, 'contact')} aria-current={ici('contact')} title={t.lieuxCourt}><Icone n="lieu" /><span class="visuellement-cache">{t.lieuxCourt}</span></a>
+      <button type="button" data-menu-ouvre aria-haspopup="dialog" aria-controls="menu-plein" title={t.menu}><Icone n="menu" /><span class="visuellement-cache">{t.menu}</span></button>
+      <a class="rdv" href={appel}><Icone n="calendrier" /><span class="lib">{t.rdvCourt}</span><span class="visuellement-cache">{t.appeler}</span></a>
+    </nav>
+    <dialog class="menu-plein" id="menu-plein" aria-label={t.menu}>
+      <div class="menu-fond grain">
+        <div class="menu-haut">
+          <a class="marque" href={href(lang)}><span class="ours"><img src={asset('logo/ours-blanc-160.webp')} alt="" width="130" height="160" /></span><span class="marque-nom">{PRATICIEN.nom}</span></a>
+          <button class="rond" type="button" data-menu-ferme><Icone n="fermer" /><span class="visuellement-cache">{t.fermer}</span></button>
+        </div>
+        <div class="menu-corps">
+          <nav class="menu-liens" aria-label="Navigation">
+            <a href={href(lang)} aria-current={ici('')}>{t.accueil}</a>
+            {NAV.map((c) => <a href={href(lang, c)} aria-current={ici(c)}>{nomCat(c, lang)}</a>)}
+          </nav>
+          <div class="menu-cote">
+            {LIEUX.map((l) => <div class="verre"><span class="mono">{l.usage[lang]}</span><b>{l.nom[lang]}</b>{l.telephone && <a href={`tel:${telIntl(l.telephone)}`}>{l.telephone}</a>}</div>)}
+            <div class="actions"><a class="btn btn-plein" href={appel}>{t.appeler}</a><a class="btn btn-contour" href={href(lang, 'confreres')}>{t.adresser}</a></div>
+          </div>
+        </div>
+        <div class="menu-bas">
+          <div class="theme" role="group" aria-label={t.theme}>
+              {THEMES.map(([id, nom, ic]) => <button type="button" data-theme-choix={id} aria-pressed={id === 'marine' ? 'true' : 'false'} title={nom}><span class="visuellement-cache">{nom}</span><Icone n={ic} /></button>)}
+            </div>
+          <a class="langue" href={vers} hreflang={autre}>{lang === 'fr' ? 'English' : 'Français'}</a>
+        </div>
+      </div>
+    </dialog>
     <script>
-      import '../scripts/lueur.js';
-      import '../scripts/vagues.js';
-      // Blanc / bleu / noir : les deux bascules (en-tête et menu) tiennent le même état ; le choix est gardé pour la visite suivante
+      // Marine / lagon / nuit : les deux bascules (en-tête et menu) tiennent le même état ; le choix est gardé pour la visite suivante
       const racine = document.documentElement;
       const choix = document.querySelectorAll<HTMLButtonElement>('[data-theme-choix]');
       const montre = () => choix.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeChoix === racine.dataset.theme)));
@@ -168,57 +168,23 @@ const MOTS = {
         racine.classList.add('theme-bascule');
         racine.dataset.theme = t;
         try { localStorage.setItem('theme', t); } catch (e) {}
-        document.getElementById('couleur-theme')?.setAttribute('content', ({ blanc: '#f4f3f0', bleu: '#e4f6f8', noir: '#1b1a18' } as Record<string, string>)[t]);
+        document.getElementById('couleur-theme')?.setAttribute('content', ({ marine: '#eef2f8', lagon: '#eaf5f6', nuit: '#061230' } as Record<string, string>)[t]);
         montre();
-        setTimeout(() => racine.classList.remove('theme-bascule'), 400);
+        setTimeout(() => racine.classList.remove('theme-bascule'), 450);
       }));
       montre();
-      // Menu: press feedback, folding animation on close, and it closes with Escape or a click elsewhere.
-      const menu = document.querySelector<HTMLDetailsElement>('details.mobile');
-      const bouton = menu?.querySelector('summary');
-      const panneau = menu?.querySelector('.mobile-in');
-      if (menu && bouton && panneau) {
-        const fermer = () => {
-          if (!menu.open || menu.classList.contains('ferme')) return;
-          const fin = () => { menu.classList.remove('ferme'); menu.open = false; };
-          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return fin();
-          menu.classList.add('ferme');
-          panneau.addEventListener('animationend', function suite(e) {
-            if (e.target !== panneau) return;
-            panneau.removeEventListener('animationend', suite);
-            fin();
-          });
-        };
-        bouton.addEventListener('click', (e) => {
-          bouton.classList.remove('presse');
-          void bouton.offsetWidth;
-          bouton.classList.add('presse');
-          if (menu.open) { e.preventDefault(); fermer(); }
-        });
-        bouton.addEventListener('animationend', () => bouton.classList.remove('presse'));
-        document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) fermer(); });
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { fermer(); bouton.focus(); } });
-      }
-      // The logo, pressed, screws its implant in before going home; on the home page itself it only brings the top back
-      const marque = document.querySelector<HTMLAnchorElement>('a.marque');
-      const logo = marque?.querySelector('.logo');
-      marque?.addEventListener('click', (e) => {
-        if (!logo || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        e.preventDefault();
-        logo.classList.remove('visse');
-        void logo.getBoundingClientRect();
-        logo.classList.add('visse');
-        const ici = new URL(marque.href).pathname === location.pathname;
-        if (ici) scrollTo({ top: 0, behavior: 'smooth' });
-        else setTimeout(() => { location.href = marque.href; }, 560);
-      });
+      // Le menu plein écran : un vrai dialogue (Échap le ferme, le focus y reste), ouvert depuis l'en-tête ou le dock
+      const menu = document.getElementById('menu-plein') as HTMLDialogElement | null;
+      document.querySelectorAll('[data-menu-ouvre]').forEach((b) => b.addEventListener('click', () => menu?.showModal()));
+      menu?.querySelector('[data-menu-ferme]')?.addEventListener('click', () => menu.close());
+      menu?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) menu.close(); });
     </script>
     <main id="contenu"><slot /></main>
     <script is:inline>
       // Titles never cut a word: when a word is wider than its box, the title steps down until it fits,
       // and every title of the same grid takes the smallest size, so the tiles stay alike. Without JavaScript, CSS breaks the word.
       (function () {
-        var SEL = 'main h1:not(.accueil-nom), main h2, main h3, .pied-nom';
+        var SEL = 'main h1, main h2, main h3';
         document.documentElement.classList.add('ajuste');
         function ajuste() {
           var titres = [].slice.call(document.querySelectorAll(SEL)), groupes = new Map(), groupeDe = new Map();
@@ -229,7 +195,7 @@ const MOTS = {
             el.style.overflowWrap = '';
             while (el.scrollWidth > el.clientWidth + 1 && fs > min) { fs -= 1; el.style.fontSize = fs + 'px'; }
             if (el.scrollWidth > el.clientWidth + 1) el.style.overflowWrap = 'anywhere'; // last resort, never wider than the screen
-            var g = el.closest('.bento, .equipe, .annexes-grille') || el;
+            var g = el.closest('.soins, .equipe, .annexes-grille, .appels') || el;
             groupeDe.set(el, g);
             groupes.set(g, Math.min(groupes.has(g) ? groupes.get(g) : Infinity, fs));
           });
@@ -242,27 +208,29 @@ const MOTS = {
         addEventListener('resize', plusTard, { passive: true });
       })();
     </script>
-    <footer class="pied topo sombre">
-      <div class="regle" aria-hidden="true"></div>
-      <div class="pied-grille">
-          <div>
-            <strong>{PRATICIEN.nom}</strong><br />
-            {PRATICIEN.titre[lang]}, {PRATICIEN.ville}<br />
-            {PRATICIEN.orientation[lang]}<br />
-            {PRATICIEN.ordre[lang]}<br />
-            RPPS {PRATICIEN.rpps || <Todo />}
-          </div>
-          <ul>
-            {LIEUX.map((l) => <li>{l.nom[lang]} : {adresseComplete(l) || <Todo />}{l.telephone && <><br /><a href={`tel:${telIntl(l.telephone)}`}>{l.telephone}</a></>}</li>)}
-          </ul>
-          <ul>
-            <li><a href={href(lang, 'mentions-legales')}>{t.mentions}</a></li>
-            <li><a href={href(lang, 'confidentialite')}>{t.confidentialite}</a></li>
-          </ul>
-          <div class="pied-geo">45°46′ N<br />3°05′ E<br />{PRATICIEN.ville}</div>
+    <footer class="pied grain">
+      <div class="pied-haut">
+        <span class="ours grand"><img src={asset('logo/ours-blanc-480.webp')} alt={`Logo du ${PRATICIEN.nom}`} width="390" height="480" loading="lazy" /></span>
+        <p class="pied-nom">Paul<br />Fournier</p>
       </div>
-      <p class="pied-nom">{PRATICIEN.nom}</p>
-      <p class="pied-bas">{t.accesSoins}</p>
+      <div class="pied-grille">
+        <div>
+          <strong>{PRATICIEN.nom}</strong><br />
+          {PRATICIEN.titre[lang]}, {PRATICIEN.ville}<br />
+          {PRATICIEN.orientation[lang]}<br />
+          {PRATICIEN.ordre[lang]}<br />
+          RPPS {PRATICIEN.rpps || <Todo />}
+        </div>
+        <ul>
+          {LIEUX.map((l) => <li><strong>{l.nom[lang]}</strong><br />{adresseComplete(l) || l.usage[lang]}{l.telephone && <><br /><a href={`tel:${telIntl(l.telephone)}`}>{l.telephone}</a></>}</li>)}
+        </ul>
+        <ul>
+          <li><a href={href(lang, 'confreres')}>{t.adresser}</a></li>
+          <li><a href={href(lang, 'mentions-legales')}>{t.mentions}</a></li>
+          <li><a href={href(lang, 'confidentialite')}>{t.confidentialite}</a></li>
+        </ul>
+      </div>
+      <div class="pied-bas"><span>{t.accesSoins}</span><span>45°46′ N · 3°05′ E · {PRATICIEN.ville}</span></div>
     </footer>
   </body>
 </html>

@@ -1,14 +1,14 @@
 ---
-// The landing: the two calls to action and the video at first sight, the practices half in view at the foot of the screen, then the team, the colleagues and the contact.
+// The landing (December 2026 redesign): a grained hero with the two calls and the two practices, the eight treatments in two
+// temperatures, places and week, the team, then the colleagues and the contact.
 import Base from '../../layouts/Base.astro';
-import VideoFond from '../../components/VideoFond.astro';
-import OuvertureImplant from '../../components/OuvertureImplant.astro';
-import Defile from '../../components/Defile.astro';
+import Icone from '../../components/Icone.astro';
 import Equipe from '../../components/Equipe.astro';
-import { DRAFT, PRATICIEN } from '../../config';
+import { LIEUX, PRATICIEN, telIntl } from '../../config';
+import { PRATIQUES } from '../../data/pratiques';
+import { ICONE_PRATIQUE, FAMILLE } from '../../data/icones';
 import { CATEGORIES } from '../../data/categories';
-import { VIDEOS, VIDEO_DEMO } from '../../data/medias';
-import { UI, asset, href, localePaths, type Lang } from '../../i18n';
+import { UI, href, localePaths, type Lang } from '../../i18n';
 
 export function getStaticPaths() { return localePaths(); }
 const lang = Astro.props.lang as Lang;
@@ -20,6 +20,14 @@ const C = {
     desc: `Dr Paul Fournier, chirurgien-dentiste à ${v} (Jaude) et Brioude : implants dentaires, greffe osseuse, dents de sagesse, chirurgie sous anesthésie générale. Rendez-vous par téléphone.`,
     h1: 'Docteur Paul Fournier, chirurgien-dentiste',
     voir: 'Voir',
+    sur: 'Dr Paul Fournier, chirurgien-dentiste',
+    accroche: 'Implants, os et dents de sagesse',
+    chapo: `À ${v} (Jaude) et à Brioude, au cabinet, ou à la clinique sous anesthésie générale.`,
+    soinsT: 'Les soins', soinsP: 'Huit pratiques, expliquées simplement. Chacune a sa page.',
+    lieuxT: 'Où consulter', semaineT: 'Cette semaine', semaine: 'Les horaires de chaque lieu seront publiés ici. En attendant, le secrétariat vous répond au téléphone.',
+    jours: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
+    confT: 'Adresser un patient', confP: 'Pour les chirurgiens-dentistes et les médecins : un cas à confier, une réponse directe du Dr Fournier.',
+    contactT: 'Prendre rendez-vous', contactP: 'Par téléphone, au cabinet de Jaude ou de Brioude.',
     lieux: 'Cabinets dentaires de Jaude à Clermont-Ferrand et de Brioude, et la clinique. Rendez-vous par téléphone.',
   },
   en: {
@@ -27,25 +35,67 @@ const C = {
     desc: `Dr Paul Fournier, dental surgeon in ${v} (Jaude) and Brioude, France: dental implants, bone grafts, wisdom teeth, surgery under general anaesthesia. Appointments by phone.`,
     h1: 'Doctor Paul Fournier, dental surgeon',
     voir: 'See',
+    sur: 'Dr Paul Fournier, dental surgeon',
+    accroche: 'Implants, bone and wisdom teeth',
+    chapo: `In ${v} (Jaude) and Brioude, at the practice, or at the clinic under general anaesthesia.`,
+    soinsT: 'Treatments', soinsP: 'Eight treatments, explained simply. Each one has its own page.',
+    lieuxT: 'Where to see us', semaineT: 'This week', semaine: 'Opening hours for each place will be published here. Meanwhile, the secretariat answers by phone.',
+    jours: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    confT: 'Refer a patient', confP: 'For dentists and physicians: a case to refer, a direct answer from Dr Fournier.',
+    contactT: 'Book an appointment', contactP: 'By phone, at the Jaude or Brioude practice.',
     lieux: 'Dental practices at Jaude in Clermont-Ferrand and in Brioude, and the clinic. Appointments by phone.',
   },
 }[lang];
 const tuile = (c: keyof typeof CATEGORIES) => ({ h: href(lang, c), nom: CATEGORIES[c].nom[lang], p: CATEGORIES[c].phrase[lang] });
 const confreres = tuile('confreres'), contact = tuile('contact');
-// The film of the first screen, and its still, fetched first: it is the largest thing on the screen
-const film = VIDEOS[0].src || !DRAFT ? VIDEOS[0] : VIDEO_DEMO;
+const appel = PRATICIEN.telephone ? `tel:${telIntl(PRATICIEN.telephone)}` : contact.h;
 const ld = [{ '@type': 'WebPage', '@id': new URL(href(lang), Astro.site).href, name: C.titre, about: { '@id': `${new URL('/', Astro.site).href}#paul-fournier` }, inLanguage: lang }];
 ---
-<Base lang={lang} titre={C.titre} description={C.desc} ld={ld} ouverture affiche={film.poster ? asset(film.poster) : undefined} affichePetite={'posterPetit' in film && film.posterPetit ? asset(film.posterPetit) : undefined}>
-  <OuvertureImplant lang={lang} />
-  <section class="accueil">
-    <h1 class="accueil-nom">{C.h1}</h1>
-    <VideoFond video={film} lang={lang} />
+<Base lang={lang} titre={C.titre} description={C.desc} ld={ld}>
+  <section class="heros grain" aria-labelledby="titre-accueil">
+    <div>
+      <h1 id="titre-accueil"><span class="h1-sur">{C.sur}</span>{C.accroche}</h1>
+      <p class="chapo">{C.chapo}</p>
+      <div class="actions"><a class="btn btn-plein" href={appel}>{t.appeler}</a><a class="btn btn-contour" href={confreres.h}>{t.adresser}</a></div>
+    </div>
+    <div class="heros-cote">
+      {LIEUX.filter((l) => l.adresse).map((l) => (
+        <div class="verre"><span class="mono">{l.nom[lang]}</span><b>{l.adresse}, {l.ville}</b><span class="note">{l.usage[lang]}</span>{l.telephone && <a href={`tel:${telIntl(l.telephone)}`}>{l.telephone}</a>}</div>
+      ))}
+    </div>
   </section>
-  <Defile lang={lang} />
+
+  <div class="titre-section"><h2>{C.soinsT}</h2><p>{C.soinsP}</p></div>
+  <nav class="soins" aria-label={C.soinsT}>
+    {PRATIQUES.map((p) => (
+      <a class="soin grain arc" data-famille={FAMILLE[p.slug]} href={href(lang, `pratiques/${p.slug}`)}>
+        <Icone n={ICONE_PRATIQUE[p.slug]} />
+        <div class="suite"><h3>{p.titre[lang]}</h3><Icone n="fleche" /></div>
+      </a>
+    ))}
+  </nav>
+
+  <div class="titre-section"><h2>{C.lieuxT}</h2></div>
+  <section class="bande" aria-label={C.lieuxT}>
+    <div class="bande-lieux">
+      {LIEUX.map((l) => <div class="verre"><h3>{l.nom[lang]}</h3><p>{l.adresse ? `${l.adresse}, ${l.cp} ${l.ville}` : l.usage[lang]}</p>{l.telephone && <a href={`tel:${telIntl(l.telephone)}`}>{l.telephone}</a>}</div>)}
+    </div>
+    <div class="semaine-carte plateau">
+      <span class="sur">{C.semaineT}</span>
+      <div class="semaine" id="semaine">{C.jours.map((j) => <span>{j}</span>)}</div>
+      <p>{C.semaine}</p>
+      <a class="btn btn-contour" href={contact.h} style="justify-self:start">{contact.nom}</a>
+    </div>
+  </section>
+  <script is:inline>
+    // today's day, in the cream dot of the calendar (Monday first)
+    (function () { var s = document.getElementById('semaine'); if (s) s.children[(new Date().getDay() + 6) % 7].classList.add('auj'); })();
+  </script>
+
   <Equipe lang={lang} />
-  <section class="bento bento-deux">
-    <a class="tuile" href={confreres.h}><h2>{confreres.nom}</h2><p>{confreres.p}</p><span class="fleche">{C.voir}</span></a>
-    <a class="tuile" href={contact.h}><h2>{contact.nom}</h2><p>{C.lieux}</p><span class="fleche">{C.voir}</span></a>
+
+  <section class="appels">
+    <a class="appel grain arc" href={confreres.h}><div><span class="sur" style="color:inherit;opacity:.8">{confreres.nom}</span><h2>{C.confT}</h2><p>{C.confP}</p></div><span class="btn btn-blanc">{C.voir}</span></a>
+    <a class="appel chaud grain arc" href={contact.h}><div><span class="sur" style="color:inherit;opacity:.8">{contact.nom}</span><h2>{C.contactT}</h2><p>{C.contactP}</p></div><span class="btn btn-blanc">{C.voir}</span></a>
   </section>
 </Base>
