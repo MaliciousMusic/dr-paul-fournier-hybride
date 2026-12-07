@@ -11,6 +11,7 @@
   --mono: 'Geist Mono Variable', ui-monospace, monospace;
   --ease: cubic-bezier(.2, .9, .25, 1);
   --ressort: cubic-bezier(.3, 1.45, .5, 1);
+  --doux: cubic-bezier(.22, 1, .36, 1);
   --large: min(1240px, 100% - 32px);
   --r-grand: 40px; --r-carte: 28px; --r-petit: 18px;
   /* le grain : un bruit gris, fusionné en incrustation sur les dégradés (comme le pointillé de l'ours) */
@@ -151,15 +152,18 @@ html:has(.menu-plein[open]) { overflow: hidden; }
 .heros h1 { font-size: clamp(42px, 6.2vw, 88px); line-height: .96; letter-spacing: -.05em; }
 .heros h1 .h1-sur { display: block; margin-bottom: 18px; font: 500 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
 .heros .chapo { margin: 20px 0 28px; max-width: 38ch; }
-.heros { transition: min-height .8s var(--ease), row-gap .6s var(--ease); }
+.heros { transition: min-height 1s var(--doux), row-gap .9s var(--doux); }
 .heros-cote { display: grid; gap: 12px; align-self: end; }
-/* plié tant qu'on n'a pas demandé un rendez-vous : la carte se resserre sur le texte, puis s'étire pour faire de la place aux cabinets */
+/* plié tant qu'on n'a pas demandé un rendez-vous : la carte se resserre sur le texte, puis s'étire pour faire de la place aux cabinets.
+   La hauteur s'ouvre sur sa vraie mesure (--h, posée par le script), pas sur un plafond arbitraire : le mouvement garde la même douceur du début à la fin. */
 .heros:has(.heros-cote.replie:not(.ouvert)) { min-height: 0; row-gap: 0; }
-.heros-cote.replie { max-height: 0; transition: max-height .8s var(--ease); }
-.heros-cote.replie.ouvert { max-height: 900px; }
-/* les cabinets n'entrent qu'au clic sur « Prendre rendez-vous » (sans JavaScript : toujours visibles) */
-.heros-cote.replie > * { opacity: 0; transform: translateY(28px) scale(.96); filter: blur(10px); visibility: hidden; transition: opacity .5s var(--ease), transform .6s var(--ease), filter .5s var(--ease), visibility 0s .6s; }
-.heros-cote.replie.ouvert > * { opacity: 1; transform: none; filter: none; visibility: visible; transition: opacity .55s var(--ease) calc(var(--i) * 110ms), transform .7s var(--ressort) calc(var(--i) * 110ms), filter .5s var(--ease) calc(var(--i) * 110ms), visibility 0s; }
+.heros-cote.replie { max-height: 0; transition: max-height .55s var(--doux); }
+.heros-cote.replie.ouvert { max-height: var(--h, 900px); transition: max-height 1s var(--doux); }
+.heros-cote.replie.ouvert.pose { max-height: none; }
+/* les cabinets montent l'un après l'autre, sans rebond ni flou (un flou sur la carte casserait son verre dépoli) ;
+   sans JavaScript : toujours visibles */
+.heros-cote.replie > * { opacity: 0; transform: translateY(26px) scale(.985); visibility: hidden; transition: opacity .3s ease, transform .4s var(--doux), visibility 0s .4s; }
+.heros-cote.replie.ouvert > * { opacity: 1; transform: none; visibility: visible; transition: opacity .9s var(--doux) calc(.12s + var(--i) * .14s), transform 1.1s var(--doux) calc(.12s + var(--i) * .14s), visibility 0s; }
 .heros .btn-plein[aria-expanded='true'] { background: #fff; color: #0b1c3f; }
 .lieu-rdv { padding: 20px; display: grid; gap: 14px; color: var(--encre); }
 .lieu-rdv-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; }

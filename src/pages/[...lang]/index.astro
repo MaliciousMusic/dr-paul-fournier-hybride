@@ -95,9 +95,15 @@ const ld = [{ '@type': 'WebPage', '@id': new URL(href(lang), Astro.site).href, n
         var c = document.getElementById('rdv-lieux'), b = document.getElementById('ouvre-rdv');
         if (!c || !b) return;
         c.classList.add('replie'); b.setAttribute('aria-expanded', 'false');
+        // une fois ouverte, la colonne se libère de sa hauteur mesurée (texte qui passe à la ligne, fenêtre redimensionnée)
+        c.addEventListener('transitionend', function (e) { if (e.target === c && e.propertyName === 'max-height' && c.classList.contains('ouvert')) c.classList.add('pose'); });
         b.addEventListener('click', function (e) {
           e.preventDefault();
-          var o = c.classList.toggle('ouvert');
+          // la vraie hauteur des cabinets, pour que l'ouverture (et la fermeture) suivent la même courbe jusqu'au bout
+          var o = !c.classList.contains('ouvert');
+          c.style.maxHeight = 'none'; c.style.setProperty('--h', c.offsetHeight + 'px'); c.style.maxHeight = '';
+          c.classList.remove('pose'); void c.offsetHeight;
+          c.classList.toggle('ouvert', o);
           b.setAttribute('aria-expanded', String(o));
           if (o) { var t = c.querySelector('.appeler'); if (t) setTimeout(function () { t.focus({ preventScroll: true }); }, 400); }
         });
