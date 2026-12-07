@@ -616,9 +616,11 @@ html.entree .dossier { animation: dossier-monte 1s var(--doux) calc(.55s + var(-
 @media (hover: hover) {
   .dossier:not(.ouvert):hover { transform: translateY(-34px); }
   .dossier:not(.ouvert):hover .corps { padding-top: 12px; }
-  .dossier:not(.ouvert):hover .dossier-texte { flex-direction: row; align-items: center; gap: 18px; padding-block: 12px; }
+  .dossier:not(.ouvert):hover .dossier-texte { flex: 1; flex-direction: row; align-items: flex-start; gap: 18px; padding-block: 12px; }
+  /* soulevé, le dossier garde son pied glissé sous le suivant : pas de coin qui dépasse dans le congé du dossier d'après */
+  .dossier:not(.ouvert):not(:last-child):hover .corps { margin-bottom: -34px; }
   .dossier:not(.ouvert):hover .dossier-court { max-width: none; }
-  .dossier:not(.ouvert):hover .dossier-suite { margin-left: auto; }
+  .dossier:not(.ouvert):hover .dossier-suite { margin-left: auto; align-self: flex-start; }
   .dossier:not(.ouvert):hover .dossier-texte > * { opacity: 1; transform: none; transition-delay: .12s; }
   .dossier:not(.ouvert):hover .dossier-court { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dossier:not(.ouvert):hover .dossier-suite { flex: none; margin-top: 0; }
