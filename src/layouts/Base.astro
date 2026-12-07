@@ -199,13 +199,6 @@ const MOTS = {
         <button class="rond" type="button" data-menu-ouvre aria-haspopup="dialog" aria-controls="menu-plein"><Icone n="menu" /><span class="visuellement-cache">{t.menu}</span></button>
       </div>
     </header>
-    <nav class="dock" aria-label={t.menu}>
-      <a href={href(lang)} aria-current={ici('')} title={t.accueilCourt}><Icone n="maison" /><span class="visuellement-cache">{t.accueilCourt}</span></a>
-      <a href={href(lang, 'pratiques')} aria-current={ici('pratiques')} title={nomCat('pratiques', lang)}><Icone n="dent" /><span class="visuellement-cache">{nomCat('pratiques', lang)}</span></a>
-      <a href={href(lang, 'contact')} aria-current={ici('contact')} title={t.lieuxCourt}><Icone n="lieu" /><span class="visuellement-cache">{t.lieuxCourt}</span></a>
-      <button type="button" data-menu-ouvre aria-haspopup="dialog" aria-controls="menu-plein" title={t.menu}><Icone n="menu" /><span class="visuellement-cache">{t.menu}</span></button>
-      <a class="rdv" href={appel}><Icone n="calendrier" /><span class="lib">{t.rdvCourt}</span><span class="visuellement-cache">{t.appeler}</span></a>
-    </nav>
     <dialog class="menu-plein" id="menu-plein" aria-label={t.menu}>
       <div class="menu-fond grain">
         <div class="menu-haut">
@@ -334,7 +327,7 @@ const MOTS = {
       });
     </script>
     <script>
-      // Le menu plein écran : un vrai dialogue (Échap le ferme, le focus y reste), ouvert depuis l'en-tête ou le dock
+      // Le menu plein écran : un vrai dialogue (Échap le ferme, le focus y reste), ouvert depuis l'en-tête
       const menu = document.getElementById('menu-plein') as HTMLDialogElement | null;
       document.querySelectorAll('[data-menu-ouvre]').forEach((b) => b.addEventListener('click', () => menu?.showModal()));
       menu?.querySelector('[data-menu-ferme]')?.addEventListener('click', () => menu.close());
