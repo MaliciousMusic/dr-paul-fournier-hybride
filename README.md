@@ -49,3 +49,7 @@ Seule exception : `public/video/accueil.mp4`, vidéo de démonstration de Pavel 
 
 - **Pied de page** : sans cadre, bleu profond d'un bord à l'autre, fondu par le haut. Quatre colonnes : le praticien (titre, orientation, Ordre, RPPS, conventionnement), les lieux, le plan du site, les informations (mentions légales, confidentialité, conditions d'utilisation, numéro d'urgence). En bas : © et « ce site informe, il ne remplace pas une consultation », avec la phrase sur l'accès aux soins.
 - **Mentions légales** (`/mentions-legales/`), **Confidentialité** (`/confidentialite/`), **Conditions d'utilisation** (`/conditions/`), en français et en anglais. Restent à donner dans `src/config.ts` : `rpps`, `email`, `statut`, `convention`, `assurance` (une case vide ne s'affiche pas). Textes à faire relire avant la mise en ligne.
+
+## Entrée de la page
+
+Après le splash et au retour du menu, la page entre : les textes (nom, titre, chapô, titre des soins) se posent de gauche à droite dans un dégradé d'opacité, les boutons grandissent, les dossiers montent l'un après l'autre. Classe `html.entree`, posée par l'événement `page-entree` ; rien ne bouge si l'appareil demande moins d'animations.

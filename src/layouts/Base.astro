@@ -119,6 +119,7 @@ const MOTS = {
       const finit = () => {
         try { sessionStorage.setItem('splash-vu', '1'); } catch {}
         ecran?.classList.add('fin');
+        document.dispatchEvent(new Event('page-entree')); // la page entre pendant que le blanc s'efface
         setTimeout(() => { racine.classList.remove('splash'); ecran?.remove(); }, 800);
       };
       if (!racine.classList.contains('splash') || !ecran || !toile) ecran?.remove();
@@ -334,10 +335,20 @@ const MOTS = {
         menu.classList.remove('sort'); menu.showModal();
       }));
       // à la fermeture, le menu s'efface d'abord (le bleu se retire, la page revient), puis le dialogue se ferme
+      // L'entrée de la page : les textes se posent de gauche à droite, les boutons grandissent, les dossiers montent.
+      // Elle joue après le splash et au retour du menu.
+      let finEntree = 0;
+      document.addEventListener('page-entree', () => {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const r = document.documentElement;
+        r.classList.remove('entree'); void r.offsetWidth; r.classList.add('entree');
+        clearTimeout(finEntree); finEntree = window.setTimeout(() => r.classList.remove('entree'), 2600);
+      });
       const ferme = () => {
         if (!menu || !menu.open || menu.classList.contains('sort')) return;
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) { menu.close(); return; }
         menu.classList.add('sort');
+        document.dispatchEvent(new Event('page-entree')); // la page revient pendant que le menu s'efface
         setTimeout(() => { menu.close(); menu.classList.remove('sort'); }, 380);
       };
       menu?.querySelector('[data-menu-ferme]')?.addEventListener('click', ferme);

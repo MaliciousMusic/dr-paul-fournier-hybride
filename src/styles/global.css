@@ -539,3 +539,21 @@ a.tuile:hover { transform: translateY(-4px); }
 /* le texte s'aligne sur le titre de la tête de page ; sans l'ours en haut, la tête de page est moins haute */
 .legal-grille { padding-inline: clamp(26px, 4vw, 52px); }
 body:has(.legal) .tete-page { padding-top: clamp(112px, 11vw, 150px); }
+
+/* --- l'entrée de la page (après le splash, au retour du menu) : les textes se posent de gauche à droite dans un dégradé
+   d'opacité, les boutons grandissent, les dossiers montent l'un après l'autre --- */
+html.entree :is(.tete .marque-nom, .fil, .heros h1, .tete-page h1, .heros .chapo, .tete-page .chapo, .heros-titre h2, .heros-titre p) {
+  -webkit-mask: linear-gradient(90deg, #000 0 40%, transparent 60%) 0 0 / 300% 100% no-repeat;
+  mask: linear-gradient(90deg, #000 0 40%, transparent 60%) 0 0 / 300% 100% no-repeat;
+  animation: texte-pose 1.2s var(--doux) var(--d, .1s) both;
+}
+html.entree .tete .marque-nom { --d: 0s; }
+html.entree :is(.heros .chapo, .tete-page .chapo) { --d: .28s; }
+html.entree .heros-titre :is(h2, p) { --d: .5s; }
+@keyframes texte-pose { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } }
+html.entree :is(.heros, .tete-page) :is(.btn-plein, .btn-contour), html.entree .tete .rond { animation: bouton-pousse .9s var(--doux) var(--d, .4s) both; }
+html.entree .heros :is(.btn-contour) { --d: .5s; }
+html.entree .tete .rond { --d: .15s; }
+@keyframes bouton-pousse { from { opacity: 0; transform: scale(.55); } }
+html.entree .dossier { animation: dossier-monte 1s var(--doux) calc(.55s + var(--i) * 75ms) both; }
+@keyframes dossier-monte { from { opacity: 0; transform: translateY(70px); } }
