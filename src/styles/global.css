@@ -612,6 +612,17 @@ html.entree .dossier { animation: dossier-monte 1s var(--doux) calc(.55s + var(-
 
 /* « Voir la vidéo » se range à droite, sur la feuille des dossiers et des fiches */
 .fiche-suite, .dossier .dossier-suite { align-self: flex-end; }
+/* au survol d'un dossier fermé, sa feuille remonte et montre une ligne du texte, avec la flèche au bout à droite */
+@media (hover: hover) {
+  .dossier:not(.ouvert):hover { transform: translateY(-34px); }
+  .dossier:not(.ouvert):hover .corps { padding-top: 12px; }
+  .dossier:not(.ouvert):hover .dossier-texte { flex-direction: row; align-items: center; gap: 18px; padding-block: 12px; }
+  .dossier:not(.ouvert):hover .dossier-court { max-width: none; }
+  .dossier:not(.ouvert):hover .dossier-suite { margin-left: auto; }
+  .dossier:not(.ouvert):hover .dossier-texte > * { opacity: 1; transform: none; transition-delay: .12s; }
+  .dossier:not(.ouvert):hover .dossier-court { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dossier:not(.ouvert):hover .dossier-suite { flex: none; margin-top: 0; }
+}
 /* page d'un soin : le texte et la vidéo forment deux cartes de même hauteur ; l'image remplit la sienne */
 .split { align-items: stretch; }
 .split > .video { min-height: 380px; scroll-margin-top: 24px; }

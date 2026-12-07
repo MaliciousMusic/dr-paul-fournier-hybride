@@ -27,7 +27,7 @@ const C = {
     sur: 'Dr Paul Fournier, chirurgien-dentiste',
     accroche: 'Implants, os et dents de sagesse',
     chapo: `À ${v} (Jaude) et à Brioude, au cabinet, ou à la clinique sous anesthésie générale.`,
-    soinsT: 'Les soins', soinsP: 'Huit pratiques, expliquées simplement. Chacune a sa page.', voirPage: 'Voir la vidéo',
+    soinsT: 'Les soins', voirPage: 'Voir la vidéo',
     lieuxT: 'Où consulter', semaineT: 'Cette semaine', semaine: 'Les horaires de chaque lieu seront publiés ici. En attendant, le secrétariat vous répond au téléphone.',
     jours: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
     confT: 'Adresser un patient', confP: 'Pour les chirurgiens-dentistes et les médecins : un cas à confier, une réponse directe du Dr Fournier.',
@@ -43,7 +43,7 @@ const C = {
     sur: 'Dr Paul Fournier, dental surgeon',
     accroche: 'Implants, bone and wisdom teeth',
     chapo: `In ${v} (Jaude) and Brioude, at the practice, or at the clinic under general anaesthesia.`,
-    soinsT: 'Treatments', soinsP: 'Eight treatments, explained simply. Each one has its own page.', voirPage: 'Watch the video',
+    soinsT: 'Treatments', voirPage: 'Watch the video',
     lieuxT: 'Where to see us', semaineT: 'This week', semaine: 'Opening hours for each place will be published here. Meanwhile, the secretariat answers by phone.',
     jours: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
     confT: 'Refer a patient', confP: 'For dentists and physicians: a case to refer, a direct answer from Dr Fournier.',
@@ -96,7 +96,7 @@ const ld = [{ '@type': 'WebPage', '@id': new URL(href(lang), Astro.site).href, n
       })();
     </script>
     <div class="heros-soins">
-    <div class="titre-section heros-titre"><h2>{C.soinsT}</h2><p>{C.soinsP}</p></div>
+    <div class="titre-section heros-titre"><h2>{C.soinsT}</h2></div>
     <nav class="dossiers" aria-label={C.soinsT}>
       {PRATIQUES.map((p, i) => (
         <a class:list={['dossier', { ouvert: i === PRATIQUES.length - 1, clair: tons(i, PRATIQUES.length).clair }]} data-famille={FAMILLE[p.slug]} style={`--i:${i};--x:${[0, 34, 60, 16, 46, 10, 38, 56][i % 8]}%;${tons(i, PRATIQUES.length).style}`} href={`${href(lang, `pratiques/${p.slug}`)}#video`}>
