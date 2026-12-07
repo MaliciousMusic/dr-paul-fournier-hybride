@@ -231,6 +231,9 @@ html:has(.menu-plein[open]) { overflow: hidden; }
 .heros-soins { grid-column: 1 / -1; margin-top: clamp(36px, 6vw, 72px); }
 .heros .heros-titre { width: auto; margin: 0 0 18px; color: #fff; }
 .heros .heros-titre p { color: rgba(238, 242, 248, .8); }
+/* quand le premier dossier se soulève, « Les soins » monte devant lui au lieu de passer dessous */
+.heros .heros-titre h2 { transition: transform .35s var(--ressort); }
+@media (hover: hover) { .heros-soins:has(.dossier:first-child:not(.ouvert):hover) .heros-titre h2 { transform: translateY(-34px); } }
 .heros .dossiers { width: 100%; }
 .heros .dossier:focus-visible .corps { outline-color: #fff; }
 @media (max-width: 900px) {
