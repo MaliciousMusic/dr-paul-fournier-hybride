@@ -95,9 +95,9 @@ const ld = [{ '@type': 'WebPage', '@id': new URL(href(lang), Astro.site).href, n
     {PRATIQUES.map((p, i) => (
       <a class:list={['dossier', { ouvert: i === PRATIQUES.length - 1 }]} data-famille={FAMILLE[p.slug]} style={`--i:${i};--x:${[0, 34, 60, 16, 46, 10, 38, 56][i % 8]}%`} href={href(lang, `pratiques/${p.slug}`)}>
         <span class="onglet-rang">
-          <span class="onglet-pousse"></span><span class="coin g"></span>
+          <span class="onglet-pousse"></span><span class="coin g grain"></span>
           <span class="onglet grain"><Icone n={ICONE_PRATIQUE[p.slug]} /><h3><span class="t-long">{court(p.titre[lang])}</span><span class="t-court">{court(p.titre[lang]).split(/ (et|and) /)[0]}</span></h3><b class="dossier-num">{String(i + 1).padStart(2, '0')}</b></span>
-          <span class="coin d"></span>
+          <span class="coin d grain"></span>
         </span>
         <span class="corps grain arc">
           <span class="dossier-nom" aria-hidden="true">{court(p.titre[lang]).split(/ (et|and) /)[0].replace('Repositionnement', 'Reposition\u00adnement').replace('Reconstruction', 'Recons\u00adtruction').replace('Régénération', 'Régéné\u00adration')}</span>

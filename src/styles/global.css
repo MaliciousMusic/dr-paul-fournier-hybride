@@ -47,8 +47,9 @@ h3 { font-size: 20px; letter-spacing: -.015em; }
 p { margin: 0; }
 :focus-visible { outline: 2px solid var(--action); outline-offset: 3px; border-radius: 6px; }
 .visuellement-cache { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.saut { position: absolute; left: 16px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 999px; background: var(--action); color: var(--action-encre); }
-.saut:focus { top: 16px; }
+/* le lien d'évitement n'existe à l'écran que pour qui navigue au clavier (Tab) : sinon il est entièrement retiré du rendu */
+.saut { position: fixed; left: 16px; top: 16px; z-index: 100; padding: 10px 16px; border-radius: 999px; background: var(--action); color: var(--action-encre); }
+.saut:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .mono, .sur, .fil { font: 500 11.5px/1.4 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
 .sur { display: inline-block; color: var(--encre-2); }
 .note { font-size: 14px; color: var(--encre-2); }
@@ -213,14 +214,17 @@ html:has(.menu-plein[open]) { overflow: hidden; }
 .onglet h3 { flex: 0 1 auto; min-width: 0; font-size: 14.5px; font-weight: 600; letter-spacing: -.005em; line-height: 1.12; }
 .dossier-num { flex: none; margin-left: auto; padding-left: 6px; font: 500 11.5px/1 var(--mono); letter-spacing: .08em; opacity: .75; }
 /* les congés creux : l'onglet coule dans le bord droit du dossier, sans marche */
-.coin { flex: none; width: var(--conge); height: var(--conge); align-self: flex-end; }
-.coin.g { background: radial-gradient(circle at 0 0, transparent calc(var(--conge) - .5px), var(--haut) var(--conge)); }
-.coin.d { background: radial-gradient(circle at 100% 0, transparent calc(var(--conge) - .5px), var(--haut) var(--conge)); }
+.coin { flex: none; width: calc(var(--conge) + 1px); height: var(--conge); align-self: flex-end; background: var(--haut); }
+/* le creux est découpé par un masque : il coupe aussi le grain, qui ne déborde pas sur la page */
+.coin.g { margin-right: -1px; -webkit-mask: radial-gradient(circle at 0 0, transparent calc(var(--conge) - .6px), #000 var(--conge)); mask: radial-gradient(circle at 0 0, transparent calc(var(--conge) - .6px), #000 var(--conge)); }
+.coin.d { margin-left: -1px; -webkit-mask: radial-gradient(circle at 100% 0, transparent calc(var(--conge) - .6px), #000 var(--conge)); mask: radial-gradient(circle at 100% 0, transparent calc(var(--conge) - .6px), #000 var(--conge)); }
 .dossier[style*='--x:0%'] .coin.g { display: none; }
 .onglet .t-long { display: none; } .dossier.ouvert .onglet .t-long { display: inline; } .dossier.ouvert .onglet .t-court { display: none; }
-.dossier .corps { flex: 1; min-height: 0; border-radius: var(--r-carte) var(--r-carte) 0 0; padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; text-shadow: 0 1px 12px rgba(3, 12, 36, .25); box-shadow: 0 -12px 28px -18px rgba(3, 12, 36, .45); transition: box-shadow .4s var(--ease); }
+.dossier .corps { flex: 1; min-height: 0; border-radius: var(--r-carte) var(--r-carte) 0 0; padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; text-shadow: 0 1px 12px rgba(3, 12, 36, .25); }
 .dossier[style*='--x:0%'] .corps { border-top-left-radius: 0; }
-.dossier.ouvert .corps { box-shadow: 0 30px 50px -30px rgba(11, 28, 63, .7); }
+/* l'ombre suit la silhouette entière (onglet, congés, dossier) : rien ne déborde dans le creux des congés */
+.dossier { filter: drop-shadow(0 -4px 10px rgba(3, 12, 36, .18)); }
+.dossier.ouvert { filter: drop-shadow(0 -4px 10px rgba(3, 12, 36, .18)) drop-shadow(0 22px 26px rgba(11, 28, 63, .32)); }
 .dossier-nom { font-size: 14.5px; font-weight: 600; line-height: 1.15; letter-spacing: -.01em; hyphens: manual; transition: opacity .3s; }
 .dossier.ouvert .dossier-nom { display: none; }
 .dossier-texte { width: 300px; display: flex; flex-direction: column; gap: 10px; }

@@ -204,17 +204,29 @@ const MOTS = {
               const reste = 1 - q;
               point(g.x - g.ox * reste + Math.sin(g.ph + p * 9) * 4 * reste, g.y - g.oy * reste + Math.cos(g.ph + p * 7) * 3 * reste, g.a * Math.min(1, p * 1.6), .8 + q * 1.2);
             }
-            if (!encore) { pose(); return; }
+            // la fin se fond : dès que l'essentiel de la poudre est posé, le vrai dessin monte d'un léger flou pendant que la poudre s'efface
+            if (!fondu && e > fin * .78) pose();
+            raf = requestAnimationFrame(pas);
+            return;
           }
           if (encore) raf = requestAnimationFrame(pas);
         };
-        const efface = () => { cancelAnimationFrame(raf); toile?.remove(); toile = null; ctx = null; mode = null; };
-        // l'ours redevient le vrai dessin, d'un coup, une fois toute la poudre posée
+        let fin = 0, fondu = false, minuteur = 0;
+        const ombre = 'drop-shadow(0 6px 18px rgba(3, 12, 36, .25))';
+        const nettoie = () => { ours.style.transition = ''; ours.style.filter = ''; };
+        const efface = () => { cancelAnimationFrame(raf); clearTimeout(minuteur); toile?.remove(); toile = null; ctx = null; mode = null; fondu = false; nettoie(); };
+        // l'ours redevient le vrai dessin en fondu : il sort d'un flou de 6 px pendant que la poudre pâlit, sur 0,9 s
         const pose = () => {
+          fondu = true;
           ours.style.transition = 'none';
+          ours.style.filter = `blur(6px) ${ombre}`;
+          void ours.offsetWidth;
+          ours.style.transition = 'opacity .9s cubic-bezier(.2, .9, .25, 1), filter 1s cubic-bezier(.2, .9, .25, 1)';
           marque.classList.remove('en-poussiere');
-          efface();
-          requestAnimationFrame(() => { ours.style.transition = ''; });
+          ours.style.filter = `blur(0px) ${ombre}`;
+          const t = toile;
+          if (t) { t.style.transition = 'opacity .9s ease'; t.style.opacity = '0'; }
+          minuteur = window.setTimeout(() => { cancelAnimationFrame(raf); t?.remove(); if (toile === t) { toile = null; ctx = null; mode = null; } fondu = false; nettoie(); }, 1000);
         };
         const defait = () => {
           if (calme.matches || !image.complete || !image.naturalWidth) return;
@@ -226,6 +238,7 @@ const MOTS = {
           if (!toile || !ctx) { marque.classList.remove('en-poussiere'); return; }
           cancelAnimationFrame(raf);
           ctx.clearRect(0, 0, toile.width, toile.height);
+          fin = Math.max(...grains.map((g) => g.r0 + g.dur));
           mode = 'revient'; debut = performance.now(); raf = requestAnimationFrame(pas);
         };
         marque.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') defait(); });
