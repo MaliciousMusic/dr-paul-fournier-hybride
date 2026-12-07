@@ -9,7 +9,7 @@ pistes retenues « Lagon d'abord » et « Marine d'après l'ours » :
 - **Deux températures** : les soins techniques (implants, os, reconstruction, 3D) d'un côté, ceux du confort et de l'apparence de l'autre
   (`src/data/icones.ts`).
 - **Splash** : à la première page vue d'une visite, sur fond blanc, l'ours (`public/logo/ours-splash.webp`) apparaît en poudre, du coin bas gauche vers le coin haut droit, un grain par pixel d'écran ; il ne rejoue pas pendant la visite et ne joue jamais si le système demande moins de mouvement.
-- **Navigation** : une barre en bas, une pilule pleine sur toute la largeur (accueil, soins, lieux, menu, rendez-vous) et un menu plein écran (un vrai `<dialog>`).
+- **Navigation** : une barre en bas, un rectangle aux angles arrondis en dégradé clair, un peu plus étroit que la carte principale (accueil, soins, lieux, menu, rendez-vous) et un menu plein écran (un vrai `<dialog>`).
 - **Typo** : Manrope (texte et titres) et Geist Mono (libellés), auto-hébergées. Icônes dessinées pour le cabinet (`src/components/Icone.astro`).
 - **Un seul ton**, marine (l'encre du logo). L'en-tête vit dans la première carte, avec l'ours en blanc (un masque CSS,
   `public/logo/ours-masque.webp`) ; au survol il part en poussière du coin bas gauche vers le coin haut droit ; quand on s'en va, la poudre revient se déposer du coin haut gauche vers le coin bas droit. Le menu plein écran porte aussi l'ours blanc ; ailleurs (pied de page, favicon) l'ours garde du blanc derrière lui.
