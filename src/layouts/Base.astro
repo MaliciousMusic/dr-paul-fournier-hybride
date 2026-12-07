@@ -78,7 +78,7 @@ const MOTS = {
         try { t = localStorage.getItem('theme') || t; } catch (e) {}
         if (t !== 'noir' && t !== 'bleu') t = 'blanc';
         document.documentElement.dataset.theme = t;
-        var m = document.getElementById('couleur-theme'); if (m) m.content = { blanc: '#f4f3f0', bleu: '#e1ebf6', noir: '#1b1a18' }[t];
+        var m = document.getElementById('couleur-theme'); if (m) m.content = { blanc: '#f4f3f0', bleu: '#e4f6f8', noir: '#1b1a18' }[t];
       })();
     </script>
     {affiche && <link rel="preload" href={affiche} imagesrcset={affichePetite ? `${affichePetite} 800w, ${affiche} 1280w` : undefined} imagesizes="100vw" as="image" fetchpriority="high" />}
@@ -160,6 +160,7 @@ const MOTS = {
     </header>
     <script>
       import '../scripts/lueur.js';
+      import '../scripts/vagues.js';
       // Blanc / bleu / noir : les deux bascules (en-tête et menu) tiennent le même état ; le choix est gardé pour la visite suivante
       const racine = document.documentElement;
       const choix = document.querySelectorAll<HTMLButtonElement>('[data-theme-choix]');
@@ -170,7 +171,7 @@ const MOTS = {
         racine.classList.add('theme-bascule');
         racine.dataset.theme = t;
         try { localStorage.setItem('theme', t); } catch (e) {}
-        document.getElementById('couleur-theme')?.setAttribute('content', ({ blanc: '#f4f3f0', bleu: '#e1ebf6', noir: '#1b1a18' } as Record<string, string>)[t]);
+        document.getElementById('couleur-theme')?.setAttribute('content', ({ blanc: '#f4f3f0', bleu: '#e4f6f8', noir: '#1b1a18' } as Record<string, string>)[t]);
         montre();
         setTimeout(() => racine.classList.remove('theme-bascule'), 400);
       }));

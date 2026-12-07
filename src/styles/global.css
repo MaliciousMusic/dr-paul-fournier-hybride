@@ -7,8 +7,8 @@
    bas, grain au pixel à 4,5 % sur les dalles et les touches, rayons 9 / 14 / 20 seulement, retrait de 10 px, une seule action
    principale par écran, la lueur de « choisi » qui monte du bas (thème noir), IBM Plex Sans pour le texte, Oxanium pour les libellés.
    De Paul : le noir et blanc sans aucune couleur, les titres Oswald fins en capitales qui remplissent leur boîte, les courbes de
-   niveau, la règle de carte, le bandeau des pratiques, le logo qui se visse, l'ouverture de l'implant, le toucher (haptique).
-   Trois thèmes : blanc (par défaut), bleu clair (nappes bleu foncé) et noir ; une zone .sombre (vidéo, pied) prend le noir dans les deux. */
+   niveau (devenues des vagues de lumière animées, vagues.js), la règle de carte, le bandeau des pratiques, le logo qui se visse, l'ouverture de l'implant, le toucher (haptique).
+   Trois thèmes : blanc (par défaut), bleu clair turquoise et noir ; une zone .sombre (vidéo, pied) prend le noir dans les deux. */
 
 /* --- jetons communs --- */
 :root {
@@ -48,31 +48,33 @@
   --sh-principal: inset 0 1px 0 rgba(255, 250, 240, .16), 0 1px 0 #000, 0 2px 5px rgba(14, 13, 11, .25);
   --choisi: #0e0d0b; /* contour de « choisi » et de focus */
   --sel-bg: rgba(14, 13, 11, .1);
-  --topo-filtre: none;
+  /* vagues de lumière (vagues.js) : en blanc, un halo gris perle et des lignes à l'encre, très légères */
+  --vague-1: rgba(205, 200, 192, .75); --vague-2: rgba(228, 225, 219, .8); --vague-ligne: rgba(14, 13, 11, .13); --vague-mode: source-over;
 }
 
-/* --- thème bleu clair : les mêmes paliers que le blanc, dans un bleu de ciel d'hiver ; encre marine ; action principale marine.
-   Sa lueur de « choisi » monte en nappes bleu foncé (le bleu roi de la Conception de FRAMEWORK, poussé vers le marine). --- */
+/* --- thème bleu clair : turquoise lumineux, fonds unis (sans grain), encre bleu-vert profond. Sa lueur de « choisi » et ses vagues
+   montent en nappes d'eau claire, d'un turquoise profond vers un turquoise vif. --- */
 [data-theme='bleu'] {
   color-scheme: light;
-  --bg: #eef4fb; --dalle-c: #e1ebf6; --touche-c: #f8fbff; --touche-h-c: #fdfeff; --puits-c: #d3e1f0; --appui-c: #d8e4f1;
-  --ink: #0b1a33; --muted: #36496a; --faint: #55688a;
-  --line: #d0dcea; --line2: #b9cadf; --regle: #0b1a33;
+  --grain: linear-gradient(transparent, transparent);
+  --bg: #f3fcfd; --dalle-c: #e4f6f8; --touche-c: #ffffff; --touche-h-c: #f7feff; --puits-c: #d3eff2; --appui-c: #d9f1f4;
+  --ink: #052e38; --muted: #2c5862; --faint: #4b737c;
+  --line: #cbe9ed; --line2: #aedce2; --regle: #0a6f7d;
   --dalle: linear-gradient(var(--dalle-c), var(--dalle-c));
   --touche: linear-gradient(var(--touche-c), var(--touche-c));
   --touche-h: linear-gradient(var(--touche-h-c), var(--touche-h-c));
   --puits: linear-gradient(var(--puits-c), var(--puits-c));
-  --sh-dalle: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 0 0 1px rgba(11, 26, 51, .06);
-  --sh-touche: inset 0 1px 0 #fff, 0 0 0 1px rgba(11, 26, 51, .08), 0 1px 0 rgba(11, 26, 51, .16), 0 2px 5px rgba(11, 26, 51, .1);
-  --sh-appui: inset 0 2px 3px rgba(11, 26, 51, .18), 0 1px 0 #fff;
-  --sh-puits: inset 0 2px 3px rgba(11, 26, 51, .14), inset 0 -1px 0 rgba(11, 26, 51, .05), 0 1px 0 rgba(255, 255, 255, .9);
-  --sh-champ: inset 0 2px 3px rgba(11, 26, 51, .14), inset 0 -1px 0 rgba(11, 26, 51, .05), 0 1px 0 rgba(20, 38, 112, .6);
-  --principal: linear-gradient(#142670, #142670); --principal-h: linear-gradient(#1d3590, #1d3590); --principal-ink: #eef4fb;
-  --sh-principal: inset 0 1px 0 rgba(180, 195, 246, .3), 0 1px 0 #0a1440, 0 2px 5px rgba(11, 26, 51, .3);
-  --choisi: #142670;
-  --sel-bg: rgba(47, 86, 214, .16);
-  --topo-filtre: sepia(1) hue-rotate(185deg) saturate(2.4) brightness(.8);
-  --lueur-1: #0e1c55; --lueur-2: #1f3c9e; --lueur-3: #2f56d6; --lueur-force: 1;
+  --sh-dalle: inset 0 0 0 1px rgba(5, 46, 56, .05);
+  --sh-touche: 0 0 0 1px rgba(5, 46, 56, .07), 0 1px 0 rgba(5, 46, 56, .1), 0 2px 6px rgba(10, 111, 125, .1);
+  --sh-appui: inset 0 2px 3px rgba(5, 46, 56, .14);
+  --sh-puits: inset 0 1px 2px rgba(5, 46, 56, .1);
+  --sh-champ: inset 0 1px 2px rgba(5, 46, 56, .1), 0 1px 0 #0a8fa3;
+  --principal: linear-gradient(#0a7a8a, #0a7a8a); --principal-h: linear-gradient(#0b8c9e, #0b8c9e); --principal-ink: #ffffff;
+  --sh-principal: 0 1px 0 #075560, 0 2px 8px rgba(10, 143, 163, .28);
+  --choisi: #0a7a8a;
+  --sel-bg: rgba(18, 196, 214, .2);
+  --lueur-1: #045363; --lueur-2: #0b97ab; --lueur-3: #35d3e0; --lueur-force: 1;
+  --vague-1: rgba(53, 211, 224, .55); --vague-2: rgba(150, 232, 240, .7); --vague-ligne: rgba(10, 122, 138, .2); --vague-mode: source-over;
 }
 
 /* --- thème noir : les jetons de FRAMEWORK (src/jetons.css, charte v2) tels quels, bone pour l'action et le choisi --- */
@@ -94,7 +96,8 @@
   --sh-principal: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -1px 0 rgba(0, 0, 0, .12), 0 1px 0 #12110f, 0 2px 5px rgba(0, 0, 0, .35);
   --choisi: #f1eae0;
   --sel-bg: rgba(241, 234, 224, .12);
-  --topo-filtre: invert(1);
+  /* en noir : des nappes de lumière bone qui s'ajoutent, et des lignes claires */
+  --vague-1: rgba(241, 234, 224, .2); --vague-2: rgba(241, 234, 224, .12); --vague-ligne: rgba(241, 234, 224, .14); --vague-mode: lighter;
 }
 
 * { box-sizing: border-box; }
@@ -126,7 +129,8 @@ p, li, dd, td, th, label { overflow-wrap: break-word; }
 }
 
 .topo { position: relative; isolation: isolate; }
-.topo-fond { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; pointer-events: none; filter: var(--topo-filtre); }
+.topo-fond { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+@media print { .vague { display: none; } }
 /* la règle d'une carte (Paul) : graduations fines, une forte toutes les dix */
 .regle { height: 9px; color: var(--regle); opacity: .9; background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 100px) 0 0 / 100% 100%, repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 10px) 0 100% / 100% 4px no-repeat; }
 
@@ -425,7 +429,7 @@ a.ligne-media:hover { padding-left: 12px; }
     var(--lueur-sh, var(--sh-touche)) !important; }
 :is([data-theme='noir'], .sombre) [data-lueur='on'] { color: #fff !important; }
 :is([data-theme='noir'], .sombre) .tuile[data-lueur] { --lueur-sh: var(--sh-dalle); --lueur-hmax: 200; }
-/* en bleu clair : les mêmes nappes, bleu foncé, qui teintent la tuile au lieu de l'éclairer (multiplication, pas addition) ;
+/* en bleu clair : les mêmes nappes, en turquoise profond, qui teintent la tuile au lieu de l'éclairer (multiplication, pas addition) ;
    la touche « choisie » garde son encre marine */
 [data-theme='bleu'] [data-lueur] { isolation: isolate; --hm: calc(var(--lh, 40px) * (.26 + .82 * var(--lv, 1)));
   box-shadow:

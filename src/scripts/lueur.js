@@ -1,6 +1,6 @@
 // ===== lueur.js : la lueur de « choisi » de FRAMEWORK (charte, D8, 4 déc. 2026), reprise pour le site du Dr Paul Fournier =====
 // Repris de bikecad-framework/src/lueur.js. Seuls changent : les familles de tuiles (navigation, touches, tuiles, repères du bandeau,
-// horaires), le bleu clair (nappes bleu foncé, peintes sans addition), l'état « choisi » (page en cours, thème en cours, horaires ouverts) et le noir, lu sur la tuile (thème noir ou zone .sombre).
+// horaires), le bleu clair (nappes turquoise, peintes sans addition), l'état « choisi » (page en cours, thème en cours, horaires ouverts) et le noir, lu sur la tuile (thème noir ou zone .sombre).
 // En blanc, rien : le « choisi » y est la touche relevée seule. Mouvement réduit : la lueur sans vie.
 // seulement ; mouvement réduit : la lueur sans vie. La tuile n'est suivie que choisie, survolée, ou le temps de s'éteindre.
 const LUEUR_FAM = ['.nav a', '.theme button', '.btn:not(.btn-plein)', 'a.tuile', '.reperes a', '.horaires > summary', '.mobile-in a', '.burger'].join(', ');
@@ -8,7 +8,7 @@ const LUEUR_ON = '[aria-current="page"], [aria-pressed="true"], [open] > summary
 const LUEUR = new Map();
 const lueurReduit = matchMedia('(prefers-reduced-motion: reduce)');
 let lueurBoucle = 0, lueurT0 = 0, lueurAppui = null, lueurSurvol = null, lueurForce = .8, lueurCycle = 8;
-// la lueur vit en noir (nappe blanche) et en bleu clair (nappe bleu foncé) ; en blanc, rien
+// la lueur vit en noir (nappe blanche) et en bleu clair (nappe turquoise profond) ; en blanc, rien
 const lueurNoir = (el) => !!el.closest("[data-theme='noir'], .sombre") || (document.documentElement.dataset.theme === 'bleu' && !el.closest('.sombre'));
 const lueurClair = (el) => !el.closest("[data-theme='noir'], .sombre");
 const lueurBruit = (x, s) => (Math.sin(x + s) + .6 * Math.sin(1.618 * x + 2.1 * s) + .35 * Math.sin(2.718 * x + 3.7 * s)) / 1.95;
