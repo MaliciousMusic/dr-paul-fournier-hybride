@@ -19,8 +19,6 @@ const autre: Lang = lang === 'fr' ? 'en' : 'fr';
 const vers = sansTraduction ? href(autre) : href(autre, chemin);
 const tel = PRATICIEN.telephone;
 const appel = tel ? `tel:${telIntl(tel)}` : href(lang, 'contact');
-const COULEURS = { marine: '#eef2f8', lagon: '#eaf5f6', nuit: '#061230' };
-const THEMES = [['marine', t.themeMarine, 'soleil'], ['lagon', t.themeLagon, 'goutte'], ['nuit', t.themeNuit, 'lune']] as const;
 const ici = (c: string) => (c === '' ? chemin === '' : chemin.startsWith(c)) ? 'page' : undefined;
 const graphe = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...grapheBase(site, lang), ...ld] });
 const image = new URL(asset('og.png'), site).href;
@@ -71,16 +69,6 @@ const MOTS = {
     <meta name="twitter:image:alt" content={imageAlt} />
     <link rel="preload" href={texte} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={libelle} as="font" type="font/woff2" crossorigin />
-    <script is:inline>
-      // Marine, lagon ou nuit : le choix du visiteur, gardé ; sinon le marine du logo. Posé avant le premier affichage, sans éclair.
-      (function () {
-        var t = 'marine';
-        try { t = localStorage.getItem('theme') || t; } catch (e) {}
-        if (t !== 'lagon' && t !== 'nuit') t = 'marine';
-        document.documentElement.dataset.theme = t;
-        var m = document.getElementById('couleur-theme'); if (m) m.content = { marine: '#eef2f8', lagon: '#eaf5f6', nuit: '#061230' }[t];
-      })();
-    </script>
     {affiche && <link rel="preload" href={affiche} imagesrcset={affichePetite ? `${affichePetite} 800w, ${affiche} 1280w` : undefined} imagesizes="100vw" as="image" fetchpriority="high" />}
     <script type="application/ld+json" set:html={graphe} />
     <script is:inline>
@@ -114,15 +102,12 @@ const MOTS = {
   <body>
     <a class="saut" href="#contenu">{t.skip}</a>
     <header class="tete">
-      <a class="marque" href={href(lang)}><span class="ours"><img src={asset('logo/ours-blanc-160.webp')} alt="" width="130" height="160" /></span><span class="marque-nom">{PRATICIEN.nom}<small>{PRATICIEN.titre[lang]} · {PRATICIEN.ville}</small></span></a>
+      <a class="marque" href={href(lang)}><span class="ours-blanc" style={`--masque:url(${asset('logo/ours-masque.webp')})`} aria-hidden="true"></span><span class="marque-nom">{PRATICIEN.nom}<small>{PRATICIEN.titre[lang]} · {PRATICIEN.ville}</small></span></a>
       <nav class="nav" aria-label="Navigation">
         {NAV.map((c) => <a href={href(lang, c)} aria-current={ici(c)}>{nomCat(c, lang)}</a>)}
       </nav>
       <div class="tete-outils">
         <a class="langue" href={vers} hreflang={autre}>{autre.toUpperCase()}</a>
-        <div class="theme" role="group" aria-label={t.theme}>
-              {THEMES.map(([id, nom, ic]) => <button type="button" data-theme-choix={id} aria-pressed={id === 'marine' ? 'true' : 'false'} title={nom}><span class="visuellement-cache">{nom}</span><Icone n={ic} /></button>)}
-            </div>
         <button class="rond" type="button" data-menu-ouvre aria-haspopup="dialog" aria-controls="menu-plein"><Icone n="menu" /><span class="visuellement-cache">{t.menu}</span></button>
       </div>
     </header>
@@ -150,29 +135,11 @@ const MOTS = {
           </div>
         </div>
         <div class="menu-bas">
-          <div class="theme" role="group" aria-label={t.theme}>
-              {THEMES.map(([id, nom, ic]) => <button type="button" data-theme-choix={id} aria-pressed={id === 'marine' ? 'true' : 'false'} title={nom}><span class="visuellement-cache">{nom}</span><Icone n={ic} /></button>)}
-            </div>
           <a class="langue" href={vers} hreflang={autre}>{lang === 'fr' ? 'English' : 'Français'}</a>
         </div>
       </div>
     </dialog>
     <script>
-      // Marine / lagon / nuit : les deux bascules (en-tête et menu) tiennent le même état ; le choix est gardé pour la visite suivante
-      const racine = document.documentElement;
-      const choix = document.querySelectorAll<HTMLButtonElement>('[data-theme-choix]');
-      const montre = () => choix.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeChoix === racine.dataset.theme)));
-      choix.forEach((b) => b.addEventListener('click', () => {
-        const t = b.dataset.themeChoix!;
-        if (t === racine.dataset.theme) return;
-        racine.classList.add('theme-bascule');
-        racine.dataset.theme = t;
-        try { localStorage.setItem('theme', t); } catch (e) {}
-        document.getElementById('couleur-theme')?.setAttribute('content', ({ marine: '#eef2f8', lagon: '#eaf5f6', nuit: '#061230' } as Record<string, string>)[t]);
-        montre();
-        setTimeout(() => racine.classList.remove('theme-bascule'), 450);
-      }));
-      montre();
       // Le menu plein écran : un vrai dialogue (Échap le ferme, le focus y reste), ouvert depuis l'en-tête ou le dock
       const menu = document.getElementById('menu-plein') as HTMLDialogElement | null;
       document.querySelectorAll('[data-menu-ouvre]').forEach((b) => b.addEventListener('click', () => menu?.showModal()));

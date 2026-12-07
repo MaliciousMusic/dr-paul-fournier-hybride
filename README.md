@@ -10,8 +10,10 @@ pistes retenues « Lagon d'abord » et « Marine d'après l'ours » :
   (`src/data/icones.ts`).
 - **Navigation** : un dock en bas (accueil, soins, lieux, menu, rendez-vous) et un menu plein écran (un vrai `<dialog>`).
 - **Typo** : Manrope (texte et titres) et Geist Mono (libellés), auto-hébergées. Icônes dessinées pour le cabinet (`src/components/Icone.astro`).
-- **Trois thèmes**, gardés pour la visite suivante : **marine** (par défaut, l'encre du logo), **lagon** (turquoise, rendez-vous en corail)
-  et **nuit**.
+- **Un seul ton**, marine (l'encre du logo). L'en-tête vit dans la première carte, avec l'ours en blanc (un masque CSS,
+  `public/logo/ours-masque.webp`) ; ailleurs l'ours garde toujours du blanc derrière lui.
+- **Accueil** : les cabinets de Jaude et Brioude n'apparaissent qu'au clic sur « Prendre rendez-vous » ; les soins forment un
+  index de dossiers à onglets (horizontal sur ordinateur, pile verticale sur téléphone) où le dossier survolé s'ouvre et pousse les autres.
 
 
 Version de travail du site vitrine du Dr Paul Fournier, chirurgien-dentiste à Clermont-Ferrand et Brioude.

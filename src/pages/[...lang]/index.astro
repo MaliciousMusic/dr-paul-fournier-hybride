@@ -14,16 +14,19 @@ export function getStaticPaths() { return localePaths(); }
 const lang = Astro.props.lang as Lang;
 const t = UI[lang];
 const v = PRATICIEN.ville;
+// The spine label of a closed folder drops the article: « Les implants » reads « Implants ».
+const court = (t: string) => { const r = t.replace(/^(Les |La |Le |L’|L')/, ''); return r[0].toUpperCase() + r.slice(1); };
 const C = {
   fr: {
     titre: `Dr Paul Fournier, dentiste à ${v} et Brioude`,
     desc: `Dr Paul Fournier, chirurgien-dentiste à ${v} (Jaude) et Brioude : implants dentaires, greffe osseuse, dents de sagesse, chirurgie sous anesthésie générale. Rendez-vous par téléphone.`,
     h1: 'Docteur Paul Fournier, chirurgien-dentiste',
     voir: 'Voir',
+    appeler: 'Appeler', itineraire: 'Itinéraire vers', choisir: 'Choisissez votre cabinet',
     sur: 'Dr Paul Fournier, chirurgien-dentiste',
     accroche: 'Implants, os et dents de sagesse',
     chapo: `À ${v} (Jaude) et à Brioude, au cabinet, ou à la clinique sous anesthésie générale.`,
-    soinsT: 'Les soins', soinsP: 'Huit pratiques, expliquées simplement. Chacune a sa page.',
+    soinsT: 'Les soins', soinsP: 'Huit pratiques, expliquées simplement. Chacune a sa page.', voirPage: 'Voir la page',
     lieuxT: 'Où consulter', semaineT: 'Cette semaine', semaine: 'Les horaires de chaque lieu seront publiés ici. En attendant, le secrétariat vous répond au téléphone.',
     jours: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
     confT: 'Adresser un patient', confP: 'Pour les chirurgiens-dentistes et les médecins : un cas à confier, une réponse directe du Dr Fournier.',
@@ -35,10 +38,11 @@ const C = {
     desc: `Dr Paul Fournier, dental surgeon in ${v} (Jaude) and Brioude, France: dental implants, bone grafts, wisdom teeth, surgery under general anaesthesia. Appointments by phone.`,
     h1: 'Doctor Paul Fournier, dental surgeon',
     voir: 'See',
+    appeler: 'Call', itineraire: 'Directions to', choisir: 'Choose your practice',
     sur: 'Dr Paul Fournier, dental surgeon',
     accroche: 'Implants, bone and wisdom teeth',
     chapo: `In ${v} (Jaude) and Brioude, at the practice, or at the clinic under general anaesthesia.`,
-    soinsT: 'Treatments', soinsP: 'Eight treatments, explained simply. Each one has its own page.',
+    soinsT: 'Treatments', soinsP: 'Eight treatments, explained simply. Each one has its own page.', voirPage: 'Read the page',
     lieuxT: 'Where to see us', semaineT: 'This week', semaine: 'Opening hours for each place will be published here. Meanwhile, the secretariat answers by phone.',
     jours: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
     confT: 'Refer a patient', confP: 'For dentists and physicians: a case to refer, a direct answer from Dr Fournier.',
@@ -56,24 +60,64 @@ const ld = [{ '@type': 'WebPage', '@id': new URL(href(lang), Astro.site).href, n
     <div>
       <h1 id="titre-accueil"><span class="h1-sur">{C.sur}</span>{C.accroche}</h1>
       <p class="chapo">{C.chapo}</p>
-      <div class="actions"><a class="btn btn-plein" href={appel}>{t.appeler}</a><a class="btn btn-contour" href={confreres.h}>{t.adresser}</a></div>
+      <div class="actions"><a class="btn btn-plein" href={appel} id="ouvre-rdv" aria-controls="rdv-lieux">{t.appeler}</a><a class="btn btn-contour" href={confreres.h}>{t.adresser}</a></div>
     </div>
-    <div class="heros-cote">
-      {LIEUX.filter((l) => l.adresse).map((l) => (
-        <div class="verre"><span class="mono">{l.nom[lang]}</span><b>{l.adresse}, {l.ville}</b><span class="note">{l.usage[lang]}</span>{l.telephone && <a href={`tel:${telIntl(l.telephone)}`}>{l.telephone}</a>}</div>
+    <div class="heros-cote" id="rdv-lieux" aria-label={C.choisir}>
+      {LIEUX.filter((l) => l.adresse).map((l, i) => (
+        <article class="lieu-rdv verre" style={`--i:${i}`}>
+          <div class="lieu-rdv-haut"><h2>{l.nom[lang]}</h2><span class="etiquette">{l.usage[lang]}</span></div>
+          <address>{l.adresse}<br />{l.cp} {l.ville}</address>
+          <div class="lieu-rdv-actions">
+            {l.telephone && <a class="appeler" href={`tel:${telIntl(l.telephone)}`}><span class="ic"><Icone n="telephone" /></span><span><small>{C.appeler}</small><b>{l.telephone}</b></span></a>}
+            <a class="itineraire" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.adresse}, ${l.cp} ${l.ville}`)}`} rel="noopener" target="_blank"><Icone n="lieu" /><span class="visuellement-cache">{C.itineraire} {l.nom[lang]}</span></a>
+          </div>
+        </article>
       ))}
     </div>
+    <script is:inline>
+      // The practices wait behind « Prendre rendez-vous »: the button brings them in, one after the other. No JavaScript: they are simply there.
+      (function () {
+        var c = document.getElementById('rdv-lieux'), b = document.getElementById('ouvre-rdv');
+        if (!c || !b) return;
+        c.classList.add('replie'); b.setAttribute('aria-expanded', 'false');
+        b.addEventListener('click', function (e) {
+          e.preventDefault();
+          var o = c.classList.toggle('ouvert');
+          b.setAttribute('aria-expanded', String(o));
+          if (o && innerWidth < 900) setTimeout(function () { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120);
+          if (o) { var t = c.querySelector('.appeler'); if (t) setTimeout(function () { t.focus({ preventScroll: true }); }, 400); }
+        });
+      })();
+    </script>
   </section>
 
   <div class="titre-section"><h2>{C.soinsT}</h2><p>{C.soinsP}</p></div>
-  <nav class="soins" aria-label={C.soinsT}>
-    {PRATIQUES.map((p) => (
-      <a class="soin grain arc" data-famille={FAMILLE[p.slug]} href={href(lang, `pratiques/${p.slug}`)}>
-        <Icone n={ICONE_PRATIQUE[p.slug]} />
-        <div class="suite"><h3>{p.titre[lang]}</h3><Icone n="fleche" /></div>
+  <nav class="dossiers" aria-label={C.soinsT}>
+    {PRATIQUES.map((p, i) => (
+      <a class:list={['dossier', { ouvert: i === 0 }]} data-famille={FAMILLE[p.slug]} style={`--i:${i};--x:${[0, 34, 62, 16, 48, 6, 40, 66][i % 8]}%`} href={href(lang, `pratiques/${p.slug}`)}>
+        <span class="onglet grain"><b>{String(i + 1).padStart(2, '0')}</b><Icone n={ICONE_PRATIQUE[p.slug]} /></span>
+        <span class="corps grain arc">
+          <span class="dossier-haut"><Icone n={ICONE_PRATIQUE[p.slug]} /><span class="dossier-vertical" aria-hidden="true">{court(p.titre[lang])}</span></span>
+          <span class="dossier-texte">
+            <h3>{p.titre[lang]}</h3>
+            <span class="dossier-court">{p.court[lang]}</span>
+            <span class="dossier-suite">{C.voirPage}<Icone n="fleche" /></span>
+          </span>
+        </span>
       </a>
     ))}
   </nav>
+  <script is:inline>
+    (() => {
+      const d = [...document.querySelectorAll('.dossier')];
+      const ouvre = (x) => d.forEach((e) => e.classList.toggle('ouvert', e === x));
+      d.forEach((e) => {
+        e.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse') ouvre(e); });
+        e.addEventListener('focus', () => ouvre(e));
+        e.addEventListener('click', (ev) => { if (!e.classList.contains('ouvert')) { ev.preventDefault(); ouvre(e); } });
+      });
+    })();
+  </script>
 
   <div class="titre-section"><h2>{C.lieuxT}</h2></div>
   <section class="bande" aria-label={C.lieuxT}>
