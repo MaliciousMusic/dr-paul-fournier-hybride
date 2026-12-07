@@ -73,7 +73,7 @@ const ld = [{ '@type': 'WebPage', '@id': new URL(href(lang), Astro.site).href, n
 <Base lang={lang} titre={C.titre} description={C.desc} ld={ld}>
   <section class="heros grain" aria-labelledby="titre-accueil">
     <div>
-      <h1 id="titre-accueil"><span class="h1-sur">{C.sur}</span>{C.accroche}</h1>
+      <h1 id="titre-accueil"><span class="visuellement-cache">{C.sur} : </span>{C.accroche}</h1>
       <p class="chapo">{C.chapo}</p>
       <div class="actions"><a class="btn btn-plein" href={appel} id="ouvre-rdv" aria-controls="rdv-lieux">{t.appeler}</a><a class="btn btn-contour" href={confreres.h}>{t.adresser}</a></div>
     </div>

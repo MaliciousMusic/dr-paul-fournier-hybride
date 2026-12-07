@@ -112,6 +112,9 @@ body { position: relative; }
 .tete { position: absolute; z-index: 10; top: 16px; left: 0; right: 0; width: var(--large); margin: 0 auto; padding: clamp(18px, 2.4vw, 30px) clamp(22px, 3.6vw, 48px) 0; display: flex; align-items: center; gap: 18px; color: #fff; }
 .marque { display: flex; align-items: center; gap: 14px; text-decoration: none; }
 .marque-nom { font-weight: 700; font-size: 17px; letter-spacing: -.01em; line-height: 1.2; }
+/* dans la première carte, le nom n'est écrit qu'une fois : en haut, et plus grand */
+.tete .marque-nom { font-size: clamp(21px, 2.3vw, 28px); letter-spacing: -.025em; line-height: 1.1; }
+.tete .marque-nom small { margin-top: 5px; font-size: clamp(10.5px, 1vw, 12.5px); }
 .marque-nom small { display: block; font: 500 10.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; opacity: .72; }
 /* l'ours blanc : le dessin du logo en masque, rempli de blanc (essai du 7 décembre 2026) */
 .ours-blanc { display: block; flex: none; height: clamp(58px, 6.4vw, 88px); aspect-ratio: 921 / 1132; background: #fff; -webkit-mask: var(--masque) center / contain no-repeat; mask: var(--masque) center / contain no-repeat; filter: drop-shadow(0 6px 18px rgba(3, 12, 36, .25)); transition: opacity .6s var(--ease), filter .6s var(--ease); }
