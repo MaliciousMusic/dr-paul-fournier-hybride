@@ -50,6 +50,11 @@ p { margin: 0; }
 html, .menu-plein { scrollbar-width: none; }
 html::-webkit-scrollbar, .menu-plein::-webkit-scrollbar { display: none; }
 
+/* la carte principale a des bords poudrés : son fond est porté par un calque filtré (bruit + léger flou), le texte reste net */
+.filtres { position: absolute; width: 0; height: 0; overflow: hidden; }
+.heros.grain, .tete-page.grain { background: none; }
+.heros::before, .tete-page::before { content: ''; position: absolute; inset: 0; z-index: -2; border-radius: inherit; background: var(--heros); filter: url(#bord-poudre); pointer-events: none; }
+
 /* le splash : fond blanc plein écran, seulement quand le script de tête l'a demandé */
 .splash-ecran { display: none; }
 html.splash .splash-ecran { display: grid; place-items: center; position: fixed; inset: 0; z-index: 1000; background: #fff; transition: opacity .75s cubic-bezier(.2, .9, .25, 1); }
@@ -221,10 +226,11 @@ html:has(.menu-plein[open]) { overflow: hidden; }
    par deux congés creux ; le dossier ouvert s'élargit et pousse les autres --- */
 .dossiers { --onglet: 46px; --conge: 16px; width: var(--large); margin-inline: auto; height: 470px; display: flex; gap: 8px; }
 .dossier { --haut: #0a2463; --milieu: #13348a; --bas: #4d6bb8; position: relative; flex: 1 1 0; min-width: 0; color: #fff; text-decoration: none; display: flex; flex-direction: column; transition: flex-grow .6s var(--ease), height .6s var(--ease), margin .6s var(--ease); }
-.dossier[data-famille='chaud'] { --haut: #0d6074; --milieu: #1f8a9d; --bas: #58b3c2; }
-/* deux dossiers voisins n'ont jamais le même ton : un sur deux est plus clair, dans sa famille (froid ou chaud) */
-.dossier:nth-child(even) { --haut: #1a3f9e; --milieu: #2c57ba; --bas: #7593d8; }
-.dossier[data-famille='chaud']:nth-child(even) { --haut: #127c94; --milieu: #25a0b3; --bas: #7ccbd7; }
+/* les tons de chaque dossier viennent de la page (une rampe du bleu profond au blanc poudré) ; les dossiers pâles passent à l'encre marine */
+.dossier.clair { color: var(--encre); }
+.dossier.clair .corps, .dossier.clair .onglet { text-shadow: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7); }
+.dossier.clair .dossier-num { opacity: .6; }
+.dossier.clair .corps.arc::before { background: rgba(255, 255, 255, .35); }
 .dossier.ouvert { flex-grow: 2.6; }
 /* le dégradé du dossier descend tout droit : son bord haut a partout la couleur de l'onglet, qui s'y fond sans marche.
    Il a une taille fixe (celle du dossier ouvert) : fermé, le dossier n'en montre que le haut ; en s'ouvrant, il découvre
