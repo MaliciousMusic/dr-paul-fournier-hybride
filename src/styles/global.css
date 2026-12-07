@@ -51,15 +51,15 @@ p { margin: 0; }
 html, .menu-plein { scrollbar-width: none; }
 html::-webkit-scrollbar, .menu-plein::-webkit-scrollbar { display: none; }
 
-/* la carte principale se fond dans la page : son fond est un calque flouté (le bord s'estompe en douceur, sans arête),
-   et le grain s'efface de même vers les bords. Le texte, posé au-dessus, reste net. */
+/* la carte principale n'a plus de bord : son dégradé (et son grain) va jusqu'aux bords de l'écran et jusqu'en haut,
+   comme le menu ; seul le bas se fond doucement dans la page. Le contenu, lui, garde la largeur de la page. */
+html { overflow-x: clip; }
 .heros.grain, .tete-page.grain { background: none; overflow: visible; }
-.heros::before, .tete-page::before { content: ''; position: absolute; inset: 0; z-index: -2; border-radius: inherit; background: var(--heros); filter: blur(11px); pointer-events: none; }
-.heros.grain::after, .tete-page.grain::after {
-  -webkit-mask: linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent), linear-gradient(transparent, #000 34px, #000 calc(100% - 34px), transparent);
-  -webkit-mask-composite: source-in;
-  mask: linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent), linear-gradient(transparent, #000 34px, #000 calc(100% - 34px), transparent);
-  mask-composite: intersect;
+.heros::before, .heros.grain::after, .tete-page::before, .tete-page.grain::after { inset: -16px calc(50% - 50vw) 0; border-radius: 0; }
+.heros::before, .tete-page::before { content: ''; position: absolute; z-index: -2; background: var(--heros); pointer-events: none; }
+.heros::before, .heros.grain::after, .tete-page::before, .tete-page.grain::after {
+  -webkit-mask: linear-gradient(#000 calc(100% - 90px), transparent);
+  mask: linear-gradient(#000 calc(100% - 90px), transparent);
 }
 
 /* le splash : fond blanc plein écran, seulement quand le script de tête l'a demandé */
