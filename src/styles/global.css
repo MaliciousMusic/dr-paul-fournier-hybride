@@ -80,8 +80,10 @@ html.splash body { overflow: hidden; }
 /* --- le grain sur tout ce qui est dégradé --- */
 .grain { position: relative; isolation: isolate; overflow: hidden; }
 .grain::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--bruit); background-size: 200px; mix-blend-mode: overlay; opacity: var(--grain-force, .85); pointer-events: none; }
-.heros .btn-contour, .tete-page .btn-contour, .appel .btn-contour { color: #fff; --verre: rgba(255, 255, 255, .14); --verre-bord: rgba(255, 255, 255, .5); }
-.heros .btn-contour:hover, .tete-page .btn-contour:hover { color: #0b1c3f; }
+.tete-page .btn-contour, .appel .btn-contour { color: #fff; --verre: rgba(255, 255, 255, .14); --verre-bord: rgba(255, 255, 255, .5); }
+.tete-page .btn-contour:hover { color: #0b1c3f; }
+.heros .btn-contour { background: rgba(255, 255, 255, .78); color: #0b1c3f; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); }
+.heros .btn-contour:hover { background: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5), 0 12px 26px -14px rgba(11, 28, 63, .45); }
 .arc::before { content: ''; position: absolute; z-index: -1; left: -30%; right: -30%; top: 50%; height: 90%; border-radius: 50%; background: rgba(255, 255, 255, .1); pointer-events: none; }
 
 /* --- matières --- */
