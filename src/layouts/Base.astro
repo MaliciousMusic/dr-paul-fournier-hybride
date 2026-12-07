@@ -189,7 +189,7 @@ const MOTS = {
     </script>
     <a class="saut" href="#contenu">{t.skip}</a>
     <header class="tete">
-      {!sansMarque && <a class="marque" href={href(lang)}><span class="ours-blanc" style={`--masque:url(${asset('logo/ours-masque.webp')})`} aria-hidden="true"></span><span class="marque-nom">{PRATICIEN.nom}<small><span>{PRATICIEN.titre[lang]}</span><span class="sep-point"> · </span><span>{PRATICIEN.ville}</span></small></span></a>}
+      {!sansMarque && <a class="marque" href={href(lang)}><span class="ours-blanc" style={`--masque:url(${asset('logo/ours-masque.webp')})`} aria-hidden="true"></span><span class="ours-zone" aria-hidden="true"></span><span class="marque-nom">{PRATICIEN.nom}<small><span>{PRATICIEN.titre[lang]}</span><span class="sep-point"> · </span><span>{PRATICIEN.ville}</span></small></span></a>}
       <nav class="nav" aria-label="Navigation">
         {NAV.map((c) => <a href={href(lang, c)} aria-current={ici(c)}>{nomCat(c, lang)}</a>)}
       </nav>
@@ -200,7 +200,7 @@ const MOTS = {
     <dialog class="menu-plein" id="menu-plein" aria-label={t.menu}>
       <div class="menu-fond grain">
         <div class="menu-haut">
-          <a class="marque" href={href(lang)}><span class="ours-blanc" style={`--masque:url(${asset('logo/ours-masque.webp')})`} aria-hidden="true"></span><span class="marque-nom">{PRATICIEN.nom}<small><span>{PRATICIEN.titre[lang]}</span><span class="sep-point"> · </span><span>{PRATICIEN.ville}</span></small></span></a>
+          <a class="marque" href={href(lang)}><span class="ours-blanc" style={`--masque:url(${asset('logo/ours-masque.webp')})`} aria-hidden="true"></span><span class="ours-zone" aria-hidden="true"></span><span class="marque-nom">{PRATICIEN.nom}<small><span>{PRATICIEN.titre[lang]}</span><span class="sep-point"> · </span><span>{PRATICIEN.ville}</span></small></span></a>
           <button class="rond" type="button" data-menu-ferme autofocus><Icone n="menu-ferme" /><span class="visuellement-cache">{t.fermer}</span></button>
         </div>
         <div class="menu-corps">
@@ -320,8 +320,10 @@ const MOTS = {
           fin = Math.max(...grains.map((g) => g.r0 + g.dur));
           mode = 'revient'; debut = performance.now(); raf = requestAnimationFrame(pas);
         };
-        marque.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') defait(); });
-        marque.addEventListener('pointerleave', revient);
+        // only the square around the bear sets it off, not the name beside it
+        const zone = marque.querySelector<HTMLElement>('.ours-zone') ?? marque;
+        zone.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') defait(); });
+        zone.addEventListener('pointerleave', revient);
       });
     </script>
     <script>

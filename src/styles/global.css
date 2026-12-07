@@ -122,9 +122,12 @@ body { position: relative; }
 .tete .marque-nom small { margin-top: 5px; font-size: clamp(10.5px, 1vw, 12.5px); }
 .marque-nom small { display: block; font: 500 10.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; opacity: .72; }
 /* l'ours blanc : le dessin du logo en masque, rempli de blanc (essai du 7 décembre 2026) */
-.ours-blanc { display: block; flex: none; height: clamp(58px, 6.4vw, 88px); aspect-ratio: 921 / 1132; background: #fff; -webkit-mask: var(--masque) center / contain no-repeat; mask: var(--masque) center / contain no-repeat; filter: drop-shadow(0 6px 18px rgba(3, 12, 36, .25)); transition: opacity .6s var(--ease), filter .6s var(--ease); }
+.marque { --oh: clamp(58px, 6.4vw, 88px); }
+.ours-blanc { display: block; flex: none; height: var(--oh); aspect-ratio: 921 / 1132; background: #fff; -webkit-mask: var(--masque) center / contain no-repeat; mask: var(--masque) center / contain no-repeat; filter: drop-shadow(0 6px 18px rgba(3, 12, 36, .25)); transition: opacity .6s var(--ease), filter .6s var(--ease); }
 .marque { position: relative; }
 .marque .poussiere { position: absolute; pointer-events: none; z-index: 2; }
+/* la zone qui défait l'ours au survol : le carré autour du dessin, centré sur lui (l'ours est plus haut que large) */
+.ours-zone { position: absolute; z-index: 3; top: 50%; left: calc(var(--oh) * (921 / 1132 - 1) / 2); width: var(--oh); height: var(--oh); transform: translateY(-50%); }
 .marque.en-poussiere .ours-blanc { opacity: 0; transition: none; }
 .nav { display: flex; gap: 0; margin-left: auto; font-size: 14px; }
 .nav a { white-space: nowrap; padding: 8px 10px; border-radius: 999px; text-decoration: none; color: rgba(255, 255, 255, .74); transition: background .2s, color .2s; }
