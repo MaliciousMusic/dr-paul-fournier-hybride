@@ -1,0 +1,271 @@
+---
+import '../styles/global.css';
+import { DRAFT, PRATICIEN, LIEUX, adresseComplete, telIntl } from '../config';
+import { UI, asset, href, type Lang } from '../i18n';
+import { NAV, nomCat } from '../data/categories';
+import { grapheBase } from '../seo';
+import police from '@fontsource-variable/oswald/files/oswald-latin-wght-normal.woff2?url';
+import texte from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url';
+import libelle from '@fontsource-variable/oxanium/files/oxanium-latin-wght-normal.woff2?url';
+import Todo from '../components/Todo.astro';
+import Logo from '../components/Logo.astro';
+import Topo from '../components/Topo.astro';
+
+interface Props { lang: Lang; titre: string; description: string; chemin?: string; ld?: object[]; sansTraduction?: boolean; ouverture?: boolean; affiche?: string; affichePetite?: string }
+const { lang, titre, description, chemin = '', ld = [], sansTraduction = false, ouverture = false, affiche = '', affichePetite = '' } = Astro.props;
+const t = UI[lang];
+const site = Astro.site!;
+const canon = new URL(href(lang, chemin), site).href;
+const alt = (l: Lang) => new URL(href(l, chemin), site).href;
+const autre: Lang = lang === 'fr' ? 'en' : 'fr';
+const vers = sansTraduction ? href(autre) : href(autre, chemin);
+const tel = PRATICIEN.telephone;
+const appel = tel ? `tel:${telIntl(tel)}` : href(lang, 'contact');
+const graphe = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...grapheBase(site, lang), ...ld] });
+const image = new URL(asset('og.png'), site).href;
+const imageAlt = `${PRATICIEN.nom}, ${PRATICIEN.titre[lang].toLowerCase()}`;
+// Read by Bing and smaller engines; Google ignores it but it costs nothing. The words people type, without stuffing.
+const MOTS = {
+  fr: 'Paul Fournier, Dr Paul Fournier, Docteur Fournier, dentiste, chirurgien-dentiste, dentiste Clermont-Ferrand, dentiste Brioude, cabinet dentaire Jaude, implant dentaire, implants dentaires Clermont-Ferrand, greffe osseuse, dents de sagesse, chirurgie dentaire, parodontie, anesthésie générale dentaire',
+  en: 'Paul Fournier, Dr Paul Fournier, dentist, dental surgeon, dentist Clermont-Ferrand, dentist Brioude, dental implants, bone graft, wisdom teeth, oral surgery, general anaesthesia',
+};
+---
+<!doctype html>
+<html lang={lang} data-theme="blanc">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={DRAFT ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    <meta name="keywords" content={MOTS[lang]} />
+    <link rel="canonical" href={canon} />
+    {!sansTraduction && <>
+      <link rel="alternate" hreflang="fr" href={alt('fr')} />
+      <link rel="alternate" hreflang="en" href={alt('en')} />
+      <link rel="alternate" hreflang="x-default" href={alt('fr')} />
+    </>}
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+    <meta name="theme-color" content="#ffffff" id="couleur-theme" />
+    <meta name="author" content="Dr Paul Fournier" />
+    <meta name="geo.region" content="FR-63" />
+    <meta name="geo.placename" content={PRATICIEN.ville} />
+    <meta name="geo.position" content="45.7772;3.0870" />
+    <meta name="ICBM" content="45.7772, 3.0870" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={PRATICIEN.nom} />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canon} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
+    {!sansTraduction && <meta property="og:locale:alternate" content={lang === 'fr' ? 'en_GB' : 'fr_FR'} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titre} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+        {!ouverture && <link rel="preload" href={police} as="font" type="font/woff2" crossorigin />} {/* the home page shows no title in this face above the fold */}
+    <link rel="preload" href={texte} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={libelle} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Blanc ou noir : le choix du visiteur, gardé ; sinon le blanc de Paul. Posé avant le premier affichage, sans éclair.
+      (function () {
+        var t = 'blanc';
+        try { t = localStorage.getItem('theme') || t; } catch (e) {}
+        if (t !== 'noir' && t !== 'bleu') t = 'blanc';
+        document.documentElement.dataset.theme = t;
+        var m = document.getElementById('couleur-theme'); if (m) m.content = { blanc: '#f4f3f0', bleu: '#e1ebf6', noir: '#1b1a18' }[t];
+      })();
+    </script>
+    {affiche && <link rel="preload" href={affiche} imagesrcset={affichePetite ? `${affichePetite} 800w, ${affiche} 1280w` : undefined} imagesizes="100vw" as="image" fetchpriority="high" />}
+    <script type="application/ld+json" set:html={graphe} />
+    {ouverture && (
+      <script is:inline>
+        // The opening plays once per visit, never for those who asked for less motion.
+        (function () {
+          try { if (sessionStorage.getItem('ouverture')) return; sessionStorage.setItem('ouverture', '1'); } catch (e) { return; }
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          document.documentElement.classList.add('splash');
+          // safety: whatever happens, the page never stays hidden behind the opening
+          setTimeout(function () { document.documentElement.classList.remove('splash', 'splash-descend', 'splash-nom'); }, 8000);
+        })();
+      </script>
+    )}
+    <script is:inline>
+      // Haptics: a short tick under the finger on each control, never a sound. Android: the vibrator.
+      // iPhone (Safari 18 and later): the system tick of a hidden switch. Computers have nothing to feel, so nothing happens.
+      window.haptique = (function () {
+        var vibreur = 'vibrate' in navigator, interrupteur = null;
+        return function (ms) {
+          if (vibreur) { navigator.vibrate(ms); return; }
+          if (!/iP(hone|ad|od)/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform))) return;
+          if (!interrupteur) {
+            var i = document.createElement('input');
+            i.type = 'checkbox'; i.setAttribute('switch', ''); i.tabIndex = -1;
+            interrupteur = document.createElement('label');
+            interrupteur.setAttribute('aria-hidden', 'true');
+            interrupteur.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none';
+            interrupteur.appendChild(i);
+            document.body.appendChild(interrupteur);
+          }
+          interrupteur.click();
+        };
+      })();
+      // On release of the finger, which is when the browser allows it: firmer on the two calls, light everywhere else
+      document.addEventListener('pointerup', function (e) {
+        if (e.pointerType !== 'touch') return;
+        var c = e.target.closest && e.target.closest('a, button, summary, select, input, [data-haptique]');
+        if (c) haptique(c.closest('.sous-tete, .actions') ? 18 : 9);
+      }, { passive: true });
+    </script>
+  </head>
+  <body>
+    <a class="saut" href="#contenu">{t.skip}</a>
+    <header class="tete">
+      <div class="tete-haut topo">
+        <Topo id="tete" />
+        <div class="tete-in">
+          <a class="marque" href={href(lang)}><Logo /><span class="marque-nom">{PRATICIEN.nom}<small class="marque-titre">{PRATICIEN.titre[lang]}</small></span></a>
+          <nav class="nav" aria-label="Navigation">
+            {NAV.map((c) => <a href={href(lang, c)} data-t={nomCat(c, lang)} aria-current={chemin.startsWith(c) ? 'page' : undefined}>{nomCat(c, lang)}</a>)}
+            <a class="langue" href={vers} hreflang={autre} data-t={autre.toUpperCase()}>{autre.toUpperCase()}</a>
+          </nav>
+          <div class="theme" role="group" aria-label={t.theme}>
+            <button type="button" data-theme-choix="blanc" aria-pressed="true" title={t.themeBlanc}><span class="visuellement-cache">{t.themeBlanc}</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" /></svg></button>
+            <button type="button" data-theme-choix="bleu" aria-pressed="false" title={t.themeBleu}><span class="visuellement-cache">{t.themeBleu}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M12 3.2c3.4 4.2 6 7.6 6 10.9a6 6 0 0 1-12 0c0-3.3 2.6-6.7 6-10.9Z" /></svg></button>
+            <button type="button" data-theme-choix="noir" aria-pressed="false" title={t.themeNoir}><span class="visuellement-cache">{t.themeNoir}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z" /></svg></button>
+          </div>
+          <details class="mobile">
+            <summary class="burger">{t.menu}<span class="barres" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+            <div class="mobile-in">
+              {NAV.map((c, i) => <a href={href(lang, c)} style={`--i:${i}`} aria-current={chemin.startsWith(c) ? 'page' : undefined}>{nomCat(c, lang)}</a>)}
+              <a href={vers} hreflang={autre} style={`--i:${NAV.length}`}>{lang === 'fr' ? 'English' : 'Français'}</a>
+              <div class="mobile-theme"><span>{t.theme}</span><div class="theme" role="group" aria-label={t.theme}>
+              <button type="button" data-theme-choix="blanc" aria-pressed="true" title={t.themeBlanc}><span class="visuellement-cache">{t.themeBlanc}</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" /></svg></button>
+              <button type="button" data-theme-choix="bleu" aria-pressed="false" title={t.themeBleu}><span class="visuellement-cache">{t.themeBleu}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M12 3.2c3.4 4.2 6 7.6 6 10.9a6 6 0 0 1-12 0c0-3.3 2.6-6.7 6-10.9Z" /></svg></button>
+              <button type="button" data-theme-choix="noir" aria-pressed="false" title={t.themeNoir}><span class="visuellement-cache">{t.themeNoir}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="plein" d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z" /></svg></button>
+          </div></div>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="sous-tete">
+        <a class="btn btn-plein" href={appel}><span class="cta-in"><svg class="cta-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3.5L11 8 8.5 9.5c1 2.5 3.5 5 6 6L16 13l5 1.500V18c0 1.500-1 3-3 3C10 21 3 14 3 6c0-1.500 1.500-3 3-3Z" /></svg>{t.appelerCourt}</span></a>
+        <a class="btn btn-contour" href={href(lang, 'confreres')}><span class="cta-in"><svg class="cta-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3.5L11 8 8.5 9.5c1 2.5 3.5 5 6 6L16 13l5 1.500V18c0 1.500-1 3-3 3C10 21 3 14 3 6c0-1.500 1.500-3 3-3Z" /></svg>{t.adresser}</span></a>
+      </div>
+    </header>
+    <script>
+      import '../scripts/lueur.js';
+      // Blanc / bleu / noir : les deux bascules (en-tête et menu) tiennent le même état ; le choix est gardé pour la visite suivante
+      const racine = document.documentElement;
+      const choix = document.querySelectorAll<HTMLButtonElement>('[data-theme-choix]');
+      const montre = () => choix.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeChoix === racine.dataset.theme)));
+      choix.forEach((b) => b.addEventListener('click', () => {
+        const t = b.dataset.themeChoix!;
+        if (t === racine.dataset.theme) return;
+        racine.classList.add('theme-bascule');
+        racine.dataset.theme = t;
+        try { localStorage.setItem('theme', t); } catch (e) {}
+        document.getElementById('couleur-theme')?.setAttribute('content', ({ blanc: '#f4f3f0', bleu: '#e1ebf6', noir: '#1b1a18' } as Record<string, string>)[t]);
+        montre();
+        setTimeout(() => racine.classList.remove('theme-bascule'), 400);
+      }));
+      montre();
+      // Menu: press feedback, folding animation on close, and it closes with Escape or a click elsewhere.
+      const menu = document.querySelector<HTMLDetailsElement>('details.mobile');
+      const bouton = menu?.querySelector('summary');
+      const panneau = menu?.querySelector('.mobile-in');
+      if (menu && bouton && panneau) {
+        const fermer = () => {
+          if (!menu.open || menu.classList.contains('ferme')) return;
+          const fin = () => { menu.classList.remove('ferme'); menu.open = false; };
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return fin();
+          menu.classList.add('ferme');
+          panneau.addEventListener('animationend', function suite(e) {
+            if (e.target !== panneau) return;
+            panneau.removeEventListener('animationend', suite);
+            fin();
+          });
+        };
+        bouton.addEventListener('click', (e) => {
+          bouton.classList.remove('presse');
+          void bouton.offsetWidth;
+          bouton.classList.add('presse');
+          if (menu.open) { e.preventDefault(); fermer(); }
+        });
+        bouton.addEventListener('animationend', () => bouton.classList.remove('presse'));
+        document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) fermer(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { fermer(); bouton.focus(); } });
+      }
+      // The logo, pressed, screws its implant in before going home; on the home page itself it only brings the top back
+      const marque = document.querySelector<HTMLAnchorElement>('a.marque');
+      const logo = marque?.querySelector('.logo');
+      marque?.addEventListener('click', (e) => {
+        if (!logo || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        e.preventDefault();
+        logo.classList.remove('visse');
+        void logo.getBoundingClientRect();
+        logo.classList.add('visse');
+        const ici = new URL(marque.href).pathname === location.pathname;
+        if (ici) scrollTo({ top: 0, behavior: 'smooth' });
+        else setTimeout(() => { location.href = marque.href; }, 560);
+      });
+    </script>
+    <main id="contenu"><slot /></main>
+    <script is:inline>
+      // Titles never cut a word: when a word is wider than its box, the title steps down until it fits,
+      // and every title of the same grid takes the smallest size, so the tiles stay alike. Without JavaScript, CSS breaks the word.
+      (function () {
+        var SEL = 'main h1:not(.accueil-nom), main h2, main h3, .pied-nom';
+        document.documentElement.classList.add('ajuste');
+        function ajuste() {
+          var titres = [].slice.call(document.querySelectorAll(SEL)), groupes = new Map(), groupeDe = new Map();
+          titres.forEach(function (el) { el.style.fontSize = ''; });
+          titres.forEach(function (el) {
+            if (!el.clientWidth) return;
+            var fs = parseFloat(getComputedStyle(el).fontSize), min = Math.max(13, fs * 0.5);
+            el.style.overflowWrap = '';
+            while (el.scrollWidth > el.clientWidth + 1 && fs > min) { fs -= 1; el.style.fontSize = fs + 'px'; }
+            if (el.scrollWidth > el.clientWidth + 1) el.style.overflowWrap = 'anywhere'; // last resort, never wider than the screen
+            var g = el.closest('.bento, .equipe, .annexes-grille') || el;
+            groupeDe.set(el, g);
+            groupes.set(g, Math.min(groupes.has(g) ? groupes.get(g) : Infinity, fs));
+          });
+          groupeDe.forEach(function (g, el) { if (groupes.get(g) < parseFloat(getComputedStyle(el).fontSize)) el.style.fontSize = groupes.get(g) + 'px'; });
+        }
+        var attente = 0;
+        function plusTard() { cancelAnimationFrame(attente); attente = requestAnimationFrame(ajuste); }
+        ajuste();
+        if (document.fonts) document.fonts.ready.then(plusTard);
+        addEventListener('resize', plusTard, { passive: true });
+      })();
+    </script>
+    <footer class="pied topo sombre">
+      <Topo id="pied" />
+      <div class="regle" aria-hidden="true"></div>
+      <div class="pied-grille">
+          <div>
+            <strong>{PRATICIEN.nom}</strong><br />
+            {PRATICIEN.titre[lang]}, {PRATICIEN.ville}<br />
+            {PRATICIEN.orientation[lang]}<br />
+            {PRATICIEN.ordre[lang]}<br />
+            RPPS {PRATICIEN.rpps || <Todo />}
+          </div>
+          <ul>
+            {LIEUX.map((l) => <li>{l.nom[lang]} : {adresseComplete(l) || <Todo />}{l.telephone && <><br /><a href={`tel:${telIntl(l.telephone)}`}>{l.telephone}</a></>}</li>)}
+          </ul>
+          <ul>
+            <li><a href={href(lang, 'mentions-legales')}>{t.mentions}</a></li>
+            <li><a href={href(lang, 'confidentialite')}>{t.confidentialite}</a></li>
+          </ul>
+          <div class="pied-geo">45°46′ N<br />3°05′ E<br />{PRATICIEN.ville}</div>
+      </div>
+      <p class="pied-nom">{PRATICIEN.nom}</p>
+      <p class="pied-bas">{t.accesSoins}</p>
+    </footer>
+  </body>
+</html>
