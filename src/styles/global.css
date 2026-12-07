@@ -25,7 +25,7 @@
   --maille: radial-gradient(at 10% 6%, #dbe3f3 0, transparent 42%), radial-gradient(at 90% 10%, #d6edf0 0, transparent 40%), radial-gradient(at 82% 92%, #fbe9dc 0, transparent 38%), radial-gradient(at 6% 88%, #e1eff2 0, transparent 42%);
   --encre: #0b1c3f; --encre-2: #45557a; --pale: #7d8aa6; --ligne: rgba(11, 28, 63, .12);
   --action: #13348a; --action-encre: #fff; --action-survol: #0a2463;
-  --heros: radial-gradient(70% 90% at 12% 78%, #0f2c78 0, transparent 72%), radial-gradient(55% 70% at 20% 10%, #13348a 0, transparent 70%), radial-gradient(55% 65% at 88% 92%, rgba(53, 168, 187, .85) 0, transparent 70%), radial-gradient(45% 50% at 72% 22%, #eef2f8 0, transparent 70%), #5a74b4;
+  --heros: radial-gradient(26% 75% at 100% 50%, rgba(53, 168, 187, .72) 0, transparent 72%), radial-gradient(70% 90% at 12% 78%, #0f2c78 0, transparent 72%), radial-gradient(55% 70% at 20% 10%, #13348a 0, transparent 70%), radial-gradient(55% 65% at 88% 92%, rgba(53, 168, 187, .85) 0, transparent 70%), radial-gradient(45% 50% at 72% 22%, #eef2f8 0, transparent 70%), #5a74b4;
   --heros-encre: #fff;
   --froid: linear-gradient(168deg, #0a2463 0%, #13348a 50%, #4d6bb8 135%);
   --chaud: linear-gradient(168deg, #0d6074 0%, #1f8a9d 55%, #58b3c2 140%);
@@ -339,6 +339,21 @@ html:has(.menu-plein[open]) { overflow: hidden; }
 /* au survol, un dossier fermé se soulève un peu : on voit qu'il s'ouvre au clic */
 .dossier:not(.ouvert) { cursor: pointer; }
 @media (hover: hover) { .dossier:not(.ouvert):hover .corps, .dossier:not(.ouvert):hover .onglet-rang { transform: translateY(-4px); } .dossier .corps, .dossier .onglet-rang { transition: transform .35s var(--ressort); } }
+/* l'onglet descend en pente douce vers la droite, comme un vrai dossier cartonné */
+.dossier .onglet { border-radius: 15px 0 0 0; }
+.coin.d { width: 40px; height: 100%; align-self: stretch; margin-left: -1px; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0h2c6 0 9 3 11 9l9 28c2 6 5 9 11 9h7H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0h2c6 0 9 3 11 9l9 28c2 6 5 9 11 9h7H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+/* la feuille blanche glissée dans chaque dossier : on en voit le haut dépasser sous le dossier suivant,
+   et dans le dossier ouvert c'est elle qui porte le texte */
+.dossier .dossier-texte { position: relative; flex: none; width: auto; max-width: none; padding: 16px 18px 18px; border-radius: 12px; background: #fbfcfe; color: var(--encre); text-shadow: none; box-shadow: 0 -1px 0 rgba(255, 255, 255, .9), 0 6px 18px rgba(3, 12, 36, .14); }
+.dossier:not(.ouvert) .dossier-texte { position: relative; }
+/* fermé, la feuille est glissée assez bas pour n'en laisser voir qu'une bande à côté de l'onglet suivant ;
+   ouvert, elle remonte en haut du dossier avec son texte */
+.dossier .corps { padding-top: calc(var(--pas) - var(--onglet) * .4); transition: padding-top .5s var(--doux), transform .35s var(--ressort); }
+.dossier.ouvert .corps { padding-top: 16px; }
+.dossier.ouvert .dossier-texte { max-width: none; }
+.dossier .dossier-court { max-width: 62ch; color: var(--encre-2); }
+.dossier .dossier-suite { color: var(--encre); }
+
 
 /* --- lieux et horaires de l'accueil --- */
 .bande { width: var(--large); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; }
