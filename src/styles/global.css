@@ -321,9 +321,6 @@ html:has(.menu-plein[open]) { overflow: hidden; }
 .dossier-suite { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font-weight: 600; font-size: 14.5px; }
 .dossier-suite .icone { width: 20px; height: 20px; transition: transform .3s var(--ressort); }
 .dossier:hover .dossier-suite .icone { transform: translateX(4px); }
-.dossier-texte > * { opacity: 0; transform: translateY(10px); transition: opacity .25s, transform .4s var(--ease); }
-.dossier.ouvert .dossier-texte > * { opacity: 1; transform: none; transition-delay: calc(.18s + var(--j, 0) * 60ms); }
-.dossier-texte > :nth-child(2) { --j: 1; }
 .dossier:not(.ouvert) .dossier-texte { position: absolute; pointer-events: none; }
 .dossier:focus-visible { outline: none; } .dossier:focus-visible .corps { outline: 3px solid var(--encre); outline-offset: 3px; }
 
@@ -331,9 +328,9 @@ html:has(.menu-plein[open]) { overflow: hidden; }
 .dossiers { --pas: 84px; --dessous: 34px; --fond-h: 300px; height: auto; flex-direction: column; gap: 0; }
 .dossier { flex: none; height: calc(var(--onglet) + var(--pas) + var(--dessous)); }
 .dossier + .dossier { margin-top: calc(-1 * (var(--onglet) + var(--dessous))); }
-.dossier.ouvert { height: calc(var(--onglet) + 230px + var(--dessous)); }
+
 .dossier:last-child { height: calc(var(--onglet) + var(--pas)); }
-.dossier:last-child.ouvert { height: calc(var(--onglet) + 230px); }
+
 .onglet-pousse { flex-basis: calc(var(--x) * .9); min-width: 14px; }
 .dossier[style*='--x:0%'] .onglet-pousse { min-width: 0; }
 .dossier .corps { border-radius: 14px var(--r-carte) 0 0; padding: 18px 20px calc(18px + var(--dessous)); justify-content: flex-start; }
@@ -617,18 +614,49 @@ html.entree .dossier { animation: dossier-monte 1s var(--doux) calc(.55s + var(-
 
 /* « Voir la vidéo » se range à droite, sur la feuille des dossiers et des fiches */
 .fiche-suite, .dossier .dossier-suite { align-self: flex-end; }
-/* au survol d'un dossier fermé, sa feuille remonte et montre une ligne du texte, avec la flèche au bout à droite */
+/* au survol d'un dossier fermé, il se soulève en entier et sa feuille montre une ligne du texte, « Voir plus » au bout à droite */
 @media (hover: hover) {
   .dossier:not(.ouvert):hover { transform: translateY(-34px); }
   .dossier:not(.ouvert):hover .corps { padding-top: 12px; }
-  .dossier:not(.ouvert):hover .dossier-texte { flex: 1; flex-direction: row; align-items: flex-start; gap: 18px; padding-block: 12px; }
+  .dossier:not(.ouvert):hover .dossier-texte { flex: 1; padding-block: 12px; }
   /* soulevé, le dossier garde son pied glissé sous le suivant : pas de coin qui dépasse dans le congé du dossier d'après */
   .dossier:not(.ouvert):not(:last-child):hover .corps { margin-bottom: -34px; }
-  .dossier:not(.ouvert):hover .dossier-court { max-width: none; }
-  .dossier:not(.ouvert):hover .dossier-suite { margin-left: auto; align-self: flex-start; }
-  .dossier:not(.ouvert):hover .dossier-texte > * { opacity: 1; transform: none; transition-delay: .12s; }
-  .dossier:not(.ouvert):hover .dossier-court { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .dossier:not(.ouvert):hover .dossier-suite { flex: none; margin-top: 0; }
+  .dossier:not(.ouvert):hover .dossier-apercu { flex-direction: row; align-items: flex-start; gap: 18px; }
+  .dossier:not(.ouvert):hover .dossier-apercu > * { opacity: 1; transform: none; transition-delay: .12s; }
+  .dossier:not(.ouvert):hover .dossier-court { flex: 1 1 auto; min-width: 0; max-width: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dossier:not(.ouvert):hover .dossier-suite { flex: none; margin: 0 0 0 auto; }
+}
+
+/* --- le dossier s'ouvre en entier, sur l'accueil : le bref, les rubriques, les questions et la vidéo du soin ;
+   il pousse les dossiers suivants vers le bas. Sans JavaScript, tous sont ouverts. --- */
+:root { interpolate-size: allow-keywords; }
+.dossier.ouvert, .dossier:last-child.ouvert, .dossiers:not(.js) .dossier { height: auto; }
+.dossier .onglet { position: relative; }
+.dossier-ouvre { all: unset; cursor: pointer; }
+.dossier-ouvre::after { content: ''; position: absolute; inset: 0; border-radius: 15px 0 0 0; }
+.dossier-ouvre:focus-visible::after { outline: 3px solid currentColor; outline-offset: -4px; }
+.dossier .dossier-texte { gap: 0; }
+.dossier-apercu { display: flex; flex-direction: column; gap: 10px; }
+.dossier-apercu > * { opacity: 0; transform: translateY(10px); transition: opacity .25s, transform .4s var(--ease); }
+.dossier.ouvert .dossier-apercu, .dossiers:not(.js) .dossier-apercu { display: none; }
+.dossier .dossier-suite .icone { transform: rotate(90deg); }
+.dossier:hover .dossier-suite .icone { transform: rotate(90deg) translateX(3px); }
+.dossier-plein { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--doux); }
+.dossier.ouvert .dossier-plein, .dossiers:not(.js) .dossier-plein { grid-template-rows: 1fr; }
+.dossier-plein-in { min-height: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; padding: 4px; margin: -4px; opacity: 0; transition: opacity .25s; }
+.dossier.ouvert .dossier-plein-in, .dossiers:not(.js) .dossier-plein-in { opacity: 1; transition: opacity .5s .2s; }
+.dossier-lecture { display: grid; gap: 16px; align-content: start; font-size: 16px; line-height: 1.55; }
+.dossier-lecture h4 { font-size: clamp(19px, 2vw, 22px); line-height: 1.15; letter-spacing: -.02em; color: var(--encre); }
+.dossier-lecture .faq details { margin-bottom: 6px; }
+.dossier-lecture .note { margin-top: 4px; }
+.dossier-plein .video { min-height: 340px; }
+.dossier-plein .video img, .dossier-plein .video video { position: absolute; inset: 0; aspect-ratio: auto; }
+.dossier.ouvert .corps { padding-bottom: calc(22px + var(--onglet) + var(--dessous)); }
+.dossier:last-child.ouvert .corps { padding-bottom: 20px; }
+@media (max-width: 900px) {
+  .dossier-plein-in { grid-template-columns: 1fr; gap: 16px; }
+  .dossier-plein .video { min-height: 0; aspect-ratio: 4 / 3; }
+  .dossier.ouvert .dossier-texte { padding: 16px 14px 14px; }
 }
 /* page d'un soin : le texte et la vidéo forment deux cartes de même hauteur ; l'image remplit la sienne */
 .split { align-items: stretch; }

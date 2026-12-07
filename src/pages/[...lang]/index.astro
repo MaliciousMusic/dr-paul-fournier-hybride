@@ -4,6 +4,8 @@
 import Base from '../../layouts/Base.astro';
 import Icone from '../../components/Icone.astro';
 import Equipe from '../../components/Equipe.astro';
+import VideoSlot from '../../components/VideoSlot.astro';
+import Todo from '../../components/Todo.astro';
 import { LIEUX, PRATICIEN, telIntl } from '../../config';
 import { PRATIQUES } from '../../data/pratiques';
 import { ICONE_PRATIQUE, FAMILLE } from '../../data/icones';
@@ -27,7 +29,7 @@ const C = {
     sur: 'Dr Paul Fournier, chirurgien-dentiste',
     accroche: 'Implants, os et dents de sagesse',
     chapo: `À ${v} (Jaude) et à Brioude, au cabinet, ou à la clinique sous anesthésie générale.`,
-    soinsT: 'Les soins', voirPage: 'Voir la vidéo',
+    soinsT: 'Les soins', voirPlus: 'Voir plus', pourQui: 'Pour qui ?', etapes: 'Comment ça se passe', questions: 'Les questions qu’on nous pose', valider: 'à rédiger avec Paul', q: 'trois à cinq questions',
     lieuxT: 'Où consulter', semaineT: 'Cette semaine', semaine: 'Les horaires de chaque lieu seront publiés ici. En attendant, le secrétariat vous répond au téléphone.',
     jours: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
     confT: 'Adresser un patient', confP: 'Pour les chirurgiens-dentistes et les médecins : un cas à confier, une réponse directe du Dr Fournier.',
@@ -43,7 +45,7 @@ const C = {
     sur: 'Dr Paul Fournier, dental surgeon',
     accroche: 'Implants, bone and wisdom teeth',
     chapo: `In ${v} (Jaude) and Brioude, at the practice, or at the clinic under general anaesthesia.`,
-    soinsT: 'Treatments', voirPage: 'Watch the video',
+    soinsT: 'Treatments', voirPlus: 'See more', pourQui: 'Who is it for?', etapes: 'How it works', questions: 'Frequently asked questions', valider: 'to write with Paul', q: 'three to five questions',
     lieuxT: 'Where to see us', semaineT: 'This week', semaine: 'Opening hours for each place will be published here. Meanwhile, the secretariat answers by phone.',
     jours: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
     confT: 'Refer a patient', confP: 'For dentists and physicians: a case to refer, a direct answer from Dr Fournier.',
@@ -97,32 +99,71 @@ const ld = [{ '@type': 'WebPage', '@id': new URL(href(lang), Astro.site).href, n
     </script>
     <div class="heros-soins">
     <div class="titre-section heros-titre"><h2>{C.soinsT}</h2></div>
-    <nav class="dossiers" aria-label={C.soinsT}>
+    <div class="dossiers" role="list" aria-label={C.soinsT}>
       {PRATIQUES.map((p, i) => (
-        <a class:list={['dossier', { ouvert: i === PRATIQUES.length - 1, clair: tons(i, PRATIQUES.length).clair }]} data-famille={FAMILLE[p.slug]} style={`--i:${i};--x:${[0, 34, 60, 16, 46, 10, 38, 56][i % 8]}%;${tons(i, PRATIQUES.length).style}`} href={`${href(lang, `pratiques/${p.slug}`)}#video`}>
+        <article role="listitem" class:list={['dossier', { clair: tons(i, PRATIQUES.length).clair }]} data-famille={FAMILLE[p.slug]} style={`--i:${i};--x:${[0, 34, 60, 16, 46, 10, 38, 56][i % 8]}%;${tons(i, PRATIQUES.length).style}`}>
           <span class="onglet-rang">
             <span class="onglet-pousse"></span><span class="coin g grain"></span>
-            <span class="onglet grain"><Icone n={ICONE_PRATIQUE[p.slug]} /><h3><span class="t-long">{court(p.titre[lang])}</span><span class="t-court">{court(p.titre[lang]).split(/ (et|and) /)[0]}</span></h3><b class="dossier-num">{String(i + 1).padStart(2, '0')}</b></span>
+            <span class="onglet grain"><Icone n={ICONE_PRATIQUE[p.slug]} /><h3><button type="button" class="dossier-ouvre" aria-expanded="false" aria-controls={`soin-${p.slug}`}><span class="t-long">{court(p.titre[lang])}</span><span class="t-court">{court(p.titre[lang]).split(/ (et|and) /)[0]}</span></button></h3><b class="dossier-num">{String(i + 1).padStart(2, '0')}</b></span>
             <span class="coin d grain"></span>
           </span>
-          <span class="corps grain arc">
-            <span class="dossier-nom" aria-hidden="true">{court(p.titre[lang]).split(/ (et|and) /)[0].replace('Repositionnement', 'Reposition\u00adnement').replace('Reconstruction', 'Recons\u00adtruction').replace('Régénération', 'Régéné\u00adration')}</span>
-            <span class="dossier-texte">
-              <span class="dossier-court">{p.court[lang]}</span>
-              <span class="dossier-suite">{C.voirPage}<Icone n="fleche" /></span>
-            </span>
-          </span>
-        </a>
+          <div class="corps grain arc">
+            <div class="dossier-texte">
+              <div class="dossier-apercu" aria-hidden="true">
+                <span class="dossier-court">{p.court[lang]}</span>
+                <span class="dossier-suite">{C.voirPlus}<Icone n="fleche" /></span>
+              </div>
+              {/* le soin entier, comme sur sa page : il s'ouvre dans le dossier, sans quitter l'accueil */}
+              <div class="dossier-plein" id={`soin-${p.slug}`}>
+                <div class="dossier-plein-in">
+                  <div class="dossier-lecture">
+                    <p class="bref"><strong>{t.bref} :</strong> {p.court[lang]} <Todo t="à valider" /></p>
+                    <div class="bloc"><h4>{C.pourQui}</h4><p><Todo t={C.valider} /></p></div>
+                    <div class="bloc"><h4>{C.etapes}</h4><p><Todo t={C.valider} /></p></div>
+                    <div class="bloc faq">
+                      <h4>{C.questions}</h4>
+                      {p.faq.length
+                        ? p.faq.map((f) => <details><summary>{f.q[lang]}</summary><p>{f.r[lang]}</p></details>)
+                        : <p><Todo t={C.q} /></p>}
+                    </div>
+                    <p class="note">{t.prudence}</p>
+                  </div>
+                  <VideoSlot video={{ titre: p.titre, src: '', poster: '' }} lang={lang} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
       ))}
-    </nav>
+    </div>
     <script is:inline>
       (() => {
-        // In a stack, opening on hover would slide the folders under the pointer: a first click opens, the second opens the page.
-      const d = [...document.querySelectorAll('.dossier')];
-        const ouvre = (x) => d.forEach((e) => e.classList.toggle('ouvert', e === x));
+        // A folder opens whole where it stands (summary, sections, video) and pushes the next ones down; one at a time.
+        const nav = document.querySelector('.dossiers');
+        if (!nav) return;
+        nav.classList.add('js');
+        const d = [...nav.querySelectorAll('.dossier')];
+        const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const regle = (x) => d.forEach((e) => {
+          const o = e === x;
+          e.classList.toggle('ouvert', o);
+          e.querySelector('.dossier-ouvre').setAttribute('aria-expanded', String(o));
+          e.querySelector('.dossier-plein').inert = !o;
+        });
+        // the opened folder comes to the top of the screen once the others have moved
+        const montre = (e) => setTimeout(() => {
+          const r = e.getBoundingClientRect();
+          if (r.top < 60 || r.top > innerHeight * 0.45) scrollTo({ top: scrollY + r.top - 80, behavior: doux ? 'smooth' : 'auto' });
+        }, doux ? 380 : 0);
+        regle(null);
         d.forEach((e) => {
-            e.addEventListener('focus', () => ouvre(e));
-          e.addEventListener('click', (ev) => { if (!e.classList.contains('ouvert')) { ev.preventDefault(); ouvre(e); } });
+          e.querySelector('.dossier-ouvre').addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const o = !e.classList.contains('ouvert');
+            regle(o ? e : null);
+            if (o) montre(e);
+          });
+          e.addEventListener('click', () => { if (!e.classList.contains('ouvert')) { regle(e); montre(e); } });
         });
       })();
     </script>
