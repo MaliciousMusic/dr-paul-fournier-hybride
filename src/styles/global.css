@@ -283,33 +283,25 @@ html:has(.menu-plein[open]) { overflow: hidden; }
 .dossier:not(.ouvert) .dossier-texte { position: absolute; pointer-events: none; }
 .dossier:focus-visible { outline: none; } .dossier:focus-visible .corps { outline: 3px solid var(--encre); outline-offset: 3px; }
 
-@media (min-width: 901px) {
-  /* ordinateur : fermé, l'onglet ne garde que l'icône et le numéro, le nom s'écrit en bas du dossier */
-  .dossier:not(.ouvert) .onglet h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .dossier.ouvert .onglet h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  /* côte à côte, les onglets partent tous du bord gauche : pas de congé à gauche */
-  .dossier .coin.g { display: none; }
-  .dossier .corps { border-top-left-radius: 0; }
-  .dossier:not(.ouvert) .onglet { padding: 0 12px; gap: 8px; }
-  .dossier:not(.ouvert) .corps { padding: 16px 14px; }
-}
-
-@media (max-width: 900px) {
-  /* téléphone : une vraie pile, chaque dossier glisse sous le suivant (pas de jour entre eux), onglets décalés */
-  .dossiers { --pas: 84px; --dessous: 34px; --fond-h: 300px; height: auto; flex-direction: column; gap: 0; }
-  .dossier { flex: none; height: calc(var(--onglet) + var(--pas) + var(--dessous)); }
-  .dossier + .dossier { margin-top: calc(-1 * (var(--onglet) + var(--dessous))); }
-  .dossier.ouvert { height: calc(var(--onglet) + 230px + var(--dessous)); }
-  .dossier:last-child { height: calc(var(--onglet) + var(--pas)); }
-  .dossier:last-child.ouvert { height: calc(var(--onglet) + 230px); }
-  .onglet-pousse { flex-basis: calc(var(--x) * .9); min-width: 14px; }
-  .dossier[style*='--x:0%'] .onglet-pousse { min-width: 0; }
-  .dossier .corps { border-radius: 14px var(--r-carte) 0 0; padding: 18px 20px calc(18px + var(--dessous)); justify-content: flex-start; }
-  .dossier:last-child .corps { padding-bottom: 18px; border-bottom-left-radius: var(--r-carte); border-bottom-right-radius: var(--r-carte); }
-  .dossier-nom { display: none; }
-  .onglet h3 { font-size: 14px; }
-  .dossier-texte { width: auto; }
-}
+/* une vraie pile, sur ordinateur comme au téléphone : chaque dossier glisse sous le suivant (pas de jour entre eux), onglets décalés */
+.dossiers { --pas: 84px; --dessous: 34px; --fond-h: 300px; height: auto; flex-direction: column; gap: 0; }
+.dossier { flex: none; height: calc(var(--onglet) + var(--pas) + var(--dessous)); }
+.dossier + .dossier { margin-top: calc(-1 * (var(--onglet) + var(--dessous))); }
+.dossier.ouvert { height: calc(var(--onglet) + 230px + var(--dessous)); }
+.dossier:last-child { height: calc(var(--onglet) + var(--pas)); }
+.dossier:last-child.ouvert { height: calc(var(--onglet) + 230px); }
+.onglet-pousse { flex-basis: calc(var(--x) * .9); min-width: 14px; }
+.dossier[style*='--x:0%'] .onglet-pousse { min-width: 0; }
+.dossier .corps { border-radius: 14px var(--r-carte) 0 0; padding: 18px 20px calc(18px + var(--dessous)); justify-content: flex-start; }
+.dossier:last-child .corps { padding-bottom: 18px; border-bottom-left-radius: var(--r-carte); border-bottom-right-radius: var(--r-carte); }
+.dossier-nom { display: none; }
+.onglet h3 { font-size: 14px; }
+.dossier-texte { width: auto; }
+/* sur ordinateur la largeur suffit : chaque titre d'onglet tient sur une ligne */
+@media (min-width: 901px) { .onglet h3 { white-space: nowrap; font-size: 15px; } }
+/* au survol, un dossier fermé se soulève un peu : on voit qu'il s'ouvre au clic */
+.dossier:not(.ouvert) { cursor: pointer; }
+@media (hover: hover) { .dossier:not(.ouvert):hover .corps, .dossier:not(.ouvert):hover .onglet-rang { transform: translateY(-4px); } .dossier .corps, .dossier .onglet-rang { transition: transform .35s var(--ressort); } }
 
 /* --- lieux et horaires de l'accueil --- */
 .bande { width: var(--large); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; }

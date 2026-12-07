@@ -110,11 +110,11 @@ const ld = [{ '@type': 'WebPage', '@id': new URL(href(lang), Astro.site).href, n
     </nav>
     <script is:inline>
       (() => {
-        const d = [...document.querySelectorAll('.dossier')];
+        // In a stack, opening on hover would slide the folders under the pointer: a first click opens, the second opens the page.
+      const d = [...document.querySelectorAll('.dossier')];
         const ouvre = (x) => d.forEach((e) => e.classList.toggle('ouvert', e === x));
         d.forEach((e) => {
-          e.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse') ouvre(e); });
-          e.addEventListener('focus', () => ouvre(e));
+            e.addEventListener('focus', () => ouvre(e));
           e.addEventListener('click', (ev) => { if (!e.classList.contains('ouvert')) { ev.preventDefault(); ouvre(e); } });
         });
       })();
