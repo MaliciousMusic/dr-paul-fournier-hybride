@@ -139,7 +139,7 @@ body { position: relative; }
    au bleu plus profond du menu ; le dossier du bouton s'efface pendant que la croix se trace. */
 .menu-plein[open] { display: block; }
 .menu-plein::before { content: ''; position: fixed; inset: 0; background: var(--heros); animation: menu-voile .5s var(--doux) both; }
-.menu-fond { position: relative; z-index: 1; min-height: 100%; padding: clamp(150px, 15vw, 200px) 0 clamp(26px, 4vw, 48px); background: none; display: grid; }
+.menu-fond { position: relative; z-index: 1; min-height: 100%; padding: calc(var(--tete-y, 32px) + clamp(110px, 11vw, 140px)) 0 clamp(26px, 4vw, 48px); background: none; display: grid; }
 .menu-fond::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--pied); animation: menu-voile 1s var(--doux) .12s both; }
 .menu-fond.grain::after { animation: menu-voile 1s var(--doux) .12s both; }
 @keyframes menu-voile { from { opacity: 0; } }
@@ -153,7 +153,7 @@ body { position: relative; }
 .menu-plein[open] .f-x + .f-x { animation-delay: .48s; }
 @keyframes f-efface { to { stroke-dashoffset: -1.1; opacity: 0; } }
 @keyframes f-trace { from { stroke-dashoffset: 1.1; } }
-.menu-corps { width: var(--large); margin: 0 auto; padding-inline: clamp(22px, 3.6vw, 48px); display: grid; align-items: end; }
+.menu-corps { width: var(--large); margin: 0 auto; padding-inline: clamp(22px, 3.6vw, 48px); display: grid; align-content: start; }
 .menu-plein[open] .menu-liens a { animation: menu-lien .8s var(--doux) calc(.3s + var(--n) * 45ms) both; }
 @keyframes menu-lien { from { opacity: 0; transform: translateY(18px); } }
 /* à la fermeture, tout se retire d'un même fondu */
