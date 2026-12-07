@@ -4,12 +4,10 @@ import { DRAFT, PRATICIEN, LIEUX, adresseComplete, telIntl } from '../config';
 import { UI, asset, href, type Lang } from '../i18n';
 import { NAV, nomCat } from '../data/categories';
 import { grapheBase } from '../seo';
-import police from '@fontsource-variable/oswald/files/oswald-latin-wght-normal.woff2?url';
 import texte from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url';
 import libelle from '@fontsource-variable/oxanium/files/oxanium-latin-wght-normal.woff2?url';
 import Todo from '../components/Todo.astro';
 import Logo from '../components/Logo.astro';
-import Topo from '../components/Topo.astro';
 
 interface Props { lang: Lang; titre: string; description: string; chemin?: string; ld?: object[]; sansTraduction?: boolean; ouverture?: boolean; affiche?: string; affichePetite?: string }
 const { lang, titre, description, chemin = '', ld = [], sansTraduction = false, ouverture = false, affiche = '', affichePetite = '' } = Astro.props;
@@ -68,7 +66,6 @@ const MOTS = {
     <meta name="twitter:title" content={titre} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image:alt" content={imageAlt} />
-        {!ouverture && <link rel="preload" href={police} as="font" type="font/woff2" crossorigin />} {/* the home page shows no title in this face above the fold */}
     <link rel="preload" href={texte} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={libelle} as="font" type="font/woff2" crossorigin />
     <script is:inline>
@@ -124,10 +121,10 @@ const MOTS = {
     </script>
   </head>
   <body>
+    <canvas class="fond-vagues vague" data-graine="page" aria-hidden="true"></canvas>
     <a class="saut" href="#contenu">{t.skip}</a>
     <header class="tete">
       <div class="tete-haut topo">
-        <Topo id="tete" />
         <div class="tete-in">
           <a class="marque" href={href(lang)}><Logo /><span class="marque-nom">{PRATICIEN.nom}<small class="marque-titre">{PRATICIEN.titre[lang]}</small></span></a>
           <nav class="nav" aria-label="Navigation">
@@ -246,7 +243,6 @@ const MOTS = {
       })();
     </script>
     <footer class="pied topo sombre">
-      <Topo id="pied" />
       <div class="regle" aria-hidden="true"></div>
       <div class="pied-grille">
           <div>

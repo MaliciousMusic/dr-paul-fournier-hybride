@@ -1,6 +1,6 @@
 // ===== vagues.js : les courbes de niveau devenues des nappes de lumière (décembre 2026) =====
-// À la place du relevé topographique figé : derrière l'en-tête, le titre des pages, les initiales de l'équipe et le pied, des nappes
-// à halo qui montent du bas, comme la lueur de « choisi » de FRAMEWORK (D8), et par-dessus, des lignes de niveau qui suivent la même
+// À la place du relevé topographique figé : un seul fond animé, fixe, derrière toute la page (les cartes se posent dessus). Des nappes
+// à halo qui montent du bas de l'écran, comme la lueur de « choisi » de FRAMEWORK (D8), et par-dessus, des lignes de niveau qui suivent la même
 // houle : le motif de Paul, en mouvement lent. Couleurs lues dans le thème (--vague-1, --vague-2, --vague-ligne, --vague-mode).
 // Économe : une image sur deux (30 i/s), seulement les canevas visibles, rien quand l'onglet est caché ; mouvement réduit : une image fixe.
 const VAGUES = new Map();
@@ -23,7 +23,7 @@ function couleurs(st) {
   st.mode = cs.getPropertyValue('--vague-mode').trim() || 'source-over';
 }
 function taille(st) {
-  const d = Math.min(devicePixelRatio || 1, 1.5), r = st.el.getBoundingClientRect();
+  const r = st.el.getBoundingClientRect(), d = r.width * r.height > 400000 ? 1 : Math.min(devicePixelRatio || 1, 1.5);   // plein écran : 1 px par px, c'est flou de toute façon
   st.w = r.width; st.h = r.height; st.d = d;
   st.el.width = Math.max(1, Math.round(r.width * d)); st.el.height = Math.max(1, Math.round(r.height * d));
 }
@@ -32,7 +32,7 @@ function dessine(st, t) {
   const { w, h, d, k, s } = st, c = st.cx; if (!w || !h || !k) return;
   c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h);
   c.globalCompositeOperation = st.mode;
-  const T = t / 1000, A = Math.min(26, h * 0.09) + 6, haut = Math.min(h, 420);
+  const T = t / 1000, A = Math.min(46, h * 0.07) + 8, haut = h * 0.62;
   // la houle : une même surface, lue à des hauteurs différentes pour les nappes et pour les lignes
   const y = (x, base, i) => {
     const u = x / Math.max(w, 1);
@@ -53,7 +53,7 @@ function dessine(st, t) {
   }
   c.filter = 'none';
   // les lignes de niveau : fines, plus nettes en bas, qui s'effacent vers le haut
-  const n = Math.max(6, Math.round(h / 22)), l = k.l;
+  const n = Math.max(6, Math.round(h / 30)), l = k.l;
   c.lineWidth = 1;
   for (let j = 0; j < n; j++) {
     const base = (j + 0.5) * (h / n) * 1.1 - A, f = 1 - j / n;

@@ -5,10 +5,10 @@ Nouvelle version du site, qui fond le noir et blanc du site d'origine (`dr-paul-
 
 - **De FRAMEWORK** : surfaces plates en trois paliers (creux, posé, relevé), grain au pixel, rayons 9 / 14 / 20, retrait de 10 px,
   une seule action principale par écran, navigation en segments dans un puits, lueur de « choisi » qui monte du bas
-  (`src/scripts/lueur.js`, repris de `bikecad-framework/src/lueur.js`), IBM Plex Sans pour le texte, Oxanium pour les libellés.
-- **Du site de Paul** : titres Oswald fins en capitales qui remplissent leur boîte, règle de carte, bandeau des
-  pratiques à tirer, courbes de niveau devenues des vagues de lumière animées (`src/scripts/vagues.js`), logo dont la vis se revisse, ouverture de l'implant, retour haptique.
-- **Trois thèmes**, au choix dans l'en-tête et gardés pour la visite suivante : **blanc** (par défaut, sans lueur), **bleu clair**
+  (`src/scripts/lueur.js`, repris de `bikecad-framework/src/lueur.js`), IBM Plex Sans pour le texte, Oxanium SemiBold pour les titres et les libellés (comme le site de FRAMEWORK).
+- **Du site de Paul** : titres qui remplissent leur boîte, règle de carte, bandeau des
+  pratiques à tirer, courbes de niveau devenues un fond de vagues de lumière animées derrière les cartes (`src/scripts/vagues.js`), logo dont la vis se revisse, ouverture de l'implant, retour haptique.
+- **Trois thèmes**, au choix dans l'en-tête et gardés pour la visite suivante : **blanc** (par défaut, nappes graphite), **bleu clair**
   (turquoise lumineux, fonds unis sans grain) et **noir** (jetons de FRAMEWORK tels quels, nappes blanches). Le pied de page est noir dans les trois.
 
 

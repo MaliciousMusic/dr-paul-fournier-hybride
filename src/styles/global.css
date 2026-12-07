@@ -1,12 +1,11 @@
 @import '@fontsource-variable/ibm-plex-sans';
 @import '@fontsource-variable/oxanium';
-@import '@fontsource-variable/oswald';
 
 /* ===== Hybride : le noir et blanc du Dr Paul Fournier sur la charte v2 de FRAMEWORK (D7, D8 ; décembre 2026) =====
    De FRAMEWORK : corps plats en trois paliers (creux, posé, relevé), relief tenu en un filet de 1 px en haut et une arête courte en
    bas, grain au pixel à 4,5 % sur les dalles et les touches, rayons 9 / 14 / 20 seulement, retrait de 10 px, une seule action
    principale par écran, la lueur de « choisi » qui monte du bas (thème noir), IBM Plex Sans pour le texte, Oxanium pour les libellés.
-   De Paul : le noir et blanc sans aucune couleur, les titres Oswald fins en capitales qui remplissent leur boîte, les courbes de
+   De Paul : le noir et blanc sans aucune couleur, les titres qui remplissent leur boîte (en Oxanium, comme FRAMEWORK), les courbes de
    niveau (devenues des vagues de lumière animées, vagues.js), la règle de carte, le bandeau des pratiques, le logo qui se visse, l'ouverture de l'implant, le toucher (haptique).
    Trois thèmes : blanc (par défaut), bleu clair turquoise et noir ; une zone .sombre (vidéo, pied) prend le noir dans les deux. */
 
@@ -18,8 +17,8 @@
   --bord: clamp(12px, 2vw, 28px);
   --sans: 'IBM Plex Sans Variable', 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
   --brand: 'Oxanium Variable', 'Oxanium', 'Segoe UI', sans-serif;
-  --impact: 'Oswald Variable', 'Arial Narrow', sans-serif;
-  --espace: 0.08em; /* espacement des titres : le script de Base.astro le lit */
+  --impact: var(--brand); /* titres : Oxanium SemiBold, comme sur le site de FRAMEWORK */
+  --espace: -0.01em; /* espacement des titres : le script de Base.astro le lit */
   --ease: cubic-bezier(.2, .9, .25, 1); --spring: cubic-bezier(.3, 1.45, .5, 1);
   --tete: 122px;
   /* lueur de « choisi » (D8) : blanc pour la navigation et les boutons ; jamais d'autre couleur ici */
@@ -49,6 +48,7 @@
   --choisi: #0e0d0b; /* contour de « choisi » et de focus */
   --sel-bg: rgba(14, 13, 11, .1);
   /* vagues de lumière (vagues.js) : en blanc, un halo gris perle et des lignes à l'encre, très légères */
+  --lueur-1: #0e0d0b; --lueur-2: #3d3a35; --lueur-3: #8f887d; --lueur-force: 1;
   --vague-1: rgba(205, 200, 192, .75); --vague-2: rgba(228, 225, 219, .8); --vague-ligne: rgba(14, 13, 11, .13); --vague-mode: source-over;
 }
 
@@ -102,7 +102,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 134px; background: var(--bg); }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.6 var(--sans); font-variant-numeric: tabular-nums; }
+body { margin: 0; background: transparent; color: var(--ink); font: 400 1rem/1.6 var(--sans); font-variant-numeric: tabular-nums; }
 ::selection { background: var(--sel-bg); }
 img, svg, video { max-width: 100%; display: block; }
 video { filter: grayscale(1); }
@@ -117,19 +117,20 @@ html.theme-bascule, html.theme-bascule * { transition: background-color .35s var
   html::-webkit-scrollbar { display: none; }
 }
 
-/* Titres (Paul) : Oswald fin, capitales, même taille partout ; seuls le titre de page et le nom du pied sont plus grands. */
-main h1:where(:not(.accueil-nom)), main h2, main h3, .pied-nom { margin: 0 0 14px; font: normal 300 clamp(24px, 2.4vw, 34px) / 1.12 var(--impact); letter-spacing: var(--espace); text-transform: uppercase; color: inherit; overflow-wrap: anywhere; }
+/* Titres (FRAMEWORK, site de marque) : Oxanium SemiBold, casse normale, serrés ; même taille partout, sauf le titre de page et le nom du pied. */
+main h1:where(:not(.accueil-nom)), main h2, main h3, .pied-nom { margin: 0 0 12px; font: normal 600 clamp(21px, 1.9vw, 27px) / 1.18 var(--impact); letter-spacing: var(--espace); color: inherit; overflow-wrap: anywhere; text-wrap: balance; }
 main h2 > a { text-decoration: none; }
 .ajuste :is(main h1, main h2, main h3, .pied-nom) { overflow-wrap: normal; }
 p, li, dd, td, th, label { overflow-wrap: break-word; }
 
-/* Libellés (FRAMEWORK) : Oxanium en capitales, petits, espacés */
-.sur, .fil, .nav a, .burger, .btn, .fleche, .lieu dt, .horaires summary, .tableau th, .pied-geo, .marque-titre, .fond-cmd button, .tete-page-haut {
+/* Libellés (FRAMEWORK) : Oxanium en capitales, petits, espacés ; les boutons et les liens de navigation restent en Plex, en casse normale */
+.sur, .fil, .fleche, .lieu dt, .horaires summary, .tableau th, .pied-geo, .marque-titre, .tete-page-haut {
   font-family: var(--brand); text-transform: uppercase; letter-spacing: .1em; font-variant-numeric: tabular-nums;
 }
 
 .topo { position: relative; isolation: isolate; }
-.topo-fond { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+/* le fond animé (vagues.js) : un seul canevas fixe derrière toute la page ; les cartes, l'en-tête et le pied se posent dessus */
+.fond-vagues { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; pointer-events: none; }
 @media print { .vague { display: none; } }
 /* la règle d'une carte (Paul) : graduations fines, une forte toutes les dix */
 .regle { height: 9px; color: var(--regle); opacity: .9; background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 100px) 0 0 / 100% 100%, repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 10px) 0 100% / 100% 4px no-repeat; }
@@ -144,7 +145,7 @@ p, li, dd, td, th, label { overflow-wrap: break-word; }
 .sur { display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; color: var(--muted); }
 
 /* Boutons : touche relevée (secondaire), touche principale (une par écran : noire en blanc, bone en noir), appui creusé de 1 px */
-.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 22px; border: 0; border-radius: var(--r); font-weight: 600; font-size: 0.8rem; line-height: 1.2; text-decoration: none; text-align: center; cursor: pointer; transition: background .15s var(--ease), box-shadow .15s var(--ease), transform .12s var(--ease), color .15s var(--ease); }
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 22px; border: 0; border-radius: var(--r); font-family: var(--sans); font-weight: 600; font-size: 0.95rem; line-height: 1.2; text-decoration: none; text-align: center; cursor: pointer; transition: background .15s var(--ease), box-shadow .15s var(--ease), transform .12s var(--ease), color .15s var(--ease); }
 .btn-contour { background: var(--grain), var(--touche); box-shadow: var(--sh-touche); color: var(--ink); }
 .btn-plein { background: var(--grain), var(--principal); box-shadow: var(--sh-principal); color: var(--principal-ink); }
 @media (hover: hover) {
@@ -161,7 +162,7 @@ p, li, dd, td, th, label { overflow-wrap: break-word; }
 .tete-haut { position: relative; isolation: isolate; }
 .tete-in { display: flex; align-items: center; gap: 14px; height: 100%; padding: 0 var(--bord); }
 .marque { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); white-space: nowrap; border-radius: var(--r); }
-.marque-nom { font: 300 1.3rem/1.05 var(--impact); letter-spacing: var(--espace); text-transform: uppercase; }
+.marque-nom { font: 600 1.15rem/1.1 var(--impact); letter-spacing: var(--espace); }
 .marque-titre { display: block; margin-top: 3px; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.14em; color: var(--muted); }
 .logo { flex: none; width: auto; height: 44px; color: var(--ink); }
 .logo g { fill: currentColor; stroke: var(--dalle-c); }
@@ -174,10 +175,10 @@ p, li, dd, td, th, label { overflow-wrap: break-word; }
 
 /* navigation : un puits de segments nommés (FRAMEWORK, M13) ; la page en cours en touche relevée ; le survol n'éclaire que le texte */
 .nav { display: flex; gap: 3px; margin-left: auto; align-items: center; padding: 4px; border-radius: var(--r); background: var(--puits); box-shadow: var(--sh-puits); }
-.nav a { position: relative; display: inline-flex; align-items: center; min-height: 34px; padding: 0 11px; border-radius: var(--r-s); color: var(--muted); text-decoration: none; font-size: 0.7rem; font-weight: 500; white-space: nowrap; background: rgba(128, 120, 110, .06); transition: color .15s var(--ease), background .15s var(--ease); }
+.nav a { position: relative; display: inline-flex; align-items: center; min-height: 34px; padding: 0 11px; border-radius: var(--r-s); color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; white-space: nowrap; background: rgba(128, 120, 110, .06); transition: color .15s var(--ease), background .15s var(--ease); }
 .nav a:hover, .nav a:focus-visible { color: var(--ink); }
 .nav a[aria-current='page'] { color: var(--ink); background: var(--grain), var(--touche); box-shadow: var(--sh-touche); }
-.nav .langue { font-size: 0.66rem; }
+.nav .langue { font-size: 0.8rem; }
 
 /* bascule blanc / noir : deux segments dans un puits, le thème en cours relevé */
 .theme { display: inline-flex; flex: none; gap: 2px; padding: 3px; border-radius: var(--r-s); background: var(--puits); box-shadow: var(--sh-puits); }
@@ -189,7 +190,7 @@ p, li, dd, td, th, label { overflow-wrap: break-word; }
 
 /* les deux appels (Paul) : toujours sur une ligne ; au survol, le mot s'écarte pour le téléphone qui surgit à sa droite */
 .sous-tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; padding: 0 var(--bord) 8px; container-type: inline-size; }
-.sous-tete .btn { min-height: 42px; padding: 6px 4px; font-size: min(0.76rem, 3.3cqw); white-space: nowrap; }
+.sous-tete .btn { min-height: 42px; padding: 6px 4px; font-size: min(0.95rem, 3.9cqw); white-space: nowrap; }
 .cta-in { position: relative; display: inline-block; transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .cta-tel { position: absolute; left: 100%; top: 50%; width: 1.25em; height: 1.25em; margin: -0.625em 0 0 0.9em; opacity: 0; transform: scale(0); transition: transform 0.26s var(--spring), opacity 0.08s linear; }
 .sous-tete .btn:active .cta-in, .sous-tete .btn:focus-visible .cta-in { transform: translateX(-1.075em); }
@@ -204,7 +205,7 @@ p, li, dd, td, th, label { overflow-wrap: break-word; }
 }
 @media (prefers-reduced-motion: reduce) { .cta-in, .cta-tel { transition: none; } }
 
-.burger { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 7px 14px; border-radius: var(--r); background: var(--grain), var(--touche); box-shadow: var(--sh-touche); color: var(--ink); cursor: pointer; list-style: none; user-select: none; font-size: 0.72rem; font-weight: 600; }
+.burger { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 7px 14px; border-radius: var(--r); background: var(--grain), var(--touche); box-shadow: var(--sh-touche); color: var(--ink); cursor: pointer; list-style: none; user-select: none; font-size: 0.9rem; font-weight: 600; }
 @media (hover: hover) { .burger:hover { background: var(--grain), var(--touche-h); } }
 .mobile[open] .burger { box-shadow: var(--sh-appui); }
 .burger.presse { animation: burger-presse 0.24s ease-out; }
@@ -223,7 +224,7 @@ p, li, dd, td, th, label { overflow-wrap: break-word; }
   .mobile.ferme .mobile-in { animation: menu-replie 0.22s ease-in forwards; }
   @keyframes menu-deplie { from { clip-path: inset(0 0 100% 0 round var(--r-xl)); } to { clip-path: inset(0 0 0 0 round var(--r-xl)); } }
   @keyframes menu-replie { from { clip-path: inset(0 0 0 0 round var(--r-xl)); } to { clip-path: inset(0 0 100% 0 round var(--r-xl)); } }
-  .mobile-in a { position: relative; color: var(--ink); text-decoration: none; padding: 12px 14px; border-radius: var(--r); font: 500 0.8rem var(--brand); letter-spacing: .1em; text-transform: uppercase; transition: background .15s var(--ease), padding-left .16s var(--ease); animation: menu-ligne 0.26s ease-out calc(var(--i) * 26ms + 40ms) backwards; }
+  .mobile-in a { position: relative; color: var(--ink); text-decoration: none; padding: 12px 14px; border-radius: var(--r); font: 500 1rem var(--sans); transition: background .15s var(--ease), padding-left .16s var(--ease); animation: menu-ligne 0.26s ease-out calc(var(--i) * 26ms + 40ms) backwards; }
   @keyframes menu-ligne { from { opacity: 0; transform: translateY(-8px); } }
   .mobile-in a[aria-current='page'] { background: var(--grain), var(--touche); box-shadow: var(--sh-touche); }
   .mobile-in a:active { box-shadow: var(--sh-appui); }
@@ -239,7 +240,7 @@ p, li, dd, td, th, label { overflow-wrap: break-word; }
 .fond-affiche { position: absolute; inset: 0; transition: opacity 0.4s ease; }
 .fond-affiche.passe { opacity: 0; }
 .fond-cmd { position: absolute; z-index: 1; right: var(--bord); bottom: calc(var(--bande) / 2 + 12px); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
-.fond-cmd button { min-height: 40px; padding: 8px 14px; border: 0; border-radius: var(--r); background: var(--grain), linear-gradient(rgba(27, 26, 24, .86), rgba(27, 26, 24, .86)); box-shadow: inset 0 1px 0 rgba(255, 250, 240, .1), 0 2px 5px rgba(0, 0, 0, .35); color: #ece6dc; font-size: 0.72rem; font-weight: 600; cursor: pointer; backdrop-filter: blur(6px); }
+.fond-cmd button { min-height: 40px; padding: 8px 14px; border: 0; border-radius: var(--r); background: var(--grain), linear-gradient(rgba(27, 26, 24, .86), rgba(27, 26, 24, .86)); box-shadow: inset 0 1px 0 rgba(255, 250, 240, .1), 0 2px 5px rgba(0, 0, 0, .35); color: #ece6dc; font: 600 0.85rem var(--sans); cursor: pointer; backdrop-filter: blur(6px); }
 .accueil-nom { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* le bandeau des pratiques sur la règle (Paul), posé dans un puits ; chaque pratique s'éclaire au survol */
@@ -286,7 +287,7 @@ a.tuile:hover .fleche::after { transform: translateX(6px); }
 .membre h3, .membre-role { padding-inline: 8px; }
 .membre-photo { aspect-ratio: 4 / 5; max-height: min(300px, 34vh); width: 100%; overflow: hidden; margin-bottom: 14px; border-radius: var(--r); display: grid; place-items: center; background: var(--puits); box-shadow: var(--sh-puits); }
 .membre-photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
-.membre-initiales { font: 200 clamp(48px, 7vw, 104px) / 1 var(--impact); letter-spacing: var(--espace); padding: 0 0.12em; border-radius: var(--r-s); background: var(--puits-c); }
+.membre-initiales { font: 600 clamp(44px, 6vw, 92px) / 1 var(--impact); letter-spacing: var(--espace); padding: 0 0.12em; border-radius: var(--r-s); background: var(--puits-c); }
 .membre h3 { margin-bottom: 4px; }
 .membre-role { font-size: 0.86rem; color: var(--muted); min-height: 1.5em; }
 @media (max-width: 980px) {
@@ -398,7 +399,7 @@ a.ligne-media:hover { padding-left: 12px; }
 .pied-grille strong { font-weight: 600; }
 .pied ul { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; gap: 3px; color: var(--muted); }
 .pied-geo { font-size: 0.72rem; font-weight: 600; color: var(--ink); }
-.pied-nom { margin: 0 var(--bord); font-size: clamp(32px, 5vw, 72px); line-height: 1.05; font-weight: 200; }
+.pied-nom { margin: 0 var(--bord); font-size: clamp(32px, 5vw, 72px); line-height: 1.05; }
 .pied-bas { margin: 0; padding: 12px var(--bord) 16px; font-size: 0.78rem; color: var(--faint); }
 
 /* --- téléphones : même contenu, plus serré --- */
@@ -429,18 +430,17 @@ a.ligne-media:hover { padding-left: 12px; }
     var(--lueur-sh, var(--sh-touche)) !important; }
 :is([data-theme='noir'], .sombre) [data-lueur='on'] { color: #fff !important; }
 :is([data-theme='noir'], .sombre) .tuile[data-lueur] { --lueur-sh: var(--sh-dalle); --lueur-hmax: 200; }
-/* en bleu clair : les mêmes nappes, en turquoise profond, qui teintent la tuile au lieu de l'éclairer (multiplication, pas addition) ;
-   la touche « choisie » garde son encre marine */
-[data-theme='bleu'] [data-lueur] { isolation: isolate; --hm: calc(var(--lh, 40px) * (.26 + .82 * var(--lv, 1)));
+/* en blanc (graphite) et en bleu clair (turquoise profond) : les mêmes nappes, foncées, qui teintent la tuile au lieu de l'éclairer */
+:is([data-theme='blanc'], [data-theme='bleu']) [data-lueur]:not(.sombre *) { isolation: isolate; --hm: calc(var(--lh, 40px) * (.26 + .82 * var(--lv, 1)));
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--lueur-2) calc(var(--la, .8) * 45%), transparent),
     inset 0 calc(var(--hm) * -.74) calc(var(--hm) * .56) calc(var(--hm) * -.3) color-mix(in srgb, var(--lueur-1) calc(var(--la, .8) * 62%), transparent),
     inset 0 calc(var(--hm) * -.37) calc(var(--hm) * .28) calc(var(--hm) * -.075) color-mix(in srgb, var(--lueur-2) calc(var(--la, .8) * 55%), transparent),
     inset 0 calc(var(--hm) * -.185) calc(var(--hm) * .185) calc(var(--hm) * -.055) color-mix(in srgb, var(--lueur-3) calc(var(--la, .8) * 45%), transparent),
     var(--lueur-sh, var(--sh-touche)) !important; }
-[data-theme='bleu'] .tuile[data-lueur] { --lueur-sh: var(--sh-dalle); --lueur-hmax: 200; }
+:is([data-theme='blanc'], [data-theme='bleu']) .tuile[data-lueur] { --lueur-sh: var(--sh-dalle); --lueur-hmax: 200; }
 /* sur la nappe pleine, le texte passe en clair (comme le blanc plein sur le noir) ; une grande tuile ne s'éclaircit que dans son bas */
-[data-theme='bleu'] [data-lueur='on']:not(.tuile) { color: #f8fbff !important; }
-[data-theme='bleu'] .tuile[data-lueur='on'] .fleche { color: #f8fbff; }
-[data-theme='bleu'] [data-lueur] > canvas.lueur-c { mix-blend-mode: multiply; }
+:is([data-theme='blanc'], [data-theme='bleu']) [data-lueur='on']:not(.tuile):not(.sombre *) { color: #f8fbff !important; }
+:is([data-theme='blanc'], [data-theme='bleu']) .tuile[data-lueur='on'] .fleche { color: #f8fbff; }
+:is([data-theme='blanc'], [data-theme='bleu']) :not(.sombre) > [data-lueur] > canvas.lueur-c { mix-blend-mode: multiply; }
 [data-lueur] > canvas.lueur-c { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; margin: 0; border-radius: inherit; pointer-events: none; mix-blend-mode: plus-lighter; }
