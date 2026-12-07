@@ -673,3 +673,24 @@ html.entree .dossier { animation: dossier-monte 1s var(--doux) calc(.55s + var(-
 .split { align-items: stretch; }
 .split > .video { min-height: 380px; scroll-margin-top: 24px; }
 .split > .video img, .split > .video video { position: absolute; inset: 0; aspect-ratio: auto; }
+
+/* --- petits téléphones (320 à 380 px : iPhone SE, iPhone en « zoom de l'écran ») : l'en-tête tient sur une ligne de nom,
+   les deux boutons de l'accueil passent l'un sous l'autre, les onglets se décalent moins pour garder leurs mots entiers --- */
+@media (max-width: 380px) {
+  .marque { --oh: 50px; gap: 10px; }
+  .tete { gap: 10px; }
+  .tete .marque-nom, .menu-haut .marque-nom { font-size: 19px; white-space: nowrap; }
+  .tete .marque-nom small, .menu-haut .marque-nom small { margin-top: 4px; font-size: 9.5px; letter-spacing: .04em; }
+  .marque-nom small span { white-space: nowrap; }
+  .heros h1 { font-size: 37px; }
+  .heros .chapo { font-size: 16px; }
+  .onglet-pousse { flex-basis: calc(var(--x) * .45); }
+  .onglet h3 { font-size: 13px; overflow-wrap: normal; word-break: normal; hyphens: manual; }
+  .dossier .onglet { gap: 8px; padding: 0 11px; }
+  /* le numéro cède sa place au titre, la pente de l'onglet s'affine */
+  .dossier-num { display: none; }
+  .coin.d { width: 26px; }
+  .onglet-rang { padding-right: 8px; }
+}
+/* sous 360 px, les deux boutons ne tiennent plus côte à côte : ils passent l'un sous l'autre, en pleine largeur */
+@media (max-width: 359px) { .heros .actions { flex-wrap: wrap; } .heros .actions .btn { flex: 1 1 100%; font-size: 15px; } }
