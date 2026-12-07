@@ -190,50 +190,46 @@ html:has(.menu-plein[open]) { overflow: hidden; }
 @media (max-width: 1100px) { .soins { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .soins { grid-template-columns: 1fr; } .soin { min-height: 150px; } }
 
-/* --- index en dossiers (accueil) : l'onglet ouvert s'élargit et pousse les autres --- */
-.dossiers { --onglet: 36px; width: var(--large); margin-inline: auto; height: 460px; display: flex; gap: 10px; }
-.dossier { position: relative; flex: 1 1 0; min-width: 0; padding-top: var(--onglet); color: #fff; text-decoration: none; display: flex; flex-direction: column; transition: flex-grow .6s var(--ease), height .6s var(--ease); }
-.dossier.ouvert { flex-grow: 3.6; }
+/* --- index en dossiers (accueil) : le titre dans l'onglet, le dossier ouvert s'élargit et pousse les autres --- */
+.dossiers { --onglet: 58px; width: var(--large); margin-inline: auto; height: 470px; display: flex; gap: 10px; }
+.dossier { position: relative; flex: 1 1 0; min-width: 0; color: #fff; text-decoration: none; display: flex; flex-direction: column; transition: flex-grow .6s var(--ease), height .6s var(--ease); }
+.dossier.ouvert { flex-grow: 2.6; }
 .dossier .corps, .dossier .onglet { background: var(--froid); }
 .dossier[data-famille='chaud'] .corps, .dossier[data-famille='chaud'] .onglet { background: var(--chaud); }
-.dossier .onglet { position: absolute; top: 0; left: 0; width: min(150px, 100%); height: calc(var(--onglet) + 1px); background-size: 100% 1400% !important; background-position: top !important; border-radius: 16px 16px 0 0; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 500 12px/1 var(--mono); letter-spacing: .08em; }
-.dossier .onglet .icone { width: 16px; height: 16px; opacity: .85; }
-.dossier .corps { flex: 1; min-height: 0; border-radius: 0 var(--r-carte) var(--r-carte) var(--r-carte); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; text-shadow: 0 1px 12px rgba(3, 12, 36, .25); box-shadow: 0 -12px 28px -18px rgba(3, 12, 36, .45); transition: box-shadow .4s var(--ease); }
+.onglet-rang { display: flex; align-items: flex-end; height: var(--onglet); margin-bottom: -1px; }
+.onglet-pousse { flex: 0 1000 0; }
+.dossier .onglet { flex: none; max-width: 100%; height: 100%; background-size: 100% 1400% !important; background-position: top !important; border-radius: 16px 16px 0 0; padding: 0 16px; display: flex; align-items: center; text-shadow: 0 1px 10px rgba(3, 12, 36, .3); }
+.onglet h3 { font-size: 14px; font-weight: 600; letter-spacing: -.005em; line-height: 1.15; }
+.dossier.ouvert .onglet h3 { font-size: 15.5px; }
+.onglet .t-long { display: none; } .dossier.ouvert .onglet .t-long { display: inline; } .dossier.ouvert .onglet .t-court { display: none; }
+.dossier.ouvert .dossier-texte { width: auto; max-width: 420px; }
+.dossier .corps { flex: 1; min-height: 0; border-radius: 0 var(--r-carte) 0 0; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; text-shadow: 0 1px 12px rgba(3, 12, 36, .25); box-shadow: 0 -12px 28px -18px rgba(3, 12, 36, .45); transition: box-shadow .4s var(--ease); }
 .dossier.ouvert .corps { box-shadow: 0 30px 50px -30px rgba(11, 28, 63, .7); }
-.dossier-haut { display: flex; flex-direction: column; gap: 18px; height: 100%; }
-.dossier-haut > .icone { width: 30px; height: 30px; flex: none; }
-.dossier-vertical { margin-top: auto; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 18px; font-weight: 600; letter-spacing: -.01em; line-height: 1.08; max-height: 100%; transition: opacity .3s; }
-.dossier-texte { width: min(360px, 70vw); display: flex; flex-direction: column; gap: 10px; }
-.dossier h3 { font-size: 26px; letter-spacing: -.025em; line-height: 1.08; }
-.dossier-court { font-size: 15px; line-height: 1.45; opacity: .92; }
-.dossier-suite { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-weight: 600; font-size: 14.5px; }
+.dossier-haut { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dossier-haut .icone { width: 28px; height: 28px; flex: none; }
+.dossier-num { font: 500 12px/1 var(--mono); letter-spacing: .08em; opacity: .8; }
+.dossier-texte { width: 300px; display: flex; flex-direction: column; gap: 10px; }
+.dossier-court { font-size: 16px; line-height: 1.45; opacity: .94; }
+.dossier-suite { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font-weight: 600; font-size: 14.5px; }
 .dossier-suite .icone { width: 20px; height: 20px; transition: transform .3s var(--ressort); }
 .dossier:hover .dossier-suite .icone { transform: translateX(4px); }
 .dossier-texte > * { opacity: 0; transform: translateY(10px); transition: opacity .25s, transform .4s var(--ease); }
 .dossier.ouvert .dossier-texte > * { opacity: 1; transform: none; transition-delay: calc(.18s + var(--j, 0) * 60ms); }
-.dossier-texte > :nth-child(2) { --j: 1; } .dossier-texte > :nth-child(3) { --j: 2; }
-.dossier.ouvert .dossier-vertical { opacity: 0; position: absolute; }
+.dossier-texte > :nth-child(2) { --j: 1; }
 .dossier:not(.ouvert) .dossier-texte { position: absolute; pointer-events: none; }
-.dossier:not(.ouvert) .corps { padding-inline: 16px; }
-.dossier.ouvert .dossier-haut { height: auto; }
 .dossier:focus-visible { outline: none; } .dossier:focus-visible .corps { outline: 3px solid var(--encre); outline-offset: 3px; }
 
 @media (max-width: 900px) {
   /* téléphone : la pile verticale, onglets décalés comme dans un classeur */
-  .dossiers { height: auto; flex-direction: column; gap: 0; }
-  .dossier { flex: none; height: 128px; }
-  .dossier + .dossier { margin-top: -38px; }
-  .dossier.ouvert { height: 330px; }
-  .dossier .onglet { left: calc(var(--x) * .55); width: 44%; }
-  .dossier .corps { border-radius: var(--r-carte); padding: 18px 20px; justify-content: flex-start; }
-  .dossier:nth-child(1) .corps { border-top-left-radius: 0; }
-  .dossier-haut { flex-direction: row; align-items: center; height: auto; gap: 14px; }
-  .dossier-haut > .icone { width: 26px; height: 26px; }
-  .dossier-vertical { writing-mode: horizontal-tb; transform: none; margin-top: 0; white-space: normal; font-size: 18px; }
-  .dossier.ouvert .dossier-haut { display: flex; }
-  .dossier.ouvert .dossier-vertical { opacity: 1; position: static; }
+  .dossiers { --onglet: 38px; height: auto; flex-direction: column; gap: 0; }
+  .dossier { flex: none; height: 116px; }
+  .dossier + .dossier { margin-top: -36px; }
+  .dossier.ouvert { height: 290px; }
+  .onglet-pousse { flex-basis: calc(var(--x) * .9); }
+  .onglet h3, .dossier.ouvert .onglet h3 { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dossier .corps { border-radius: var(--r-carte) var(--r-carte) 0 0; padding: 16px 20px; justify-content: flex-start; }
+  .dossier[style*='--x:0%'] .corps { border-top-left-radius: 0; }
   .dossier-texte { width: auto; }
-  .dossier-texte h3 { display: none; }
 }
 
 /* --- lieux et horaires de l'accueil --- */
@@ -368,4 +364,12 @@ a.tuile:hover { transform: translateY(-4px); }
 .pied-bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: #9fb0d0; }
 @media (max-width: 900px) { .pied-grille { grid-template-columns: 1fr; } }
 
+/* --- le bouton menu : les traits s'effacent, un dossier se dessine puis s'ouvre --- */
+.m-lignes path, .m-dossier { stroke-dasharray: 1 1.2; }
+.m-lignes path { stroke-dashoffset: 0; transition: stroke-dashoffset .35s var(--ease), opacity .2s; transition-delay: calc(.25s + var(--k, 0) * 50ms); }
+.m-lignes path:nth-child(2) { --k: 1; } .m-lignes path:nth-child(3) { --k: 2; }
+.m-dossier { stroke-dashoffset: 1.1; opacity: 0; transition: stroke-dashoffset .35s var(--ease), opacity .2s .15s; }
+:is(button, a):is(:hover, :focus-visible) .m-lignes path { stroke-dashoffset: -1.1; opacity: 0; transition-delay: calc(var(--k, 0) * 60ms); }
+:is(button, a):is(:hover, :focus-visible) .m-dossier { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .55s var(--ease) .12s, opacity .1s .12s; animation: m-ouvre .8s ease-in-out .6s both; }
+@keyframes m-ouvre { 45%, 60% { d: path("M5 16.5l1.2-2.1A2 2 0 0 1 7.9 13.5H19.6a2 2 0 0 1 1.9 2.5l-1.1 2.5a2 2 0 0 1-1.9 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.7.9l.8 1.2a2 2 0 0 0 1.7.9H18a2 2 0 0 1 2 2v2"); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

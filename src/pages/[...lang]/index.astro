@@ -14,7 +14,7 @@ export function getStaticPaths() { return localePaths(); }
 const lang = Astro.props.lang as Lang;
 const t = UI[lang];
 const v = PRATICIEN.ville;
-// The spine label of a closed folder drops the article: « Les implants » reads « Implants ».
+// A folder's tab drops the article: « Les implants » reads « Implants ».
 const court = (t: string) => { const r = t.replace(/^(Les |La |Le |L’|L')/, ''); return r[0].toUpperCase() + r.slice(1); };
 const C = {
   fr: {
@@ -94,12 +94,11 @@ const ld = [{ '@type': 'WebPage', '@id': new URL(href(lang), Astro.site).href, n
   <div class="titre-section"><h2>{C.soinsT}</h2><p>{C.soinsP}</p></div>
   <nav class="dossiers" aria-label={C.soinsT}>
     {PRATIQUES.map((p, i) => (
-      <a class:list={['dossier', { ouvert: i === 0 }]} data-famille={FAMILLE[p.slug]} style={`--i:${i};--x:${[0, 34, 62, 16, 48, 6, 40, 66][i % 8]}%`} href={href(lang, `pratiques/${p.slug}`)}>
-        <span class="onglet grain"><b>{String(i + 1).padStart(2, '0')}</b><Icone n={ICONE_PRATIQUE[p.slug]} /></span>
+      <a class:list={['dossier', { ouvert: i === 0 }]} data-famille={FAMILLE[p.slug]} style={`--i:${i};--x:${[0, 34, 62, 16, 48, 10, 40, 66][i % 8]}%`} href={href(lang, `pratiques/${p.slug}`)}>
+        <span class="onglet-rang"><span class="onglet-pousse"></span><span class="onglet grain"><h3><span class="t-long">{court(p.titre[lang])}</span><span class="t-court">{court(p.titre[lang]).split(/ (et|and) /)[0]}</span></h3></span></span>
         <span class="corps grain arc">
-          <span class="dossier-haut"><Icone n={ICONE_PRATIQUE[p.slug]} /><span class="dossier-vertical" aria-hidden="true">{court(p.titre[lang])}</span></span>
+          <span class="dossier-haut"><Icone n={ICONE_PRATIQUE[p.slug]} /><b class="dossier-num">{String(i + 1).padStart(2, '0')}</b></span>
           <span class="dossier-texte">
-            <h3>{p.titre[lang]}</h3>
             <span class="dossier-court">{p.court[lang]}</span>
             <span class="dossier-suite">{C.voirPage}<Icone n="fleche" /></span>
           </span>

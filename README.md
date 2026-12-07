@@ -13,7 +13,7 @@ pistes retenues « Lagon d'abord » et « Marine d'après l'ours » :
 - **Un seul ton**, marine (l'encre du logo). L'en-tête vit dans la première carte, avec l'ours en blanc (un masque CSS,
   `public/logo/ours-masque.webp`) ; ailleurs l'ours garde toujours du blanc derrière lui.
 - **Accueil** : les cabinets de Jaude et Brioude n'apparaissent qu'au clic sur « Prendre rendez-vous » ; les soins forment un
-  index de dossiers à onglets (horizontal sur ordinateur, pile verticale sur téléphone) où le dossier survolé s'ouvre et pousse les autres.
+  index de dossiers, le titre dans l'onglet (horizontal sur ordinateur, pile verticale sur téléphone) ; le dossier survolé s'ouvre et pousse les autres. Au survol, les traits du bouton menu deviennent un dossier qui s'ouvre (le geste « ouvrir » de l'appli FRAMEWORK).
 
 
 Version de travail du site vitrine du Dr Paul Fournier, chirurgien-dentiste à Clermont-Ferrand et Brioude.
