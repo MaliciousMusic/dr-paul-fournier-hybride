@@ -364,7 +364,7 @@ a.tuile:hover { transform: translateY(-4px); }
 .pied-bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: #9fb0d0; }
 @media (max-width: 900px) { .pied-grille { grid-template-columns: 1fr; } }
 
-/* --- le bouton menu : les traits s'effacent, un dossier se dessine puis s'ouvre --- */
+/* --- le bouton menu : les traits s'effacent, un dossier se dessine puis s'ouvre (tracé Lucide, ISC ; ouverture lucide-animated, MIT) --- */
 .m-lignes path, .m-dossier { stroke-dasharray: 1 1.2; }
 .m-lignes path { stroke-dashoffset: 0; transition: stroke-dashoffset .35s var(--ease), opacity .2s; transition-delay: calc(.25s + var(--k, 0) * 50ms); }
 .m-lignes path:nth-child(2) { --k: 1; } .m-lignes path:nth-child(3) { --k: 2; }
