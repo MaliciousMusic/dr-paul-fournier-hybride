@@ -15,8 +15,6 @@ const t = UI[lang];
 const site = Astro.site!;
 const canon = new URL(href(lang, chemin), site).href;
 const alt = (l: Lang) => new URL(href(l, chemin), site).href;
-const autre: Lang = lang === 'fr' ? 'en' : 'fr';
-const vers = sansTraduction ? href(autre) : href(autre, chemin);
 const tel = PRATICIEN.telephone;
 const appel = tel ? `tel:${telIntl(tel)}` : href(lang, 'contact');
 const ici = (c: string) => (c === '' ? chemin === '' : chemin.startsWith(c)) ? 'page' : undefined;
@@ -209,9 +207,6 @@ const MOTS = {
             <a href={href(lang)} aria-current={ici('')}>{t.accueil}</a>
             {NAV.map((c) => <a href={href(lang, c)} aria-current={ici(c)}>{nomCat(c, lang)}</a>)}
           </nav>
-        </div>
-        <div class="menu-bas">
-          <a class="langue" href={vers} hreflang={autre}>{lang === 'fr' ? 'English' : 'Français'}</a>
         </div>
       </div>
     </dialog>
