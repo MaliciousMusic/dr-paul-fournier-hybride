@@ -461,16 +461,23 @@ a.tuile:hover { transform: translateY(-4px); }
 .tuile h2 { font-size: 22px; }
 .tuile p { color: var(--encre-2); font-size: 14.5px; }
 
-/* --- pied de page --- */
-.pied { width: var(--large); margin: 72px auto 0; padding: clamp(28px, 4vw, 52px); border-radius: var(--r-grand); background: var(--pied); color: #e9eef8; display: grid; gap: 34px; }
-.pied a { color: #fff; }
-.pied-haut { display: flex; flex-wrap: wrap; align-items: end; gap: 20px 28px; }
-.pied-nom { font-size: clamp(46px, 8vw, 116px); line-height: .9; letter-spacing: -.055em; font-weight: 600; }
-.pied-grille { display: grid; grid-template-columns: 1.2fr 1.4fr 1fr; gap: 24px; font-size: 14.5px; color: #c9d5ee; }
-.pied-grille ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-.pied-grille strong { color: #fff; }
-.pied-bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: #9fb0d0; }
-@media (max-width: 900px) { .pied-grille { grid-template-columns: 1fr; } }
+/* --- pied de page : sans cadre, le bleu profond va d'un bord à l'autre de l'écran et se fond par le haut dans la page --- */
+.pied { position: relative; width: var(--large); margin: 96px auto 0; padding: clamp(84px, 9vw, 120px) clamp(22px, 3.6vw, 48px) 26px; color: #c9d5ee; display: grid; gap: clamp(40px, 5vw, 60px); }
+.pied.grain { overflow: visible; }
+.pied::before { content: ''; position: absolute; z-index: -2; background: var(--pied); pointer-events: none; }
+.pied::before, .pied.grain::after { inset: 0 calc(50% - 50vw); border-radius: 0; -webkit-mask: linear-gradient(transparent, #000 110px); mask: linear-gradient(transparent, #000 110px); }
+.pied-grille { display: grid; grid-template-columns: 1.25fr 1.35fr .8fr 1fr; gap: 32px clamp(24px, 3vw, 44px); font-size: 14.5px; line-height: 1.6; }
+.pied-titre { margin-bottom: 14px; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #8fa3c8; }
+.pied p { margin: 0; }
+.pied strong { color: #fff; font-weight: 600; }
+.pied ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; align-content: start; }
+.pied a { color: #e9eef8; text-decoration: none; transition: color .2s; }
+.pied a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.pied .pied-tel { font: 500 13.5px var(--mono); letter-spacing: .02em; }
+.pied-urgence { margin-top: 18px !important; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .12); color: #e9eef8; font-weight: 600; }
+.pied-bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .12); font: 500 11px/1.6 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: #8fa3c8; }
+@media (max-width: 900px) { .pied-grille { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .pied-grille { grid-template-columns: 1fr 1fr; gap: 32px 20px; } .pied-grille > :nth-child(-n+2) { grid-column: 1 / -1; } }
 
 /* --- le bouton menu : les traits s'effacent, un dossier se dessine puis s'ouvre (tracé Lucide, ISC ; ouverture lucide-animated, MIT) --- */
 .m-lignes path, .m-dossier { stroke-dasharray: 1 1.2; }

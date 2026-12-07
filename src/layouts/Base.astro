@@ -374,28 +374,42 @@ const MOTS = {
       })();
     </script>
     <footer class="pied grain">
-      <div class="pied-haut">
-        <span class="ours grand"><img src={asset('logo/ours-blanc-480.webp')} alt={`Logo du ${PRATICIEN.nom}`} width="390" height="480" loading="lazy" /></span>
-        <p class="pied-nom">Paul<br />Fournier</p>
-      </div>
       <div class="pied-grille">
         <div>
-          <strong>{PRATICIEN.nom}</strong><br />
-          {PRATICIEN.titre[lang]}, {PRATICIEN.ville}<br />
-          {PRATICIEN.orientation[lang]}<br />
-          {PRATICIEN.ordre[lang]}<br />
-          RPPS {PRATICIEN.rpps || <Todo />}
+          <h2 class="pied-titre">{t.piedPraticien}</h2>
+          <p>
+            <strong>{PRATICIEN.nom}</strong><br />
+            {PRATICIEN.titre[lang]}<br />
+            {PRATICIEN.orientation[lang]}<br />
+            {PRATICIEN.ordre[lang]}<br />
+            RPPS {PRATICIEN.rpps || <Todo />}
+            {PRATICIEN.convention[lang] && <><br />{PRATICIEN.convention[lang]}</>}
+          </p>
         </div>
-        <ul>
-          {LIEUX.map((l) => <li><strong>{l.nom[lang]}</strong><br />{adresseComplete(l) || l.usage[lang]}{l.telephone && <><br /><a href={`tel:${telIntl(l.telephone)}`}>{l.telephone}</a></>}</li>)}
-        </ul>
-        <ul>
-          <li><a href={href(lang, 'confreres')}>{t.adresser}</a></li>
-          <li><a href={href(lang, 'mentions-legales')}>{t.mentions}</a></li>
-          <li><a href={href(lang, 'confidentialite')}>{t.confidentialite}</a></li>
-        </ul>
+        <div>
+          <h2 class="pied-titre">{t.piedLieux}</h2>
+          <ul>
+            {LIEUX.map((l) => <li><strong>{l.nom[lang]}</strong><br />{adresseComplete(l) || l.usage[lang]}{l.telephone && <><br /><a class="pied-tel" href={`tel:${telIntl(l.telephone)}`}>{l.telephone}</a></>}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h2 class="pied-titre">{t.piedSite}</h2>
+          <ul>
+            {NAV.map((c) => <li><a href={href(lang, c)}>{nomCat(c, lang)}</a></li>)}
+            <li><a href={href(lang, 'confreres')}>{t.adresser}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="pied-titre">{t.piedLegal}</h2>
+          <ul>
+            <li><a href={href(lang, 'mentions-legales')}>{t.mentions}</a></li>
+            <li><a href={href(lang, 'confidentialite')}>{t.confidentialite}</a></li>
+            <li><a href={href(lang, 'conditions')}>{t.cgu}</a></li>
+          </ul>
+          <p class="pied-urgence">{t.urgence}</p>
+        </div>
       </div>
-      <div class="pied-bas"><span>{t.accesSoins}</span><span>45°46′ N · 3°05′ E · {PRATICIEN.ville}</span></div>
+      <div class="pied-bas"><span>© {new Date().getFullYear()} {PRATICIEN.nom} · {t.informatif}</span><span>{t.accesSoins}</span></div>
     </footer>
   </body>
 </html>

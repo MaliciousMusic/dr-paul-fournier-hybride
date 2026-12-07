@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import TetePage from '../../components/TetePage.astro';
+import Todo from '../../components/Todo.astro';
+import { PRATICIEN } from '../../config';
+import { href, localePaths, type Lang } from '../../i18n';
+export function getStaticPaths() { return localePaths(); }
+const lang = Astro.props.lang as Lang;
+// Terms of use of the site: what it is for, what it is not (no diagnosis, no emergency line), who answers for it.
+const C = {
+  fr: {
+    titre: 'Conditions d’utilisation', desc: 'Conditions d’utilisation du site du Dr Paul Fournier.',
+    blocs: [
+      ['Objet du site', `Ce site présente l’activité du ${PRATICIEN.nom}, ${PRATICIEN.titre.fr.toLowerCase()}, ses lieux d’exercice et les soins qu’il pratique. Il est en accès libre et gratuit. En le consultant, vous acceptez les présentes conditions.`],
+      ['Une information, pas une consultation', 'Les contenus sont rédigés dans le respect du code de déontologie des chirurgiens-dentistes : ils informent de façon loyale et ne constituent ni une publicité, ni un avis médical. Chaque situation est différente : seule une consultation permet de poser un diagnostic et de proposer un traitement, et aucun résultat ne peut être garanti.'],
+      ['Pas de prise en charge à distance', 'Le site ne permet ni consultation, ni diagnostic, ni suivi en ligne. En cas d’urgence, appelez le 15 ou le 112.'],
+      ['Exactitude des informations', 'Les informations sont vérifiées et mises à jour avec soin, mais peuvent évoluer (horaires, adresses, techniques). En cas de doute, le cabinet vous renseigne par téléphone.'],
+      ['Liens', 'Les liens vers d’autres sites sont donnés à titre d’information ; leur contenu ne relève pas de la responsabilité du praticien. Un lien vers ce site est possible sans autorisation, à condition de ne pas le présenter comme une publicité.'],
+      ['Propriété intellectuelle', 'Textes, dessins, logo et vidéos sont protégés par le droit d’auteur. Toute reproduction, même partielle, demande un accord écrit.'],
+      ['Données personnelles', 'La façon dont vos données sont traitées est décrite sur la page Confidentialité.'],
+      ['Droit applicable', 'Ces conditions sont soumises au droit français. Elles peuvent être modifiées à tout moment ; la version en ligne fait foi.'],
+    ],
+    voir: 'Voir aussi', mentions: 'Mentions légales', confid: 'Confidentialité',
+  },
+  en: {
+    titre: 'Terms of use', desc: 'Terms of use of Dr Paul Fournier’s website.',
+    blocs: [
+      ['Purpose of the site', `This site presents the practice of ${PRATICIEN.nom}, ${PRATICIEN.titre.en.toLowerCase()}, where he works and the treatments he provides. Access is free. By using it, you accept these terms.`],
+      ['Information, not a consultation', 'The content follows the French code of ethics for dental surgeons: it informs fairly and is neither advertising nor medical advice. Every situation is different: only a consultation can lead to a diagnosis and a treatment proposal, and no result can be guaranteed.'],
+      ['No remote care', 'The site offers no online consultation, diagnosis or follow-up. In an emergency, call 15 or 112.'],
+      ['Accuracy', 'The information is checked and updated with care but may change (hours, addresses, techniques). If in doubt, the practice will answer by phone.'],
+      ['Links', 'Links to other sites are given for information; their content is not the practitioner’s responsibility. You may link to this site without permission, provided you do not present it as advertising.'],
+      ['Intellectual property', 'Texts, drawings, logo and videos are protected by copyright. Any reproduction, even partial, requires written consent.'],
+      ['Personal data', 'How your data is handled is described on the Privacy page.'],
+      ['Governing law', 'These terms are governed by French law. They may change at any time; the online version prevails.'],
+    ],
+    voir: 'See also', mentions: 'Legal notice', confid: 'Privacy',
+  },
+}[lang];
+---
+<Base lang={lang} titre={`${C.titre} | ${PRATICIEN.nom}`} description={C.desc} chemin="conditions">
+  <TetePage lang={lang} titre={C.titre} />
+  <section class="section">
+    <div class="large etroit">
+      {C.blocs.map(([a, b]) => <><h2>{a}</h2><p>{b}</p></>)}
+      <p class="note">{C.voir} : <a href={href(lang, 'mentions-legales')}>{C.mentions}</a> · <a href={href(lang, 'confidentialite')}>{C.confid}</a></p>
+      <Todo t="à faire relire" />
+    </div>
+  </section>
+</Base>

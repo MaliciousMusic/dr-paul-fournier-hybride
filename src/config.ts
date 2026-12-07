@@ -20,6 +20,9 @@ export const PRATICIEN = {
   telephone: '', // one line for both practices, e.g. '04 73 00 00 00'. Empty: the header call goes to the contact page, which has a number per practice
   email: '', // direct address for colleagues
   statut: '', // legal form and registration numbers for the legal notice
+  // Fee information the Order and the 30 May 2018 decree ask a practitioner's site to give, e.g. { fr: 'Conventionné', en: 'Contracted with the French health insurance' }
+  convention: { fr: '', en: '' },
+  assurance: '', // professional liability insurer and the area it covers, for the legal notice
 };
 
 // Opening hours, one entry per day: null = not given yet (shown as a dash), [] = closed, else the ranges in 24 h time.
